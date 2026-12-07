@@ -1,0 +1,2419 @@
+/* ============================================================================
+ * ITACHI AI STUDIO V114 — TRUE DUAL-THEME (PURE BLACK & PURE WHITE) + UI POLISH
+ * - Dark / Black Mode (default): Pure #000000 canvas, #0c0c10 surfaces, crisp ink
+ * - Light / White Mode (body.light-theme): Pure #ffffff canvas, #f7f7f9 surfaces
+ * - Smooth spring micro-interactions, glass headers, focus glow, modal motion
+ * ============================================================================ */
+
+:root {
+  /* Default: Pure Black Mode tokens */
+  --ia-bg: #000000;
+  --ia-surface: #0b0b0f;
+  --ia-surface-2: #14141a;
+  --ia-surface-3: #1c1c24;
+  --ia-border: rgba(255, 255, 255, 0.10);
+  --ia-border-strong: rgba(255, 255, 255, 0.20);
+  --ia-ink: #f4f4f5;
+  --ia-ink-soft: #d4d4d8;
+  --ia-muted: #9ca3af;
+  --ia-accent: #3b82f6;
+  --ia-accent-glow: rgba(59, 130, 246, 0.26);
+  --ia-glass: rgba(0, 0, 0, 0.84);
+  --ia-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+  --ia-code-bg: #09090d;
+  --ia-code-ink: #e4e4e7;
+
+  /* Map legacy app variables to Pure Black */
+  --bg: #000000;
+  --bg-elevated: #0b0b0f;
+  --surface: #0b0b0f;
+  --surface-2: #14141a;
+  --card-bg: #0e0e13;
+  --border: rgba(255, 255, 255, 0.10);
+  --text: #f4f4f5;
+  --g-text: #f4f4f5;
+  --g-text-sec: #a1a1aa;
+  --g-text-muted: #71717a;
+}
+
+html.light-theme,
+body.light-theme {
+  /* Pure White Mode tokens */
+  --ia-bg: #ffffff;
+  --ia-surface: #ffffff;
+  --ia-surface-2: #f7f7f9;
+  --ia-surface-3: #efeff3;
+  --ia-border: #e4e4e7;
+  --ia-border-strong: #d4d4d8;
+  --ia-ink: #09090b;
+  --ia-ink-soft: #27272a;
+  --ia-muted: #52525b;
+  --ia-accent: #2563eb;
+  --ia-accent-glow: rgba(37, 99, 235, 0.18);
+  --ia-glass: rgba(255, 255, 255, 0.88);
+  --ia-shadow: 0 20px 48px rgba(9, 9, 11, 0.14);
+  --ia-code-bg: #f4f4f6;
+  --ia-code-ink: #18181b;
+
+  /* Map legacy app variables to Pure White */
+  --bg: #ffffff;
+  --bg-elevated: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f7f7f9;
+  --card-bg: #ffffff;
+  --border: #e4e4e7;
+  --text: #09090b;
+  --g-text: #09090b;
+  --g-text-sec: #52525b;
+  --g-text-muted: #71717a;
+}
+
+/* 1. CINEMATIC SPLASH SCREEN (Theme-synced) */
+@keyframes itachiBlackReveal {
+  0% { opacity: 0; transform: translateY(10px) scale(0.95); filter: blur(4px); }
+  100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+@keyframes itachiSoftFade {
+  0% { opacity: 0; transform: translateY(6px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes itachiSheetIn {
+  0% { opacity: 0; transform: translateY(16px) scale(0.985); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes itachiFadeUp {
+  0% { opacity: 0; transform: translateY(8px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes iaModalPop {
+  0% { opacity: 0; transform: translateY(14px) scale(0.96); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes iaPulseDot {
+  0%, 100% { transform: scale(1); opacity: 1; box-shadow: 0 0 0 0 var(--ia-accent-glow); }
+  50% { transform: scale(1.15); opacity: 0.85; box-shadow: 0 0 0 6px transparent; }
+}
+
+#gSplashScreen {
+  background: #000000 !important;
+  color: #f4f4f5 !important;
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+#gSplashScreen.hide { opacity: 0 !important; pointer-events: none !important; }
+#gSplashScreen .g-splash-embers,
+#gSplashScreen .g-splash-ring-outer,
+#gSplashScreen .g-splash-ring { display: none !important; }
+#gSplashScreen .g-splash-emblem-wrap {
+  width: 76px !important; height: 76px !important; border-radius: 22px !important;
+  background: #0b0b0d !important; border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9) !important;
+  display: flex !important; align-items: center !important; justify-content: center !important;
+  margin-bottom: 20px !important; opacity: 0;
+  animation: itachiBlackReveal 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.12s forwards !important;
+}
+#gSplashScreen .g-splash-title, #gSplashScreen h1, #gSplashScreen h2 {
+  color: #fafafa !important; letter-spacing: 0.16em !important; font-weight: 600 !important;
+  opacity: 0; animation: itachiSoftFade 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.38s forwards !important;
+}
+#gSplashScreen .g-splash-sub, #gSplashScreen #gSplashStatus {
+  color: #a1a1aa !important; opacity: 0;
+  animation: itachiSoftFade 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.55s forwards !important;
+}
+#gSplashScreen #gSplashBar {
+  background: linear-gradient(90deg, #3b82f6, #60a5fa, #ffffff) !important;
+  transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+/* 2. GLOBAL UNIFORM SURFACE SYSTEM (Pure Black in Dark Mode / Pure White in Light Mode) */
+html, body, .app-shell, #mainArea, .g-page-view, .g-subpage {
+  background: var(--ia-bg) !important;
+  color: var(--ia-ink) !important;
+  transition: background-color 0.28s ease, color 0.22s ease;
+}
+.app-shell::before, .app-shell::after { display: none !important; }
+
+header, .topbar, .app-header {
+  background: var(--ia-glass) !important;
+  color: var(--ia-ink) !important;
+  backdrop-filter: blur(18px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(140%) !important;
+  border-bottom: 1px solid var(--ia-border) !important;
+  box-shadow: none !important;
+  transition: background-color 0.28s ease, border-color 0.24s ease;
+}
+
+#navDrawer, .side-drawer, .drawer {
+  background: var(--ia-surface) !important;
+  color: var(--ia-ink) !important;
+  border-right: 1px solid var(--ia-border) !important;
+  box-shadow: var(--ia-shadow) !important;
+}
+
+#navDrawer .g-drawer-newchat {
+  background: var(--ia-ink) !important;
+  color: var(--ia-bg) !important;
+  border: none !important;
+  border-radius: 13px !important;
+  font-weight: 600 !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16) !important;
+}
+
+#navDrawer .g-dnav-item,
+#navDrawer .drawer-item {
+  border-radius: 11px !important;
+  color: var(--ia-ink-soft) !important;
+  transition: background-color 0.16s ease, color 0.16s ease, transform 0.14s ease !important;
+}
+#navDrawer .g-dnav-item:hover,
+#navDrawer .g-dnav-item.active,
+#navDrawer .drawer-item:hover {
+  background: var(--ia-surface-2) !important;
+  color: var(--ia-ink) !important;
+}
+
+/* Composer Dock & Pill with Premium Focus Glow */
+.composer-dock {
+  background: linear-gradient(180deg, transparent 0%, var(--ia-bg) 30%) !important;
+}
+.composer-box, .g-composer-pill {
+  background: var(--ia-surface-2) !important;
+  color: var(--ia-ink) !important;
+  border: 1px solid var(--ia-border) !important;
+  border-radius: 22px !important;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08) !important;
+  transition: border-color 0.2s ease, box-shadow 0.22s ease, background-color 0.2s ease !important;
+}
+.composer-box:focus-within, .g-composer-pill:focus-within {
+  background: var(--ia-surface) !important;
+  border-color: var(--ia-accent) !important;
+  box-shadow: 0 0 0 3px var(--ia-accent-glow), 0 8px 24px rgba(0, 0, 0, 0.14) !important;
+}
+.composer-box textarea, .composer-box input, #chatInput {
+  color: var(--ia-ink) !important;
+}
+#chatInput::placeholder { color: var(--ia-muted) !important; }
+
+/* Cards, Studios, Modals, Popovers, Inputs — Unified Dual-Theme */
+.g-free-studio-box,
+.g-card,
+.g-popover,
+.g-chat-popover,
+.modal-content,
+.modal-card,
+.sheet-card,
+.g-set-card,
+.task-progress-panel,
+.ve-card,
+.re-card {
+  background: var(--ia-surface) !important;
+  color: var(--ia-ink) !important;
+  border-color: var(--ia-border) !important;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+textarea,
+select {
+  background: var(--ia-surface-2) !important;
+  color: var(--ia-ink) !important;
+  border-color: var(--ia-border) !important;
+}
+
+/* Category Pills & Buttons */
+.g-cat-pill {
+  background: var(--ia-surface-2) !important;
+  color: var(--ia-ink-soft) !important;
+  border: 1px solid var(--ia-border) !important;
+  border-radius: 999px !important;
+  font-weight: 600 !important;
+  transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+.g-cat-pill:hover {
+  border-color: var(--ia-border-strong) !important;
+  transform: translateY(-1px);
+}
+.g-cat-pill.active {
+  background: var(--ia-ink) !important;
+  color: var(--ia-bg) !important;
+  border-color: var(--ia-ink) !important;
+}
+
+button {
+  transition: transform 0.13s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, opacity 0.16s ease;
+}
+button:active { transform: scale(0.965); }
+
+/* Messages & Code Blocks */
+.msg, .message, .chat-msg, .msg-row {
+  animation: itachiFadeUp 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.msg pre, .message pre, pre {
+  background: var(--ia-code-bg) !important;
+  color: var(--ia-code-ink) !important;
+  border-radius: 14px !important;
+  border: 1px solid var(--ia-border) !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12) !important;
+}
+
+/* 3. DUAL-THEME ORDER BAR & MARATHON HUD */
+#itachiV43OrderBar,
+#itachiV55MarathonHud {
+  position: fixed !important; left: 14px !important; right: 14px !important; bottom: 82px !important;
+  z-index: 9999 !important; max-width: 600px !important; margin: 0 auto !important;
+  background: var(--ia-surface) !important;
+  backdrop-filter: blur(18px) saturate(130%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(130%) !important;
+  color: var(--ia-ink) !important;
+  border: 1px solid var(--ia-border-strong) !important;
+  border-radius: 22px !important; padding: 14px 16px !important;
+  box-shadow: var(--ia-shadow) !important;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+  animation: itachiSheetIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards !important;
+}
+.v64-handle { width: 34px; height: 4px; border-radius: 999px; background: var(--ia-border-strong); margin: 0 auto 12px; }
+.v64-top-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 6px; }
+.v64-kicker { font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ia-muted); }
+.v64-auto-pill {
+  display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px;
+  background: var(--ia-surface-2); border: 1px solid var(--ia-border); color: var(--ia-ink-soft); font-size: 11.5px; font-weight: 600; cursor: pointer;
+}
+.v64-title { display: block; font-size: 15px; font-weight: 700; color: var(--ia-ink); margin-bottom: 10px; line-height: 1.35; }
+.v64-order-box, #v55HudStats {
+  font-size: 12px; color: var(--ia-muted); background: var(--ia-surface-2); border: 1px solid var(--ia-border);
+  border-left: 2.5px solid var(--ia-accent); border-radius: 10px; padding: 8px 11px; margin-bottom: 12px; line-height: 1.45;
+}
+.v64-order-box em { font-style: normal; color: var(--ia-ink); font-weight: 500; }
+.v64-btn-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+.v64-btn { border-radius: 12px !important; padding: 10px 14px !important; font-weight: 600 !important; font-size: 12.5px !important; cursor: pointer; }
+.v64-btn-primary { flex: 1.35; min-width: 170px; background: var(--ia-ink) !important; color: var(--ia-bg) !important; border: 1px solid var(--ia-ink) !important; }
+.v64-btn-standard { flex: 1; min-width: 132px; background: var(--ia-surface-2) !important; color: var(--ia-ink) !important; border: 1px solid var(--ia-border-strong) !important; }
+.v64-btn-cancel { background: transparent !important; color: var(--ia-muted) !important; border: 1px solid var(--ia-border) !important; padding: 10px 13px !important; }
+#v55HudBrain { color: var(--ia-muted) !important; font-size: 11.5px !important; margin-bottom: 6px !important; }
+#v55StopBtn { background: rgba(239, 68, 68, 0.16) !important; color: #ef4444 !important; border: 1px solid rgba(239, 68, 68, 0.35) !important; border-radius: 9px !important; padding: 6px 12px !important; font-weight: 700 !important; font-size: 12px !important; }
+
+/* 4. AUTONOMOUS AGENT HUB, SAFETY MODAL & LIVE LOG STRIP (Dual-Theme + Effects) */
+#itachiV78StepStrip {
+  background: var(--ia-surface) !important;
+  color: var(--ia-ink) !important;
+  border: 1px solid var(--ia-border) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12) !important;
+  animation: itachiFadeUp 0.2s ease both;
+}
+#v78StepHeader {
+  background: var(--ia-surface-2) !important;
+  border-bottom: 1px solid var(--ia-border) !important;
+}
+#v78StepCurrentLabel { color: var(--ia-ink) !important; }
+#v78StepCountBadge {
+  background: var(--ia-surface-3) !important;
+  color: var(--ia-muted) !important;
+}
+#v78StepList { color: var(--ia-ink-soft) !important; }
+#v78StepToggleListBtn, #v78StepClearBtn { color: var(--ia-muted) !important; }
+#v78StepDot { animation: iaPulseDot 1.8s infinite ease-in-out; }
+
+.ia-modal-card {
+  background: var(--ia-surface) !important;
+  color: var(--ia-ink) !important;
+  border: 1px solid var(--ia-border-strong) !important;
+  box-shadow: var(--ia-shadow) !important;
+  animation: iaModalPop 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.ia-modal-head, .ia-tabs, .ia-modal-foot { border-color: var(--ia-border) !important; }
+.ia-code-box {
+  background: var(--ia-code-bg) !important;
+  color: var(--ia-code-ink) !important;
+  border-color: var(--ia-border) !important;
+}
+.ia-launch-box, .ia-mission-item, .ia-toggle-row {
+  background: var(--ia-surface-2) !important;
+  border-color: var(--ia-border) !important;
+  color: var(--ia-ink) !important;
+}
+.ia-mission-item { transition: transform 0.16s ease, border-color 0.18s ease; }
+.ia-mission-item:hover { border-color: var(--ia-border-strong) !important; transform: translateY(-1px); }
+.ia-tab { border-color: var(--ia-border) !important; color: var(--ia-ink-soft) !important; }
+.ia-tab.active { background: var(--ia-accent) !important; color: #ffffff !important; border-color: transparent !important; }
+.ia-resume-banner {
+  background: var(--ia-surface-2) !important;
+  color: var(--ia-ink) !important;
+  border: 1px solid var(--ia-accent) !important;
+  box-shadow: 0 4px 18px var(--ia-accent-glow);
+  animation: itachiFadeUp 0.22s ease both;
+}
+
+/* Quick Theme Toggle Button in Header */
+.ia-theme-pill-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  height: 32px; padding: 0 11px; border-radius: 999px;
+  border: 1px solid var(--ia-border-strong);
+  background: var(--ia-surface-2); color: var(--ia-ink);
+  font-size: 11.5px; font-weight: 700; cursor: pointer;
+  margin-right: 6px;
+}
+.ia-theme-pill-btn:hover { border-color: var(--ia-accent); box-shadow: 0 0 0 2px var(--ia-accent-glow); }
+
+/* Clean Theme-Aware Scrollbars */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--ia-border-strong); border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: var(--ia-muted); }
+
+
+/* ============================================================================
+ * V114 WHOLE-APP UI ENHANCEMENT (Composer Bar, '+' Sheet, Bubbles, Subpages)
+ * ============================================================================ */
+
+/* 1. Bottom Composer Bar & 3 Action Buttons (+, Mic, Send) */
+.composer-bar {
+  background: var(--ia-surface-2) !important;
+  border: 1px solid var(--ia-border-strong) !important;
+  border-radius: 26px !important;
+  padding: 6px 8px !important;
+  gap: 6px !important;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.04) !important;
+  transition: border-color 0.2s ease, box-shadow 0.22s ease, background-color 0.2s ease !important;
+}
+.composer-bar:focus-within {
+  background: var(--ia-surface) !important;
+  border-color: var(--ia-accent) !important;
+  box-shadow: 0 0 0 3px var(--ia-accent-glow), 0 12px 32px rgba(0, 0, 0, 0.22) !important;
+}
+.bar-circle-btn {
+  width: 38px !important; height: 38px !important;
+  border-radius: 999px !important;
+  background: var(--ia-surface-3) !important;
+  color: var(--ia-ink) !important;
+  border: 1px solid var(--ia-border) !important;
+  display: inline-flex; align-items: center; justify-content: center;
+  transition: transform 0.14s ease, background-color 0.18s ease, border-color 0.18s ease !important;
+}
+.bar-circle-btn:hover {
+  background: var(--ia-surface) !important;
+  border-color: var(--ia-border-strong) !important;
+  transform: translateY(-1px);
+}
+#plusBtn {
+  background: var(--ia-surface-3) !important;
+}
+.send-voice-btn {
+  width: 40px !important; height: 40px !important;
+  border-radius: 999px !important;
+  background: var(--ia-ink) !important;
+  color: var(--ia-bg) !important;
+  border: none !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22) !important;
+}
+.send-voice-btn:hover {
+  transform: scale(1.04);
+  box-shadow: 0 6px 18px var(--ia-accent-glow) !important;
+}
+
+/* Chat / Task Segmented Pill */
+.g-mode-toggle {
+  background: var(--ia-surface-2) !important;
+  border: 1px solid var(--ia-border) !important;
+  border-radius: 999px !important;
+  padding: 3px !important;
+}
+.g-mode-seg {
+  border-radius: 999px !important;
+  color: var(--ia-muted) !important;
+  font-weight: 600 !important;
+  transition: all 0.18s ease !important;
+}
+.g-mode-seg.active {
+  background: var(--ia-ink) !important;
+  color: var(--ia-bg) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18) !important;
+}
+
+/* 2. '+' Bottom Sheet & Tiles (Dual-Theme Pure Black / Pure White) */
+.plus-menu-backdrop.open {
+  background: rgba(0, 0, 0, 0.56) !important;
+  backdrop-filter: blur(4px) !important;
+}
+.plus-sheet {
+  background: var(--ia-surface) !important;
+  color: var(--ia-ink) !important;
+  border-top: 1px solid var(--ia-border-strong) !important;
+  border-radius: 24px 24px 0 0 !important;
+  box-shadow: 0 -16px 48px rgba(0, 0, 0, 0.32) !important;
+}
+.plus-sheet-handle {
+  background: var(--ia-border-strong) !important;
+}
+.plus-tile {
+  background: var(--ia-surface-2) !important;
+  color: var(--ia-ink) !important;
+  border: 1px solid var(--ia-border) !important;
+  border-radius: 16px !important;
+  transition: transform 0.16s ease, border-color 0.18s ease, background-color 0.18s ease !important;
+}
+.plus-tile:hover {
+  background: var(--ia-surface-3) !important;
+  border-color: var(--ia-accent) !important;
+  transform: translateY(-2px);
+}
+.plus-row {
+  background: transparent !important;
+  color: var(--ia-ink) !important;
+  border-radius: 14px !important;
+  transition: background-color 0.15s ease !important;
+}
+.plus-row:hover {
+  background: var(--ia-surface-2) !important;
+}
+.plus-row-icon {
+  background: var(--ia-surface-2) !important;
+  color: var(--ia-ink) !important;
+  border: 1px solid var(--ia-border) !important;
+}
+.plus-row-sub { color: var(--ia-muted) !important; }
+
+/* 3. Chat Bubbles, Trace Accordions & Action Bars */
+.msg-row.user .msg-bubble,
+.msg-row.user .user-bubble {
+  background: var(--ia-surface-2) !important;
+  color: var(--ia-ink) !important;
+  border: 1px solid var(--ia-border) !important;
+  border-radius: 18px 18px 4px 18px !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06) !important;
+}
+.msg-row.ai .ai-content,
+.msg-row.ai .msg-bubble {
+  color: var(--ia-ink) !important;
+}
+.msg-row.ai details {
+  background: var(--ia-surface-2) !important;
+  border: 1px solid var(--ia-border) !important;
+  border-radius: 12px !important;
+  padding: 8px 12px !important;
+  margin-top: 8px !important;
+}
+.msg-row.ai details summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 12px;
+  color: var(--ia-ink-soft) !important;
+}
+.ai-action-bar, .ai-icon-btn {
+  color: var(--ia-muted) !important;
+}
+.ai-icon-btn:hover {
+  color: var(--ia-ink) !important;
+  background: var(--ia-surface-2) !important;
+}
+
+/* 4. Sub-Pages, Settings Cards, Voice Live Bar & Slash Menu */
+.g-sub-header {
+  background: var(--ia-glass) !important;
+  color: var(--ia-ink) !important;
+  border-bottom: 1px solid var(--ia-border) !important;
+  backdrop-filter: blur(16px) !important;
+}
+.g-list-card, .g-list-item, .g-settings-group {
+  background: var(--ia-surface-2) !important;
+  color: var(--ia-ink) !important;
+  border-color: var(--ia-border) !important;
+}
+.g-list-title { color: var(--ia-ink) !important; }
+.g-list-sub, .g-list-right { color: var(--ia-muted) !important; }
+
+.voice-live-bar,
+.active-tool-chip,
+.g-slash-menu {
+  background: var(--ia-surface-2) !important;
+  color: var(--ia-ink) !important;
+  border: 1px solid var(--ia-border-strong) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16) !important;
+}
+.g-slash-item:hover, .g-slash-item.active {
+  background: var(--ia-surface-3) !important;
+}
+
+
+/* ============================================================================
+ * V114 HOME SCREEN HERO, ITACHI SHARINGAN AURA & SLEEK 3-LINE SUGGESTIONS
+ * ============================================================================ */
+@keyframes iaEyeAura {
+  0%, 100% { box-shadow: 0 0 28px rgba(220, 38, 38, 0.34), 0 0 64px rgba(220, 38, 38, 0.14); }
+  50% { box-shadow: 0 0 42px rgba(239, 68, 68, 0.54), 0 0 88px rgba(220, 38, 38, 0.24); }
+}
+.g-home-emblem {
+  border-radius: 999px !important;
+  padding: 6px !important;
+  background: radial-gradient(circle, rgba(220,38,38,0.18) 0%, transparent 72%) !important;
+  animation: iaEyeAura 3.4s ease-in-out infinite !important;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  cursor: pointer;
+}
+.g-home-emblem:hover {
+  transform: scale(1.07) rotate(24deg) !important;
+}
+.g-home-emblem:active {
+  transform: scale(0.95) rotate(120deg) !important;
+}
+.welcome-title {
+  color: var(--ia-ink) !important;
+  font-weight: 400 !important;
+  letter-spacing: -0.025em !important;
+  margin-top: 10px !important;
+}
+.ia-home-subtitle {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--ia-muted);
+  background: var(--ia-surface-2);
+  border: 1px solid var(--ia-border);
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-top: 6px;
+  display: inline-block;
+}
+.g-home-suggestions {
+  gap: 8px !important;
+  margin-top: 18px !important;
+}
+.g-suggest-row {
+  background: var(--ia-surface-2) !important;
+  color: var(--ia-ink) !important;
+  border: 1px solid var(--ia-border) !important;
+  border-radius: 14px !important;
+  padding: 11px 14px !important;
+  font-weight: 400 !important;
+  transition: transform 0.16s ease, border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease !important;
+}
+.g-suggest-row:hover {
+  background: var(--ia-surface-3) !important;
+  border-color: var(--ia-border-strong) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.14) !important;
+}
+.g-suggest-row.ia-suggest-highlight {
+  border-color: var(--ia-accent) !important;
+  box-shadow: 0 4px 16px var(--ia-accent-glow) !important;
+}
+.g-suggest-ic {
+  color: var(--ia-ink-soft) !important;
+}
+
+
+/* ============================================================================
+ * V114 UNIFIED SAFE-AREA (CAMERA NOTCH PROTECTION) & PREMIUM UI POLISH
+ * ============================================================================ */
+/* Match Library & Image (.top-header) exact top clearance on ALL sub-pages & settings */
+#gViewSettings,
+.g-page-view.sub-page {
+  padding-top: calc(12px + var(--safe-top, env(safe-area-inset-top, 0px))) !important;
+}
+.g-page-view.sub-page .g-sub-header,
+#gViewSettings .g-sub-header {
+  min-height: 52px !important;
+  padding: 4px 0 10px !important;
+  margin-bottom: 14px !important;
+  display: flex !important;
+  align-items: center !important;
+  border-bottom: 1px solid var(--ia-border) !important;
+}
+.g-sub-title {
+  font-size: 16.5px !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.01em !important;
+  color: var(--ia-ink) !important;
+  line-height: 1.3 !important;
+}
+
+/* Protect all full-screen overlays, modals & sheets from camera punch-hole overlap */
+#testGuideOverlay,
+#iaMissionOverlay,
+#iaSwarmOverlay,
+#iaV86Overlay,
+#iaV87Overlay,
+#iaV88Overlay,
+#iaV90Overlay,
+#iaV91Overlay {
+  padding-top: calc(16px + var(--safe-top, env(safe-area-inset-top, 0px))) !important;
+  box-sizing: border-box !important;
+}
+#testGuideOverlay > div,
+#iaMissionOverlay > div,
+#iaSwarmOverlay > div,
+#iaV86Overlay > div,
+#iaV87Overlay > div,
+#iaV88Overlay > div,
+#iaV90Overlay > div,
+#iaV91Overlay > div {
+  max-height: calc(100dvh - var(--safe-top, env(safe-area-inset-top, 0px)) - 20px) !important;
+}
+.sheet-backdrop {
+  padding-top: calc(14px + var(--safe-top, env(safe-area-inset-top, 0px))) !important;
+}
+.sheet-card {
+  max-height: calc(100dvh - var(--safe-top, env(safe-area-inset-top, 0px)) - 24px) !important;
+}
+
+/* Premium Elevation, Glass Polish & Refined Spacing Across the Entire App */
+.top-header {
+  backdrop-filter: blur(18px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(140%) !important;
+}
+.g-card-group,
+.g-doc-card,
+.g-tool-row,
+.g-visual-card {
+  background: var(--ia-surface-2) !important;
+  border: 1px solid var(--ia-border) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06) !important;
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.18s ease, box-shadow 0.2s ease !important;
+}
+.g-doc-card:hover,
+.g-tool-row:hover,
+.g-visual-card:hover {
+  border-color: var(--ia-border-strong) !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12) !important;
+}
+.g-list-title {
+  font-weight: 500 !important;
+  letter-spacing: -0.01em !important;
+}
+.g-page-section-label,
+.g-section-label {
+  font-size: 11.5px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase !important;
+  color: var(--ia-muted) !important;
+}
+.g-dnav-item {
+  border-radius: 12px !important;
+  font-weight: 500 !important;
+  transition: background-color 0.15s ease, color 0.15s ease !important;
+}
+.g-dnav-item.active {
+  background: var(--ia-surface-3) !important;
+  border: 1px solid var(--ia-border) !important;
+}
+.composer-bar {
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.14) !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+.composer-bar:focus-within {
+  border-color: var(--ia-border-strong) !important;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.2) !important;
+}
+
+
+/* ============================================================================
+ * V114 FLAGSHIP 4-THEME PREMIUM DESIGN SYSTEM (Apple / Linear / Vercel Tokens)
+ * ============================================================================ */
+/* 1. Obsidian Premium (Layered Dark Glass + Signature Crimson Accent) */
+html[data-ia-theme="premium"], body[data-ia-theme="premium"] {
+  --ia-bg: #060609;
+  --ia-surface: rgba(14, 14, 19, 0.86);
+  --ia-surface-2: rgba(20, 20, 27, 0.84);
+  --ia-surface-3: rgba(30, 30, 40, 0.90);
+  --ia-ink: #f5f5f7;
+  --ia-ink-soft: #d4d4dc;
+  --ia-muted: #8e8e9c;
+  --ia-border: rgba(255, 255, 255, 0.085);
+  --ia-border-strong: rgba(255, 255, 255, 0.16);
+  --ia-accent: #e11d48;
+  --ia-accent-glow: rgba(225, 29, 72, 0.22);
+}
+body[data-ia-theme="premium"] {
+  background: radial-gradient(120% 60% at 50% -10%, rgba(225, 29, 72, 0.10) 0%, #060609 55%, #040406 100%) !important;
+}
+
+/* 2. Pure Black (True AMOLED) */
+html[data-ia-theme="dark"], body[data-ia-theme="dark"] {
+  --ia-bg: #000000;
+  --ia-surface: #0a0a0d;
+  --ia-surface-2: #111116;
+  --ia-surface-3: #191920;
+  --ia-ink: #f5f5f7;
+  --ia-ink-soft: #d4d4d8;
+  --ia-muted: #8b8b96;
+  --ia-border: rgba(255, 255, 255, 0.08);
+  --ia-border-strong: rgba(255, 255, 255, 0.15);
+}
+
+/* 3. Liquid Glass (Apple-Inspired Frosted Translucent Depth) */
+html[data-ia-theme="glass"], body[data-ia-theme="glass"] {
+  --ia-bg: #080910;
+  --ia-surface: rgba(255, 255, 255, 0.06);
+  --ia-surface-2: rgba(255, 255, 255, 0.085);
+  --ia-surface-3: rgba(255, 255, 255, 0.13);
+  --ia-ink: #f8fafc;
+  --ia-ink-soft: #e2e8f0;
+  --ia-muted: #94a3b8;
+  --ia-border: rgba(255, 255, 255, 0.15);
+  --ia-border-strong: rgba(255, 255, 255, 0.26);
+  --ia-accent: #f43f5e;
+  --ia-accent-glow: rgba(244, 63, 94, 0.28);
+}
+body[data-ia-theme="glass"] {
+  background: radial-gradient(circle at 18% 12%, rgba(225, 29, 72, 0.20) 0%, transparent 46%),
+              radial-gradient(circle at 84% 78%, rgba(99, 102, 241, 0.16) 0%, transparent 48%),
+              #07080f !important;
+}
+body[data-ia-theme="glass"] .g-card-group,
+body[data-ia-theme="glass"] .g-doc-card,
+body[data-ia-theme="glass"] .g-suggest-row,
+body[data-ia-theme="glass"] .composer-bar,
+body[data-ia-theme="glass"] .sheet-card {
+  backdrop-filter: blur(24px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(160%) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 12px 32px rgba(0, 0, 0, 0.28) !important;
+}
+
+/* Flagship Cohesive Styling for ALL Hub Modals (No Garish Rainbow Blue/Green) */
+#iaMissionOverlay, #iaSwarmOverlay, #iaV86Overlay, #iaV87Overlay, #iaV88Overlay, #iaV90Overlay, #iaV91Overlay {
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+}
+#iaMissionOverlay > div, #iaSwarmOverlay > div, #iaV86Overlay > div, #iaV87Overlay > div, #iaV88Overlay > div, #iaV90Overlay > div, #iaV91Overlay > div {
+  background: var(--ia-surface) !important;
+  color: var(--ia-ink) !important;
+  border: 1px solid var(--ia-border-strong) !important;
+  border-radius: 22px !important;
+  backdrop-filter: blur(26px) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(150%) !important;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+}
+.ia-tab {
+  background: var(--ia-surface-2) !important;
+  color: var(--ia-muted) !important;
+  border: 1px solid var(--ia-border) !important;
+  border-radius: 12px !important;
+  font-weight: 500 !important;
+  min-height: 38px !important;
+  transition: all 0.16s ease !important;
+}
+.ia-tab.active,
+button[style*="#2563eb"],
+button[style*="#3b82f6"] {
+  background: var(--ia-ink) !important;
+  color: var(--ia-bg) !important;
+  border-color: var(--ia-ink) !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18) !important;
+}
+button[style*="#10b981"],
+button[style*="#059669"],
+button[style*="#16a34a"],
+.ia-btn-primary {
+  background: linear-gradient(135deg, #e11d48 0%, #be123c 100%) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 14px !important;
+  font-weight: 500 !important;
+  min-height: 44px !important;
+  box-shadow: 0 6px 20px rgba(225, 29, 72, 0.28) !important;
+}
+button[style*="#10b981"]:hover,
+.ia-btn-primary:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+/* Premium Theme Picker Modal */
+.ia-theme-picker-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  background: rgba(0, 0, 0, 0.62);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  padding: calc(16px + var(--safe-top, env(safe-area-inset-top, 0px))) 12px calc(18px + var(--safe-bottom, env(safe-area-inset-bottom, 0px)));
+}
+.ia-theme-picker-card {
+  width: 100%;
+  max-width: 460px;
+  background: var(--ia-surface);
+  color: var(--ia-ink);
+  border: 1px solid var(--ia-border-strong);
+  border-radius: 24px;
+  padding: 18px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(26px);
+  -webkit-backdrop-filter: blur(26px);
+}
+.ia-tp-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.ia-tp-title { font-size: 16px; font-weight: 600; letter-spacing: -0.015em; }
+.ia-tp-sub { font-size: 11.5px; color: var(--ia-muted); margin-top: 2px; }
+.ia-tp-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+.ia-tp-opt {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 12px;
+  border-radius: 16px;
+  background: var(--ia-surface-2);
+  border: 1.5px solid var(--ia-border);
+  color: var(--ia-ink);
+  cursor: pointer;
+  text-align: left;
+  transition: transform 0.15s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.ia-tp-opt.active {
+  border-color: var(--ia-accent);
+  box-shadow: 0 0 0 3px var(--ia-accent-glow);
+}
+.ia-tp-swatch {
+  width: 100%;
+  height: 36px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+.ia-tp-swatch span {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: #e11d48;
+  box-shadow: 0 0 10px rgba(225, 29, 72, 0.6);
+}
+.sw-premium { background: linear-gradient(135deg, #161018 0%, #07070c 100%); }
+.sw-dark { background: #000000; }
+.sw-light { background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%); border-color: #e2e8f0; }
+.sw-glass { background: linear-gradient(135deg, rgba(225,29,72,0.28) 0%, rgba(99,102,241,0.22) 55%, #090b14 100%); }
+.ia-tp-name { font-size: 13px; font-weight: 600; }
+.ia-tp-desc { font-size: 11px; color: var(--ia-muted); line-height: 1.3; }
+
+
+/* Keep header-right cleanly shifted to the right edge with no overlap */
+.header-right {
+  margin-left: auto !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  flex-shrink: 0 !important;
+}
+
+
+/* ============================================================================
+ * V114 TOP AGENT HUB BUTTON & TIGHTLY-FITTED HOME / CARD LAYOUT
+ * ============================================================================ */
+.ia-top-hub-btn {
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  border-radius: 999px;
+  border: 1px solid var(--ia-border-strong);
+  background: var(--ia-surface-2);
+  color: var(--ia-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.14s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+.ia-top-hub-btn:hover {
+  border-color: var(--ia-accent);
+  box-shadow: 0 0 0 2px var(--ia-accent-glow);
+  transform: translateY(-1px);
+}
+.top-header {
+  gap: 6px !important;
+  flex-wrap: nowrap !important;
+}
+.header-left {
+  min-width: 0 !important;
+  flex: 1 1 auto !important;
+  overflow: hidden !important;
+}
+.g-model-dropdown {
+  min-width: 0 !important;
+  max-width: 100% !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+}
+.g-model-dropdown .g-model-sub {
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+@media (max-width: 440px) {
+  .g-model-dropdown .g-model-sub { display: none !important; }
+  .ia-theme-pill-btn { padding: 0 9px !important; font-size: 11px !important; height: 30px !important; margin-right: 0 !important; }
+  .ia-top-hub-btn { width: 30px; height: 30px; min-width: 30px; font-size: 13px; }
+}
+
+/* Tighter, balanced vertical fit on Home Screen (no scattered gaps) */
+.welcome-screen {
+  display: flex;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 18px !important;
+  padding: 12px 16px 18px !important;
+  max-width: 560px !important;
+  margin: 0 auto !important;
+  width: 100% !important;
+}
+#welcomeScreen[style*="display: none"], #welcomeScreen[style*="display:none"], .welcome-screen.hidden { display: none !important; }
+.g-home-center {
+  margin: 0 auto !important;
+  gap: 10px !important;
+}
+.welcome-title {
+  margin-top: 6px !important;
+  margin-bottom: 0 !important;
+  line-height: 1.22 !important;
+}
+.g-home-suggestions {
+  width: 100% !important;
+  max-width: 480px !important;
+  margin: 0 auto !important;
+  gap: 7px !important;
+}
+.g-suggest-row {
+  padding: 10px 13px !important;
+  border-radius: 13px !important;
+}
+#gCustDiscover {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+#gCustDiscover .g-tool-row {
+  margin-bottom: 0 !important;
+  padding: 11px 13px !important;
+}
+
+/* Fix .g-tool-row icon-to-text gap (prevent space-between from pushing text away) */
+.g-tool-row {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 14px !important;
+  text-align: left !important;
+}
+.g-tool-row .g-tool-ic {
+  flex: 0 0 auto !important;
+}
+.g-tool-row > div:nth-child(2) {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  text-align: left !important;
+}
+
+/* Full-Screen Agent Studio Grid */
+#gViewAgentOs {
+  padding-top: calc(12px + var(--safe-top, env(safe-area-inset-top, 0px))) !important;
+}
+.ia-studio-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+.ia-studio-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 14px;
+  border-radius: 16px;
+  background: var(--ia-surface-2);
+  border: 1px solid var(--ia-border);
+  color: var(--ia-ink);
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.16s ease, box-shadow 0.18s ease;
+}
+.ia-studio-card:hover {
+  border-color: var(--ia-border-strong);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
+}
+.ia-sc-ic { font-size: 20px; line-height: 1.2; margin-bottom: 2px; }
+.ia-sc-title { font-size: 13.5px; font-weight: 600; color: var(--ia-ink); }
+.ia-sc-sub { font-size: 11.5px; color: var(--ia-muted); line-height: 1.3; }
+
+
+/* ============================================================================
+ * V114 FULL-SCREEN EDGE-TO-EDGE PRO HUBS (NO TINY FLOATING POPUPS!)
+ * ============================================================================ */
+#iaMissionOverlay,
+#iaSwarmOverlay,
+#iaV86Overlay,
+#iaV87Overlay,
+#iaV88Overlay,
+#iaV90Overlay,
+#iaV91Overlay {
+  padding: 0 !important;
+  background: var(--ia-bg, #060609) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  align-items: stretch !important;
+  justify-content: flex-start !important;
+}
+#iaMissionOverlay > div,
+#iaSwarmOverlay > div,
+#iaV86Overlay > div,
+#iaV87Overlay > div,
+#iaV88Overlay > div,
+#iaV90Overlay > div,
+#iaV91Overlay > div {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: 100dvh !important;
+  max-height: 100dvh !important;
+  border-radius: 0 !important;
+  border: none !important;
+  margin: 0 !important;
+  padding: calc(14px + var(--safe-top, env(safe-area-inset-top, 0px))) 16px calc(20px + var(--safe-bottom, env(safe-area-inset-bottom, 0px))) !important;
+  background: var(--ia-bg, #060609) !important;
+  box-shadow: none !important;
+  overflow-y: auto !important;
+}
+
+
+/* ============================================================================
+ * V114 REAL FULL-SCREEN PRO HUBS (.ia-modal-backdrop / .ia-modal-card)
+ * ============================================================================ */
+.ia-modal-backdrop {
+  z-index: 99998 !important;
+  padding: 0 !important;
+  background: var(--ia-bg, #060609) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  align-items: stretch !important;
+  justify-content: flex-start !important;
+}
+.ia-modal-backdrop > .ia-modal-card:not(.ia-safety-card) {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: 100dvh !important;
+  max-height: 100dvh !important;
+  transform: none !important;
+  animation: none !important;
+  border-radius: 0 !important;
+  border: none !important;
+  margin: 0 !important;
+  padding: calc(14px + var(--safe-top, env(safe-area-inset-top, 0px))) 16px calc(22px + var(--safe-bottom, env(safe-area-inset-bottom, 0px))) !important;
+  background: var(--ia-bg, #060609) !important;
+  color: var(--ia-ink, #f5f5f7) !important;
+  box-shadow: none !important;
+  overflow-y: auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+.ia-modal-backdrop:has(.ia-safety-card) {
+  padding: 16px !important;
+  background: rgba(0, 0, 0, 0.72) !important;
+  backdrop-filter: blur(10px) !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+
+/* ============================================================================
+ * V114 LIVE VOICE CALL MODE (FULL-SCREEN ANIMATED ORB)
+ * ============================================================================ */
+.ia-live-call-launch {
+  font-size: 15px !important;
+  line-height: 1 !important;
+}
+.ia-live-call-overlay.open { display: flex !important; }
+.ia-live-call-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100050;
+  background-color: #050508 !important;
+  background-image: radial-gradient(circle at 50% 34%, rgba(225, 29, 72, 0.14) 0%, rgba(5, 5, 8, 0.96) 58%, #000000 100%) !important;
+  color: #f5f5f7;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: calc(16px + var(--safe-top, env(safe-area-inset-top, 0px))) 18px calc(24px + var(--safe-bottom, env(safe-area-inset-bottom, 0px)));
+  box-sizing: border-box;
+}
+.ia-lc-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.ia-lc-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+.ia-lc-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #22c55e;
+  box-shadow: 0 0 8px #22c55e;
+}
+.ia-lc-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin: auto 0;
+}
+@keyframes iaOrbPulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 36px rgba(225, 29, 72, 0.45), 0 0 78px rgba(225, 29, 72, 0.18); }
+  50% { transform: scale(1.08); box-shadow: 0 0 54px rgba(244, 63, 94, 0.72), 0 0 110px rgba(225, 29, 72, 0.34); }
+}
+@keyframes iaOrbSpin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+.ia-lc-orb {
+  position: relative;
+  width: 132px;
+  height: 132px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: radial-gradient(circle at 35% 30%, #27272f 0%, #111116 58%, #070709 100%);
+  border: 1.5px solid rgba(225, 29, 72, 0.55);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  animation: iaOrbPulse 2.4s ease-in-out infinite;
+}
+.ia-lc-orb[data-phase="thinking"] {
+  background: radial-gradient(circle at 38% 32%, #6366f1 0%, #312e81 55%, #090914 100%);
+}
+.ia-lc-orb[data-phase="speaking"] {
+  animation: iaOrbPulse 1.1s ease-in-out infinite;
+}
+.ia-lc-orb-ring {
+  position: absolute;
+  inset: -12px;
+  border-radius: 999px;
+  border: 1.5px dashed rgba(255, 255, 255, 0.24);
+  animation: iaOrbSpin 9s linear infinite;
+}
+.ia-lc-orb-core {
+  font-size: 38px;
+  text-shadow: 0 0 18px rgba(255, 255, 255, 0.7);
+}
+.ia-lc-status {
+  font-size: 14px;
+  font-weight: 500;
+  color: #e4e4e7;
+  text-align: center;
+}
+.ia-lc-transcript {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 18px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 165px;
+  overflow-y: auto;
+}
+.ia-lc-line {
+  display: flex;
+  gap: 8px;
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+.ia-lc-who {
+  flex: 0 0 44px;
+  font-weight: 700;
+  color: #fb7185;
+}
+.ia-lc-fallback {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+.ia-lc-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 12px;
+}
+.ia-lc-ctrl-btn {
+  flex: 1;
+  max-width: 170px;
+  height: 48px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.10);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ia-lc-end-btn {
+  background: #e11d48;
+  border-color: transparent;
+}
+
+@keyframes iaWaveBar {
+  0%, 100% { height: 6px; opacity: 0.45; }
+  50% { height: 26px; opacity: 1; }
+}
+.ia-lc-wave {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 30px;
+}
+.ia-lc-wave span {
+  width: 4px;
+  height: 6px;
+  border-radius: 999px;
+  background: #f43f5e;
+  transition: height 0.2s ease;
+}
+.ia-lc-wave[data-phase="listening"] span,
+.ia-lc-wave[data-phase="speaking"] span {
+  animation: iaWaveBar 0.85s ease-in-out infinite;
+}
+.ia-lc-wave[data-phase="speaking"] span { background: #38bdf8; }
+.ia-lc-wave span:nth-child(2) { animation-delay: 0.1s; }
+.ia-lc-wave span:nth-child(3) { animation-delay: 0.2s; }
+.ia-lc-wave span:nth-child(4) { animation-delay: 0.3s; }
+.ia-lc-wave span:nth-child(5) { animation-delay: 0.2s; }
+.ia-lc-wave span:nth-child(6) { animation-delay: 0.1s; }
+.ia-lc-wave span:nth-child(7) { animation-delay: 0.05s; }
+
+
+/* ============================================================================
+ * V114 PERPLEXITY-INSPIRED MATTE OBSIDIAN & FLOATING VOICE SHEET
+ * ============================================================================ */
+html[data-ia-theme="premium"], body[data-ia-theme="premium"] {
+  --ia-bg: #111214 !important;
+  --ia-surface: #18191c !important;
+  --ia-surface-2: #1e2024 !important;
+  --ia-surface-3: #26282e !important;
+  --ia-ink: #f3f4f6 !important;
+  --ia-ink-soft: #d1d5db !important;
+  --ia-muted: #8b909a !important;
+  --ia-border: rgba(255, 255, 255, 0.08) !important;
+  --ia-border-strong: rgba(255, 255, 255, 0.14) !important;
+}
+body[data-ia-theme="premium"] {
+  background: #111214 !important;
+}
+
+.ia-live-call-overlay.open { display: flex !important; }
+.ia-live-call-overlay {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 100050 !important;
+  background-color: rgba(0, 0, 0, 0.48) !important;
+  background-image: none !important;
+  backdrop-filter: blur(4px) !important;
+  -webkit-backdrop-filter: blur(4px) !important;
+  display: none;
+  flex-direction: column;
+  justify-content: flex-end !important;
+  align-items: center !important;
+  padding: 12px 10px calc(12px + var(--safe-bottom, env(safe-area-inset-bottom, 0px))) !important;
+}
+.ia-px-sheet {
+  width: 100%;
+  max-width: 520px;
+  background: #191b1f;
+  color: #f3f4f6;
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: 26px;
+  padding: 10px 18px 18px;
+  box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.55);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.ia-px-handle {
+  width: 36px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  margin: 0 auto 2px;
+}
+.ia-px-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.ia-px-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #9ca3af;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+.ia-px-mini-btn {
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  background: rgba(255, 255, 255, 0.06);
+  color: #e5e7eb;
+  font-size: 11.5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.ia-px-captions {
+  min-height: 88px;
+  max-height: 160px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ia-px-ai-txt {
+  font-size: 15.5px;
+  line-height: 1.45;
+  font-weight: 400;
+  color: #f3f4f6;
+}
+.ia-px-user-txt {
+  font-size: 12.5px;
+  line-height: 1.35;
+  color: #9ca3af;
+}
+.ia-px-hint {
+  text-align: center;
+  font-size: 12.5px;
+  color: #6b7280;
+  margin-top: 4px;
+}
+.ia-px-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 4px;
+}
+@keyframes iaPxOrb {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 18px rgba(34, 211, 238, 0.45), inset 0 0 14px rgba(56, 189, 248, 0.65); }
+  50% { transform: scale(1.09); box-shadow: 0 0 28px rgba(45, 212, 191, 0.72), inset 0 0 18px rgba(103, 232, 249, 0.85); }
+}
+.ia-px-orb {
+  width: 46px;
+  height: 46px;
+  border-radius: 999px;
+  border: 1px solid rgba(103, 232, 249, 0.45);
+  background: radial-gradient(circle at 32% 28%, #67e8f9 0%, #0891b2 48%, #0f172a 100%);
+  cursor: pointer;
+  flex-shrink: 0;
+  animation: iaPxOrb 2.2s ease-in-out infinite;
+}
+.ia-px-orb[data-phase="speaking"] {
+  background: radial-gradient(circle at 32% 28%, #fda4af 0%, #e11d48 52%, #18060c 100%);
+  border-color: rgba(251, 113, 133, 0.6);
+  animation: iaPxOrb 1.0s ease-in-out infinite;
+}
+.ia-px-center-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #272930;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  padding: 4px 8px;
+}
+.ia-px-ic-btn {
+  width: 38px;
+  height: 36px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: #e5e7eb;
+  font-size: 15px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.ia-px-ic-btn:hover { background: rgba(255, 255, 255, 0.08); }
+.ia-px-close-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  background: #272930;
+  color: #f3f4f6;
+  font-size: 16px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+
+/* ============================================================================
+ * V114 PERPLEXITY-GRADE DESIGN SYSTEM (BLACK MODE + WHITE MODE)
+ *   - Matte Charcoal Dark (#191a1a) & Alabaster White (#fcfcf9)
+ *   - Perplexity Teal Section Headers (#22b8cf dark / #1b7a85 light)
+ *   - Editorial Serif Hero Titles + Ultra-Clean 400/500 Sans Body
+ *   - Borderless Airy Settings Rows + Dashed 2-Col Studio/Automation Cards
+ * ============================================================================ */
+html[data-ia-theme="premium"], body[data-ia-theme="premium"],
+html[data-ia-theme="dark"], body[data-ia-theme="dark"] {
+  --ia-bg: #141516 !important;
+  --ia-surface: #1b1c1e !important;
+  --ia-surface-2: #202224 !important;
+  --ia-surface-3: #282a2d !important;
+  --ia-ink: #eceef0 !important;
+  --ia-ink-soft: #c5c9cf !important;
+  --ia-muted: #848992 !important;
+  --ia-border: rgba(255, 255, 255, 0.08) !important;
+  --ia-border-strong: rgba(255, 255, 255, 0.14) !important;
+  --ia-teal: #22b8cf;
+  --ia-accent: #22b8cf !important;
+  --ia-accent-glow: rgba(34, 184, 207, 0.22) !important;
+}
+html[data-ia-theme="dark"], body[data-ia-theme="dark"] {
+  --ia-bg: #000000 !important;
+  --ia-surface: #0b0c0d !important;
+  --ia-surface-2: #141517 !important;
+}
+html.light-theme, body.light-theme,
+html[data-ia-theme="light"], body[data-ia-theme="light"] {
+  --ia-bg: #fcfcf9 !important;
+  --ia-surface: #ffffff !important;
+  --ia-surface-2: #f3f3ee !important;
+  --ia-surface-3: #eaeae2 !important;
+  --ia-ink: #13343b !important;
+  --ia-ink-soft: #334b50 !important;
+  --ia-muted: #6b7280 !important;
+  --ia-border: rgba(19, 52, 59, 0.09) !important;
+  --ia-border-strong: rgba(19, 52, 59, 0.16) !important;
+  --ia-teal: #1b7a85;
+  --ia-accent: #1b7a85 !important;
+  --ia-accent-glow: rgba(27, 122, 133, 0.18) !important;
+}
+body[data-ia-theme="premium"],
+body[data-ia-theme="dark"],
+body[data-ia-theme="light"],
+body.light-theme {
+  background: var(--ia-bg) !important;
+  color: var(--ia-ink) !important;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+}
+
+/* Editorial Serif Hero Headlines (like Perplexity "Set it and forget it") */
+.welcome-title,
+#gViewStudents > div:first-child > div:last-child,
+#gViewAgentOs .g-sub-title {
+  font-family: 'Newsreader', 'Instrument Serif', Georgia, serif !important;
+  font-weight: 400 !important;
+  letter-spacing: -0.02em !important;
+}
+
+/* Top Header: Ultra-clean minimal Perplexity bar */
+.top-header {
+  background: transparent !important;
+  border-bottom: none !important;
+  backdrop-filter: none !important;
+}
+.g-model-dropdown {
+  background: transparent !important;
+  border: none !important;
+  font-weight: 500 !important;
+  color: var(--ia-ink) !important;
+}
+.top-header .icon-btn,
+.ia-top-hub-btn,
+.ia-theme-pill-btn {
+  background: var(--ia-surface-2) !important;
+  border: 1px solid var(--ia-border) !important;
+  color: var(--ia-ink) !important;
+}
+
+/* Teal Section Labels (Account, Security, Assistant, Profile, Appearance) */
+.g-section-label,
+.g-page-section-label,
+.g-drawer-sec-head {
+  color: var(--ia-teal, #22b8cf) !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.01em !important;
+  text-transform: none !important;
+  margin-top: 16px !important;
+  margin-bottom: 6px !important;
+}
+
+/* Perplexity-Style Borderless Airy Settings & Customise Rows */
+#gViewSettings .g-card-group,
+.sub-page .g-card-group {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+#gViewSettings .g-list-row,
+.sub-page .g-list-row {
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid var(--ia-border) !important;
+  border-radius: 0 !important;
+  padding: 13px 2px !important;
+}
+#gViewSettings .g-list-row:last-child,
+.sub-page .g-list-row:last-child {
+  border-bottom: none !important;
+}
+.g-list-title {
+  font-size: 14.5px !important;
+  font-weight: 400 !important;
+  color: var(--ia-ink) !important;
+}
+.g-list-sub,
+.g-list-right {
+  font-size: 12.5px !important;
+  color: var(--ia-muted) !important;
+}
+
+/* Perplexity-Style Dashed-Border 2-Column Studio & Template Cards */
+.ia-studio-grid {
+  gap: 10px !important;
+}
+.ia-studio-card {
+  background: var(--ia-surface) !important;
+  border: 1px dashed var(--ia-border-strong) !important;
+  border-radius: 16px !important;
+  padding: 14px !important;
+  box-shadow: none !important;
+}
+.ia-studio-card:hover {
+  background: var(--ia-surface-2) !important;
+  border-color: var(--ia-teal, #22b8cf) !important;
+}
+.ia-sc-title {
+  font-size: 13.5px !important;
+  font-weight: 500 !important;
+}
+.ia-sc-sub {
+  font-size: 11.5px !important;
+  color: var(--ia-muted) !important;
+}
+
+/* Perplexity-Style Clean Bottom Composer Bar */
+.composer-bar {
+  background: var(--ia-surface-2) !important;
+  border: 1px solid var(--ia-border-strong) !important;
+  border-radius: 24px !important;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.16) !important;
+}
+.send-voice-btn {
+  background: var(--ia-ink) !important;
+  color: var(--ia-bg) !important;
+}
+
+/* Clean Pill Tabs (Plugins | Skills | Discover | Installed style) */
+.g-pill-tab,
+.g-cat-pill,
+.ia-tab {
+  background: var(--ia-surface-2) !important;
+  border: 1px solid var(--ia-border) !important;
+  color: var(--ia-muted) !important;
+  border-radius: 999px !important;
+  font-weight: 500 !important;
+}
+.g-pill-tab.active,
+.g-cat-pill.active,
+.ia-tab.active {
+  background: var(--ia-surface-3) !important;
+  color: var(--ia-ink) !important;
+  border-color: var(--ia-border-strong) !important;
+}
+
+/* Primary Buttons in Perplexity Clean High-Contrast Pill Style */
+.save-btn,
+button[style*="#10b981"],
+.ia-btn-primary {
+  background: var(--ia-ink) !important;
+  color: var(--ia-bg) !important;
+  border: 1px solid transparent !important;
+  border-radius: 999px !important;
+  font-weight: 500 !important;
+  box-shadow: none !important;
+}
+
+/* Perplexity Plugins/Customise Borderless List Rows + Circular Back Buttons */
+#gViewCustomise .g-tool-row,
+#gViewLibrary .g-doc-card,
+#gViewScheduled .g-doc-card {
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid var(--ia-border) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 13px 2px !important;
+}
+#gViewCustomise .g-tool-row:hover,
+#gViewLibrary .g-doc-card:hover,
+#gViewScheduled .g-doc-card:hover {
+  background: rgba(255, 255, 255, 0.025) !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+.g-tool-ic {
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: 12px !important;
+  background: var(--ia-surface-2) !important;
+  border: 1px solid var(--ia-border) !important;
+}
+.g-sub-header .icon-btn,
+.ia-modal-head .ia-icon-x {
+  width: 36px !important;
+  height: 36px !important;
+  border-radius: 999px !important;
+  background: var(--ia-surface-2) !important;
+  border: 1px solid var(--ia-border) !important;
+}
+.g-search-bar,
+.field-input {
+  background: var(--ia-surface-2) !important;
+  border: 1px solid var(--ia-border) !important;
+  border-radius: 14px !important;
+}
+
+/* Perplexity Bottom Sheets (+ Options, Models & Modes) */
+.plus-sheet,
+.sheet-card {
+  background: var(--ia-surface) !important;
+  color: var(--ia-ink) !important;
+  border: 1px solid var(--ia-border-strong) !important;
+  border-radius: 26px 26px 0 0 !important;
+  box-shadow: 0 -14px 44px rgba(0, 0, 0, 0.48) !important;
+}
+.plus-sheet-handle,
+.sheet-handle {
+  width: 36px !important;
+  height: 4px !important;
+  background: var(--ia-border-strong) !important;
+}
+.plus-item,
+.slot-card {
+  background: var(--ia-surface-2) !important;
+  border: 1px solid var(--ia-border) !important;
+  border-radius: 16px !important;
+}
+.plus-item:hover,
+.slot-card:hover {
+  background: var(--ia-surface-3) !important;
+  border-color: var(--ia-teal, #22b8cf) !important;
+}
+
+/* Perplexity-Exact 2-Row Composer Layout & Calm Centered Home Screen */
+.composer-bar {
+  display: grid !important;
+  grid-template-columns: auto auto 1fr auto auto auto !important;
+  grid-template-rows: auto auto !important;
+  align-items: center !important;
+  gap: 8px 6px !important;
+  padding: 12px 12px 10px !important;
+  border-radius: 22px !important;
+}
+.composer-bar .composer-input {
+  grid-column: 1 / -1 !important;
+  grid-row: 1 !important;
+  width: 100% !important;
+  min-height: 26px !important;
+  padding: 2px 6px 4px !important;
+  font-size: 15px !important;
+}
+.composer-bar #plusBtn { grid-column: 1; grid-row: 2; }
+.composer-bar #liveCallBtn { grid-column: 4; grid-row: 2; }
+.composer-bar #micBtn { grid-column: 5; grid-row: 2; }
+.composer-bar #primaryActionBtn { grid-column: 6; grid-row: 2; }
+
+/* Calm Perplexity-grade Home emblem (subtle, no loud neon glow) */
+.g-home-emblem {
+  animation: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  opacity: 0.72 !important;
+}
+.g-home-emblem:hover {
+  opacity: 1 !important;
+}
+
+
+/* ============================================================================
+ * V114 PERPLEXITY-EXACT HOME BANNER, WATERMARK EMBLEM & AUTOMATIONS HERO
+ * ============================================================================ */
+.ia-px-top-banner {
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: var(--ia-surface-2);
+  border: 1px solid var(--ia-border);
+  color: var(--ia-teal, #22b8cf);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.g-home-emblem {
+  width: 64px !important;
+  height: 64px !important;
+  opacity: 0.42 !important;
+  padding: 0 !important;
+}
+.g-home-emblem svg {
+  width: 64px !important;
+  height: 64px !important;
+}
+.ia-px-auto-hero {
+  text-align: center;
+  padding: 18px 10px 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.ia-px-auto-icons {
+  display: flex;
+  gap: 10px;
+  font-size: 20px;
+  opacity: 0.85;
+}
+.ia-px-serif-h2 {
+  font-family: 'Newsreader', 'Instrument Serif', Georgia, serif;
+  font-size: 28px;
+  font-weight: 400;
+  margin: 0;
+  color: var(--ia-ink);
+  letter-spacing: -0.02em;
+}
+.ia-px-auto-sub {
+  font-size: 13px;
+  color: var(--ia-muted);
+  max-width: 320px;
+  margin: 0;
+  line-height: 1.45;
+}
+.ia-px-create-pill {
+  margin-top: 4px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: none;
+  background: var(--ia-ink);
+  color: var(--ia-bg);
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+
+/* ============================================================================
+ * V114 EXACT PERPLEXITY BLACK MODE (#141516) & CLEAN HOME CANVAS
+ * ============================================================================ */
+html[data-ia-theme="dark"], body[data-ia-theme="dark"],
+html[data-ia-theme="premium"], body[data-ia-theme="premium"] {
+  --bg: #141516 !important;
+  --bg-elevated: #1b1c1e !important;
+  --bg-card: #1e2024 !important;
+  --bg-input: #1e2024 !important;
+  --bg-hover: #26282d !important;
+  --g-bg: #141516 !important;
+  --g-surface: #1e2024 !important;
+  --g-text: #eceef0 !important;
+  --g-text-sec: #8b909a !important;
+  --g-text-muted: #6b7280 !important;
+  --g-hairline: rgba(255, 255, 255, 0.08) !important;
+  --g-border-crisp: rgba(255, 255, 255, 0.12) !important;
+  --border: rgba(255, 255, 255, 0.08) !important;
+  --border-strong: rgba(255, 255, 255, 0.14) !important;
+  --text: #eceef0 !important;
+  --text-sec: #9ca3af !important;
+  --text-muted: #6b7280 !important;
+  --ia-bg: #141516 !important;
+  --ia-surface: #1b1c1e !important;
+  --ia-surface-2: #1e2024 !important;
+  --ia-surface-3: #26282d !important;
+  --ia-ink: #eceef0 !important;
+  --ia-muted: #8b909a !important;
+}
+html[data-ia-theme="dark"] body,
+body[data-ia-theme="dark"],
+html[data-ia-theme="premium"] body,
+body[data-ia-theme="premium"],
+body[data-ia-theme="dark"] .app-shell,
+body[data-ia-theme="premium"] .app-shell,
+body[data-ia-theme="dark"] .main-area,
+body[data-ia-theme="premium"] .main-area,
+body[data-ia-theme="dark"] .g-page-view,
+body[data-ia-theme="premium"] .g-page-view,
+body[data-ia-theme="dark"] .nav-drawer,
+body[data-ia-theme="premium"] .nav-drawer,
+body[data-ia-theme="dark"] .right-drawer,
+body[data-ia-theme="premium"] .right-drawer {
+  background: #141516 !important;
+  background-color: #141516 !important;
+  color: #eceef0 !important;
+}
+body[data-ia-theme="light"] .app-shell,
+body.light-theme .app-shell,
+body.light-theme .main-area,
+body.light-theme .g-page-view,
+body.light-theme .nav-drawer {
+  background: #fcfcf9 !important;
+  color: #13343b !important;
+}
+
+/* Exact Perplexity Open-Space Home Screen (Banner at Top, Watermark in Center, Composer at Bottom) */
+.welcome-screen {
+  justify-content: space-between !important;
+  padding: 6px 16px 24px !important;
+  min-height: 100% !important;
+}
+.g-home-center {
+  margin: auto 0 !important;
+}
+.welcome-title,
+#quickBar {
+  display: none !important;
+}
+
+.ia-px-search-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 16px;
+  background: var(--ia-surface-2);
+  border: 1px solid var(--ia-border);
+  color: var(--ia-muted);
+  margin-bottom: 14px;
+}
+.ia-px-search-inp {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--ia-ink);
+  font-size: 13.5px;
+}
+.ia-px-circle-ic {
+  width: 34px !important;
+  height: 34px !important;
+  border-radius: 999px !important;
+  background: var(--ia-surface-2) !important;
+  border: 1px solid var(--ia-border) !important;
+  font-size: 14px !important;
+}
+
+/* Perplexity 3-Column Options Sheet Grid & Borderless Modes List */
+.plus-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr) !important;
+  gap: 10px !important;
+}
+.plus-item {
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  padding: 14px 8px !important;
+  border-radius: 16px !important;
+}
+.plus-row {
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid var(--ia-border) !important;
+  border-radius: 0 !important;
+  padding: 12px 4px !important;
+}
+.plus-row:last-child { border-bottom: none !important; }
+
+/* ============================================================================
+ * V114 HEADER BRAND TITLE VISIBILITY FIX (Black Mode + Light Mode)
+ * ============================================================================ */
+.header-center-wrap {
+  display: flex !important;
+  align-items: center !important;
+  flex: 1 !important;
+  text-align: left !important;
+  margin-left: 10px !important;
+}
+#headerBrandTitle {
+  display: block !important;
+  font: 500 22px/1 system-ui, -apple-system, sans-serif !important;
+  letter-spacing: 0.25px !important;
+  color: #e9e9ec !important;
+}
+html[data-ia-theme="light"] #headerBrandTitle,
+body.light-theme #headerBrandTitle {
+  color: #141516 !important;
+}
+
+/* ============================================================================
+ * V114 EXACT PERPLEXITY MATTE CHARCOAL BLACK MODE (#191a1a)
+ * ============================================================================ */
+html:not([data-ia-theme="light"]),
+html:not([data-ia-theme="light"]) body:not(.light-theme) {
+  --pp-bg: #191a1a;
+  --pp-card: #212325;
+  --pp-pill: #2a2c2e;
+  --pp-tx: #ececec;
+  --pp-mut: #8e9196;
+  --g-bg: #191a1a !important;
+  --g-surface: #212325 !important;
+  --g-surface-2: #2a2c2e !important;
+  --ia-bg: #191a1a !important;
+  --ia-surface: #212325 !important;
+  --ia-surface-2: #2a2c2e !important;
+  background: #191a1a !important;
+}
+html:not([data-ia-theme="light"]) #pplxRoot,
+html:not([data-ia-theme="light"]) .pp-sheet,
+html:not([data-ia-theme="light"]) .nav-drawer,
+html:not([data-ia-theme="light"]) .g-page-view,
+html:not([data-ia-theme="light"]) .ia-modal-backdrop,
+html:not([data-ia-theme="light"]) .ia-modal-backdrop > .ia-modal-card:not(.ia-safety-card) {
+  background: #191a1a !important;
+  color: #ececec !important;
+}
+html:not([data-ia-theme="light"]) .pp-comp,
+html:not([data-ia-theme="light"]) .composer-box,
+html:not([data-ia-theme="light"]) .g-composer-pill {
+  background: #212325 !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+html:not([data-ia-theme="light"]) #plusBtn,
+html:not([data-ia-theme="light"]) #micBtn,
+html:not([data-ia-theme="light"]) #pplxModelPill,
+html:not([data-ia-theme="light"]) .pp-seg,
+html:not([data-ia-theme="light"]) .pp-circ {
+  background: #2a2c2e !important;
+  color: #ececec !important;
+}
+html:not([data-ia-theme="light"]) #headerBrandTitle {
+  color: #ececec !important;
+}
+
+/* ============================================================================
+ * V114 EXACT PERPLEXITY 1:1 VISUAL MATCH (Header, Watermark, Single-Box Composer)
+ * ============================================================================ */
+html:not([data-ia-theme="light"]) .app-header,
+html:not([data-ia-theme="light"]) header,
+html:not([data-ia-theme="light"]) .welcome-screen,
+html:not([data-ia-theme="light"]) .chat-area,
+html:not([data-ia-theme="light"]) .composer-dock {
+  background: #191a1a !important;
+  background-image: none !important;
+}
+.app-header {
+  justify-content: flex-start !important;
+  gap: 10px !important;
+}
+.header-left {
+  flex: 0 0 auto !important;
+}
+.header-center-wrap {
+  flex: 1 1 auto !important;
+  justify-content: flex-start !important;
+  text-align: left !important;
+  margin-left: 2px !important;
+}
+.header-right {
+  flex: 0 0 auto !important;
+  margin-left: auto !important;
+}
+#headerBrandTitle {
+  font: 400 22px/1 system-ui, -apple-system, sans-serif !important;
+  letter-spacing: 0.2px !important;
+}
+/* Subtle monochrome center watermark instead of bright red glow */
+.home-ms-wrap, .home-ms-logo, #homeMsLogo {
+  filter: grayscale(1) contrast(1.05) !important;
+  opacity: 0.26 !important;
+  box-shadow: none !important;
+}
+.home-ms-wrap::before, .home-ms-wrap::after {
+  display: none !important;
+}
+/* Clean single-card composer (zero double-border box inside) */
+#chatInput, .composer-box textarea, .g-composer-pill textarea {
+  background: transparent !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+html:not([data-ia-theme="light"]) .pp-comp,
+html:not([data-ia-theme="light"]) .composer-box,
+html:not([data-ia-theme="light"]) .g-composer-pill {
+  background: #202224 !important;
+  border: 1px solid rgba(255, 255, 255, 0.06) !important;
+  border-radius: 26px !important;
+  box-shadow: none !important;
+}
+html:not([data-ia-theme="light"]) #pplxModelPill,
+html:not([data-ia-theme="light"]) .pp-pill {
+  background: #2a2c2e !important;
+  color: #ececec !important;
+  border-radius: 20px !important;
+  padding: 8px 15px !important;
+}
+html:not([data-ia-theme="light"]) .pp-seg {
+  background: #2a2c2e !important;
+}
+html:not([data-ia-theme="light"]) .pp-seg button.on {
+  background: #191a1a !important;
+  color: #ececec !important;
+}
+
+/* ============================================================================
+ * V114 UCHIHA CREST PERPLEXITY WATERMARK (#4a4d50 on #191A1A)
+ * ============================================================================ */
+#gHomeItachiEye, .g-home-emblem {
+  background: transparent !important;
+  box-shadow: none !important;
+  filter: none !important;
+  opacity: 1 !important;
+  width: 68px !important;
+  height: 74px !important;
+  color: #46494c !important;
+}
+#gHomeItachiEye .g-ms-svg {
+  width: 68px !important;
+  height: 74px !important;
+  filter: none !important;
+  opacity: 1 !important;
+}
+html[data-ia-theme="light"] #gHomeItachiEye,
+body.light-theme #gHomeItachiEye {
+  color: #c8cacd !important;
+}
+
+/* ============================================================================
+ * V114 EXACT PERPLEXITY 1:1 LAYOUT, CRISP EDGES & STATIC UCHIHA WATERMARK
+ * ============================================================================ */
+html:not([data-ia-theme="light"]),
+html:not([data-ia-theme="light"]) body:not(.light-theme),
+html:not([data-ia-theme="light"]) .app-shell,
+html:not([data-ia-theme="light"]) .top-header,
+html:not([data-ia-theme="light"]) .welcome-screen,
+html:not([data-ia-theme="light"]) .chat-area,
+html:not([data-ia-theme="light"]) .composer-dock {
+  background: #191a1b !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+.top-header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 10px !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+.top-header .header-left {
+  flex: 0 0 auto !important;
+  display: flex !important;
+  align-items: center !important;
+}
+.top-header .header-center-wrap {
+  flex: 1 1 auto !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  text-align: left !important;
+  padding: 0 !important;
+  margin: 0 0 0 4px !important;
+}
+.top-header .header-right {
+  flex: 0 0 auto !important;
+  margin-left: auto !important;
+  display: flex !important;
+  align-items: center !important;
+}
+#headerBrandTitle {
+  display: block !important;
+  font: 400 22px/1 system-ui, -apple-system, sans-serif !important;
+  letter-spacing: 0.2px !important;
+  color: #ececec !important;
+}
+html[data-ia-theme="light"] #headerBrandTitle,
+body.light-theme #headerBrandTitle {
+  color: #141516 !important;
+}
+/* Static Uchiha fan watermark — never spin, crisp edges */
+#gHomeItachiEye, .g-home-emblem, #gHomeItachiEye .g-ms-svg {
+  animation: none !important;
+  transform: none !important;
+  transition: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  width: 78px !important;
+  height: 78px !important;
+  object-fit: contain !important;
+  pointer-events: none !important;
+}
+html[data-ia-theme="light"] #gHomeItachiEye .g-ms-svg,
+body.light-theme #gHomeItachiEye .g-ms-svg {
+  filter: invert(0.62) !important;
+}
+/* Crisp flat composer card — zero halo/banding/bleeding at edges */
+html:not([data-ia-theme="light"]) .pp-comp,
+html:not([data-ia-theme="light"]) .composer-box,
+html:not([data-ia-theme="light"]) .g-composer-pill,
+html:not([data-ia-theme="light"]) .pp-comp:focus-within,
+html:not([data-ia-theme="light"]) .composer-box:focus-within,
+html:not([data-ia-theme="light"]) .g-composer-pill:focus-within {
+  background: #212325 !important;
+  border: 1px solid #2e3033 !important;
+  border-radius: 26px !important;
+  box-shadow: none !important;
+}
+
+/* ============================================================================
+ * V114 UNIFIED DARK (#191A1A) & LIGHT (#FCFCF9) BUTTONS, TOASTS & SETTINGS
+ * ============================================================================ */
+/* 1. Replace glaring white .save-btn / action buttons in Black Mode with sleek dark-slate pills */
+html:not([data-ia-theme="light"]) .save-btn,
+html:not([data-ia-theme="light"]) .art-btn.primary,
+html:not([data-ia-theme="light"]) .ia-modal-card .save-btn,
+html:not([data-ia-theme="light"]) .ia-modal-card button.save-btn,
+html:not([data-ia-theme="light"]) .g-page-view .save-btn {
+  background: #2a2c2e !important;
+  color: #ececec !important;
+  border: 1px solid #3a3d42 !important;
+  border-radius: 14px !important;
+  box-shadow: none !important;
+}
+html:not([data-ia-theme="light"]) .save-btn:active,
+html:not([data-ia-theme="light"]) .art-btn.primary:active {
+  background: #34373a !important;
+}
+/* Primary highlight buttons (first action in a row) get subtle Perplexity teal tint */
+html:not([data-ia-theme="light"]) #iaV111StartBtn,
+html:not([data-ia-theme="light"]) #iaV109RunCouncilBtn,
+html:not([data-ia-theme="light"]) #iaV110RunTmBtn,
+html:not([data-ia-theme="light"]) #iaV112RunBtn,
+html:not([data-ia-theme="light"]) #iaV113RunBtn,
+html:not([data-ia-theme="light"]) #iaV114DebateBtn {
+  background: #1d3538 !important;
+  color: #7fd4de !important;
+  border: 1px solid #2c4f54 !important;
+}
+/* Stop / danger buttons keep muted crimson, never glaring white */
+html:not([data-ia-theme="light"]) #iaV111StopBtn {
+  background: #3a1d22 !important;
+  color: #f48b94 !important;
+  border: 1px solid #5a2a32 !important;
+}
+
+/* 2. Full Light Mode contrast protection (nothing turns black-on-black!) */
+html[data-ia-theme="light"] .ia-modal-backdrop,
+html[data-ia-theme="light"] .ia-modal-backdrop > .ia-modal-card:not(.ia-safety-card),
+html[data-ia-theme="light"] .g-page-view,
+body.light-theme .ia-modal-backdrop,
+body.light-theme .ia-modal-backdrop > .ia-modal-card:not(.ia-safety-card),
+body.light-theme .g-page-view {
+  background: #fcfcf9 !important;
+  color: #141516 !important;
+}
+html[data-ia-theme="light"] .save-btn,
+html[data-ia-theme="light"] .art-btn.primary,
+body.light-theme .save-btn,
+body.light-theme .art-btn.primary {
+  background: #141516 !important;
+  color: #fcfcf9 !important;
+  border: 1px solid #141516 !important;
+  border-radius: 14px !important;
+}
+html[data-ia-theme="light"] .field-input,
+html[data-ia-theme="light"] textarea,
+html[data-ia-theme="light"] select,
+body.light-theme .field-input,
+body.light-theme textarea,
+body.light-theme select {
+  background: #f3f3ee !important;
+  color: #141516 !important;
+  border-color: #d9d9d0 !important;
+}
+
+/* 3. Clean readable Toast Popups in both Black & Light modes */
+.toast, #toast, .pp-toast {
+  background: #2a2c2e !important;
+  color: #ececec !important;
+  border: 1px solid #3f4247 !important;
+  border-radius: 16px !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35) !important;
+  z-index: 999999 !important;
+}
+html[data-ia-theme="light"] .toast,
+html[data-ia-theme="light"] #toast,
+html[data-ia-theme="light"] .pp-toast,
+body.light-theme .toast,
+body.light-theme #toast,
+body.light-theme .pp-toast {
+  background: #ffffff !important;
+  color: #141516 !important;
+  border: 1px solid #d9d9d0 !important;
+}
+
+/* 4. Settings & Subpages: tighten top spacing & ensure opaque clean background */
+.g-page-view,
+.g-page-view.sub-page {
+  padding-top: calc(8px + var(--safe-top, env(safe-area-inset-top, 0px))) !important;
+  z-index: 99996 !important;
+}
+.g-sub-header {
+  margin-top: 0 !important;
+  padding-top: 4px !important;
+}
+
+/* ============================================================================
+ * V114 ZERO RED GLOW / BORDER / PSEUDO-ELEMENTS ON CENTER WATERMARK
+ * ============================================================================ */
+#gHomeItachiEye,
+.g-home-emblem,
+.g-home-center {
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  background-image: none !important;
+  filter: none !important;
+}
+#gHomeItachiEye::before,
+#gHomeItachiEye::after,
+.g-home-emblem::before,
+.g-home-emblem::after,
+.g-home-center::before,
+.g-home-center::after,
+.welcome-screen::before,
+.welcome-screen::after {
+  display: none !important;
+  content: none !important;
+  background: none !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* ============================================================================
+ * V114 FULL-SCREEN EDGE-TO-EDGE SETTINGS & SUB-PAGES (ZERO BLACK GAP BELOW)
+ * ============================================================================ */
+.g-page-view.active {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100dvh !important;
+  max-height: 100dvh !important;
+  z-index: 99997 !important;
+  margin: 0 !important;
+  padding: calc(10px + env(safe-area-inset-top, 0px)) 16px calc(28px + env(safe-area-inset-bottom, 0px)) !important;
+  overflow-y: auto !important;
+  box-sizing: border-box !important;
+}
+html:not([data-ia-theme="light"]) .g-page-view.active {
+  background: #191a1a !important;
+  color: #ececec !important;
+}
+html:not([data-ia-theme="light"]) .g-page-view.active .g-card-group,
+html:not([data-ia-theme="light"]) .g-page-view.active .g-doc-card,
+html:not([data-ia-theme="light"]) .g-page-view.active .g-tool-row,
+html:not([data-ia-theme="light"]) .g-page-view.active .g-visual-card,
+html:not([data-ia-theme="light"]) .g-page-view.active .g-setting-row {
+  background: #212325 !important;
+  border-color: #2e3033 !important;
+  color: #ececec !important;
+}
+html[data-ia-theme="light"] .g-page-view.active,
+body.light-theme .g-page-view.active {
+  background: #fcfcf9 !important;
+  color: #141516 !important;
+}
+html[data-ia-theme="light"] .g-page-view.active .g-card-group,
+html[data-ia-theme="light"] .g-page-view.active .g-doc-card,
+html[data-ia-theme="light"] .g-page-view.active .g-tool-row,
+html[data-ia-theme="light"] .g-page-view.active .g-visual-card,
+html[data-ia-theme="light"] .g-page-view.active .g-setting-row,
+body.light-theme .g-page-view.active .g-card-group,
+body.light-theme .g-page-view.active .g-doc-card,
+body.light-theme .g-page-view.active .g-tool-row,
+body.light-theme .g-page-view.active .g-visual-card,
+body.light-theme .g-page-view.active .g-setting-row {
+  background: #f3f3ee !important;
+  border-color: #e2e2da !important;
+  color: #141516 !important;
+}
+
+/* ============================================================================
+ * V114 ZERO WHITE CARDS IN BLACK MODE (.sheet-card, Video Editor, Studios)
+ * ============================================================================ */
+html:not([data-ia-theme="light"]) .sheet-card,
+html:not([data-ia-theme="light"]) .plus-sheet,
+html:not([data-ia-theme="light"]) .sheet-card .sheet-header {
+  background: #191a1a !important;
+  color: #ececec !important;
+  border-color: #2e3033 !important;
+}
+html:not([data-ia-theme="light"]) .sheet-card [style*="background:#fff"],
+html:not([data-ia-theme="light"]) .sheet-card [style*="background: #fff"],
+html:not([data-ia-theme="light"]) .sheet-card [style*="background:#ffffff"],
+html:not([data-ia-theme="light"]) .sheet-card [style*="background: #ffffff"],
+html:not([data-ia-theme="light"]) .sheet-card [style*="background:#f8fafc"],
+html:not([data-ia-theme="light"]) .sheet-card [style*="background: #f8fafc"],
+html:not([data-ia-theme="light"]) .sheet-card [style*="background:#f1f5f9"],
+html:not([data-ia-theme="light"]) .sheet-card [style*="background: #f1f5f9"],
+html:not([data-ia-theme="light"]) .sheet-card .ve-card,
+html:not([data-ia-theme="light"]) .sheet-card .art-card,
+html:not([data-ia-theme="light"]) .sheet-card .g-card,
+html:not([data-ia-theme="light"]) .g-page-view [style*="background:#fff"],
+html:not([data-ia-theme="light"]) .g-page-view [style*="background: #fff"],
+html:not([data-ia-theme="light"]) .g-page-view [style*="background:#ffffff"],
+html:not([data-ia-theme="light"]) .g-page-view [style*="background: #ffffff"] {
+  background: #212325 !important;
+  color: #ececec !important;
+  border-color: #2e3033 !important;
+}
+html:not([data-ia-theme="light"]) .sheet-card label,
+html:not([data-ia-theme="light"]) .sheet-card .field-label,
+html:not([data-ia-theme="light"]) .sheet-card [style*="color:#111"],
+html:not([data-ia-theme="light"]) .sheet-card [style*="color: #111"],
+html:not([data-ia-theme="light"]) .sheet-card [style*="color:#09090b"],
+html:not([data-ia-theme="light"]) .sheet-card [style*="color: #09090b"] {
+  color: #d4d6da !important;
+}
+html:not([data-ia-theme="light"]) .sheet-card input,
+html:not([data-ia-theme="light"]) .sheet-card select,
+html:not([data-ia-theme="light"]) .sheet-card textarea {
+  background: #2a2c2e !important;
+  color: #ececec !important;
+  border-color: #3a3d42 !important;
+}

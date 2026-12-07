@@ -1,0 +1,143 @@
+/* ============================================================================
+ * css/v171-polish.css — Itachi AI V171 Liquid Glass, 3D Depth & 60fps Smoothness
+ * Shared safely across index.html, study-topper.html & video-studio.html.
+ * Zero heavy blur on scrolling rows -> butter-smooth 60/120fps on Android.
+ * ============================================================================ */
+:root {
+  --v171-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --v171-spring: cubic-bezier(0.34, 1.48, 0.64, 1);
+  --v171-rim-dark: rgba(255, 255, 255, 0.18);
+  --v171-rim-light: rgba(255, 255, 255, 0.94);
+}
+
+html, body {
+  min-height: 100dvh;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Liquid Glass Specular Rim & Optical Depth on floating chrome & cards */
+html:not([data-ia-theme="light"]) .st-card,
+html:not([data-ia-theme="light"]) .vs-card,
+html:not([data-ia-theme="light"]) .ia-modal-card,
+html:not([data-ia-theme="light"]) #pplxSheet .pp-sheet {
+  border-top-color: var(--v171-rim-dark) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.25),
+    0 20px 50px rgba(0, 0, 0, 0.52) !important;
+}
+
+html[data-ia-theme="light"] .st-card,
+html[data-ia-theme="light"] .vs-card,
+body.light-theme .st-card,
+body.light-theme .vs-card {
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.90) 0%, rgba(244, 247, 252, 0.95) 100%) !important;
+  color: #0f172a !important;
+  border: 1px solid rgba(15, 23, 42, 0.10) !important;
+  border-top-color: var(--v171-rim-light) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    0 14px 34px rgba(15, 23, 42, 0.09) !important;
+}
+
+/* Crisp light theme overrides for standalone Study & Video pages */
+html[data-ia-theme="light"] body.v171-standalone {
+  background: radial-gradient(circle at 12% 8%, rgba(32,184,205,0.12), transparent 46%),
+              radial-gradient(circle at 88% 90%, rgba(99,102,241,0.10), transparent 46%),
+              #f4f7fb !important;
+  color: #0f172a !important;
+}
+html[data-ia-theme="light"] .st-header,
+html[data-ia-theme="light"] .vs-header {
+  background: rgba(255, 255, 255, 0.84) !important;
+  border-bottom-color: rgba(15, 23, 42, 0.09) !important;
+  color: #0f172a !important;
+}
+html[data-ia-theme="light"] .st-back,
+html[data-ia-theme="light"] .vs-back,
+html[data-ia-theme="light"] .st-nav-tab:not(.active),
+html[data-ia-theme="light"] .st-btn:not(.primary),
+html[data-ia-theme="light"] .vs-btn:not(.primary),
+html[data-ia-theme="light"] .st-mini-btn,
+html[data-ia-theme="light"] .vs-chip {
+  background: rgba(15, 23, 42, 0.05) !important;
+  color: #0f172a !important;
+  border-color: rgba(15, 23, 42, 0.12) !important;
+}
+html[data-ia-theme="light"] .st-input,
+html[data-ia-theme="light"] .st-select,
+html[data-ia-theme="light"] .st-textarea,
+html[data-ia-theme="light"] .vs-input,
+html[data-ia-theme="light"] .vs-select,
+html[data-ia-theme="light"] .vs-textarea {
+  background: rgba(255, 255, 255, 0.92) !important;
+  color: #0f172a !important;
+  border-color: rgba(15, 23, 42, 0.15) !important;
+}
+html[data-ia-theme="light"] .st-status,
+html[data-ia-theme="light"] .vs-status,
+html[data-ia-theme="light"] .st-stat,
+html[data-ia-theme="light"] .st-task,
+html[data-ia-theme="light"] .st-var-card,
+html[data-ia-theme="light"] .vs-scene-item {
+  background: rgba(15, 23, 42, 0.04) !important;
+  color: #0f172a !important;
+  border-color: rgba(15, 23, 42, 0.10) !important;
+}
+html[data-ia-theme="light"] .st-sub,
+html[data-ia-theme="light"] .vs-sub,
+html[data-ia-theme="light"] .st-label,
+html[data-ia-theme="light"] .vs-label,
+html[data-ia-theme="light"] .st-task-meta,
+html[data-ia-theme="light"] .st-stat span {
+  color: #475569 !important;
+}
+
+/* Smooth 3D perspective card reveal & tactile spring press */
+.st-card, .vs-card {
+  transition: transform 0.24s var(--v171-ease), border-color 0.2s ease;
+}
+.st-btn, .vs-btn, .st-nav-tab, .vs-tab, .st-mini-btn, .vs-chip {
+  transition: transform 0.16s var(--v171-spring), background 0.2s ease, opacity 0.18s ease;
+}
+.st-btn:active, .vs-btn:active, .st-nav-tab:active, .vs-tab:active, .st-mini-btn:active {
+  transform: scale(0.955) translateZ(0);
+}
+
+/* Smooth Progress Bar for Daily Study Targets */
+.st-progress-wrap {
+  width: 100%; height: 9px; border-radius: 999px;
+  background: rgba(148, 163, 184, 0.18); overflow: hidden;
+}
+.st-progress-fill {
+  height: 100%; width: 0%; border-radius: 999px;
+  background: linear-gradient(90deg, #20b8cd, #6366f1, #22c55e);
+  transition: width 0.45s var(--v171-ease);
+}
+
+/* 3D Flip Flashcard in Student Toolkit */
+.st-fc-scene {
+  perspective: 900px; width: 100%; cursor: pointer;
+}
+.st-fc-card {
+  position: relative; min-height: 148px; width: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.52s var(--v171-spring);
+}
+.st-fc-card.flipped { transform: rotateY(180deg); }
+.st-fc-face {
+  position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  border-radius: 16px; padding: 18px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  border: 1px solid rgba(32, 184, 205, 0.34);
+  background: linear-gradient(145deg, rgba(32, 184, 205, 0.16), rgba(99, 102, 241, 0.14));
+}
+.st-fc-back {
+  transform: rotateY(180deg);
+  border-color: rgba(34, 197, 94, 0.42);
+  background: linear-gradient(145deg, rgba(34, 197, 94, 0.18), rgba(32, 184, 205, 0.12));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .st-fc-card, .st-progress-fill, .st-card, .vs-card { transition: none !important; }
+}

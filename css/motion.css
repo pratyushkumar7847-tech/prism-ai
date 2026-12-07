@@ -1,0 +1,150 @@
+/* ============================================================
+ * motion.css — v155 "smooth UI" layer. Loaded after smooth.css.
+ * Adds: modal pop + backdrop fade, staggered card reveal, button
+ * ripple, theme cross-fade, composer glow, skeleton shimmer,
+ * softer focus ring. Layout/colours untouched. All of it is off
+ * under prefers-reduced-motion. Delete this <link> to undo.
+ * ============================================================ */
+:root{
+  --mo-ease:cubic-bezier(.22,1,.36,1);
+  --mo-spring:cubic-bezier(.34,1.5,.64,1);
+  --mo-accent:95,184,194;
+}
+
+/* ---- modals (ia-modal): fade the backdrop, pop the card ---- */
+@keyframes moBackdrop{from{opacity:0}to{opacity:1}}
+@keyframes moCardPop{
+  0%{opacity:0;transform:translate3d(0,18px,0) scale(.96)}
+  65%{opacity:1;transform:translate3d(0,-2px,0) scale(1.004)}
+  100%{opacity:1;transform:translate3d(0,0,0) scale(1)}
+}
+.ia-modal-backdrop{animation:moBackdrop .22s ease both}
+.ia-modal-backdrop .ia-modal-card{animation:moCardPop .34s var(--mo-ease) both;will-change:transform,opacity}
+
+/* ---- staggered card reveal (class added by js/ui-motion.js) ---- */
+.mo-reveal{opacity:0;transform:translate3d(0,14px,0) scale(.985)}
+.mo-reveal.mo-in{
+  opacity:1;transform:none;
+  transition:opacity .42s ease var(--mo-d,0ms),transform .5s var(--mo-ease) var(--mo-d,0ms);
+}
+
+/* ---- button ripple ---- */
+.save-btn,.pp-btn,.secondary-btn,.backup-action-btn,.art-btn{position:relative;overflow:hidden}
+.mo-ripple{
+  position:absolute;border-radius:50%;pointer-events:none;
+  width:12px;height:12px;left:var(--mo-x,50%);top:var(--mo-y,50%);
+  margin:-6px 0 0 -6px;background:rgba(255,255,255,.28);
+  transform:scale(0);animation:moRipple .55s ease-out forwards;
+}
+html[data-ia-theme="light"] .mo-ripple,body.light-theme .mo-ripple{background:rgba(20,30,40,.14)}
+@keyframes moRipple{to{transform:scale(var(--mo-s,18));opacity:0}}
+
+/* ---- theme switch cross-fade (class toggled for ~450ms) ---- */
+html.mo-theming,html.mo-theming *{
+  transition:background-color .38s ease,border-color .38s ease,color .3s ease,fill .3s ease !important;
+}
+
+/* ---- composer: gentle accent glow while typing ---- */
+.composer:focus-within,.chat-input-wrap:focus-within,.input-bar:focus-within{
+  box-shadow:0 0 0 1px rgba(var(--mo-accent),.45),0 6px 26px rgba(var(--mo-accent),.14);
+  transition:box-shadow .3s var(--mo-ease);
+}
+
+/* ---- focus ring that animates in (keyboard users only) ---- */
+:focus-visible{outline:2px solid rgba(var(--mo-accent),.85);outline-offset:2px;animation:moFocus .18s ease-out}
+@keyframes moFocus{from{outline-offset:6px;outline-color:rgba(var(--mo-accent),0)}}
+
+/* ---- skeleton shimmer helper: add class "mo-skeleton" to any placeholder ---- */
+.mo-skeleton{
+  border-radius:10px;color:transparent !important;
+  background:linear-gradient(100deg,rgba(160,165,175,.12) 30%,rgba(160,165,175,.26) 50%,rgba(160,165,175,.12) 70%);
+  background-size:220% 100%;animation:moShimmer 1.3s linear infinite;
+}
+@keyframes moShimmer{from{background-position:120% 0}to{background-position:-120% 0}}
+
+/* ---- streaming "typing" dots, if the app renders .typing-dots ---- */
+.typing-dots span{display:inline-block;animation:moDot 1.1s ease-in-out infinite}
+.typing-dots span:nth-child(2){animation-delay:.15s}
+.typing-dots span:nth-child(3){animation-delay:.3s}
+@keyframes moDot{0%,60%,100%{transform:translateY(0);opacity:.45}30%{transform:translateY(-4px);opacity:1}}
+
+/* ---- user bubble slides in from the right, AI from the left ---- */
+@keyframes moInRight{from{opacity:0;transform:translate3d(14px,6px,0)}to{opacity:1;transform:none}}
+.chat-list>.msg-row:last-child .user-bubble{animation:moInRight .34s var(--mo-ease) both}
+
+/* ---- list rows & chips: hover lift on devices that can hover ---- */
+@media (hover:hover){
+  .pp-card,.g-card-group,.ia-studio-card,.mode-card{transition:transform .28s var(--mo-ease),box-shadow .28s ease}
+  .pp-card:hover,.g-card-group:hover,.ia-studio-card:hover,.mode-card:hover{transform:translateY(-2px)}
+}
+
+/* ---- accessibility: everything above off when asked ---- */
+@media (prefers-reduced-motion:reduce){
+  .ia-modal-backdrop,.ia-modal-backdrop .ia-modal-card,.mo-ripple,.mo-skeleton,.typing-dots span,
+  .chat-list>.msg-row:last-child .user-bubble,:focus-visible{animation:none !important}
+  .mo-reveal{opacity:1 !important;transform:none !important;transition:none !important}
+  html.mo-theming,html.mo-theming *{transition:none !important}
+}
+
+/* ============================================================
+ * V165 — 3D Depth, Spring Micro-Interactions & Sheet Transitions
+ * ============================================================ */
+@keyframes moSheetSpring {
+  0% { opacity: 0; transform: perspective(900px) translate3d(0, 26px, 0) rotateX(4deg) scale(.975); }
+  100% { opacity: 1; transform: perspective(900px) translate3d(0, 0, 0) rotateX(0deg) scale(1); }
+}
+@keyframes moAiSlideUp {
+  0% { opacity: 0; transform: translate3d(0, 10px, 0) scale(.992); }
+  100% { opacity: 1; transform: none; }
+}
+
+#pplxSheet.on .pp-sheet,
+.v125-modal-backdrop.open .v125-modal-card {
+  animation: moSheetSpring .32s var(--mo-ease) both;
+}
+
+.chat-list > .msg-row:last-child .ai-content {
+  animation: moAiSlideUp .3s var(--mo-ease) both;
+}
+
+/* Tactile spring press on buttons, chips & rows */
+.pp-circ, .pp-chip, .pp-btn, .save-btn, .secondary-btn, .g-chip, .mode-card {
+  transition: transform .18s var(--mo-ease), background-color .22s ease, border-color .22s ease, box-shadow .22s ease;
+}
+.pp-circ:active, .pp-chip:active, .pp-btn:active, .save-btn:active, .secondary-btn:active {
+  transform: scale(.955) translateZ(0);
+}
+.pp-row:active, .pp-plug:active, .g-list-row:active {
+  transform: scale(.988) translateZ(0);
+  transition: transform .12s ease;
+}
+
+/* Subtle 3D tilt + specular sheen (driven by js/ui-motion.js on cards) */
+.mo-tilt-3d {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform .26s var(--mo-ease), box-shadow .26s ease;
+  will-change: transform;
+}
+.mo-tilt-3d::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: var(--mo-sheen, 0);
+  background: radial-gradient(circle at var(--mo-gx, 50%) var(--mo-gy, 20%), rgba(255,255,255,.16), rgba(255,255,255,0) 62%);
+  transition: opacity .28s ease;
+}
+html[data-ia-theme="light"] .mo-tilt-3d::after,
+body.light-theme .mo-tilt-3d::after {
+  background: radial-gradient(circle at var(--mo-gx, 50%) var(--mo-gy, 20%), rgba(255,255,255,.55), rgba(255,255,255,0) 62%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #pplxSheet.on .pp-sheet,
+  .v125-modal-backdrop.open .v125-modal-card,
+  .chat-list > .msg-row:last-child .ai-content { animation: none !important; }
+  .mo-tilt-3d { transform: none !important; }
+  .mo-tilt-3d::after { display: none !important; }
+}

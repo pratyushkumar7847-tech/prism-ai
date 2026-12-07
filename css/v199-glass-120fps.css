@@ -1,0 +1,576 @@
+/* ============================================================================
+ * css/v199-glass-120fps.css — Itachi AI V199 Real Glassmorphism (60/120 FPS)
+ * Exact 4-Element Real Glass Formula:
+ *   1. Low Opacity Fill:    rgba(255, 255, 255, 0.15) (floating) / 0.11 (lists)
+ *   2. Optimal Blur:        backdrop-filter: blur(18px) (<= 20px, zero GPU lag)
+ *   3. Thin Glowing Border: 1px solid rgba(255, 255, 255, 0.25)
+ *   4. Subtle Soft Shadow:  0 8px 32px rgba(0, 0, 0, 0.2)
+ * Performance & Optics:
+ *   - Live blur(18px) ONLY on floating Layer-1 surfaces (Header pills, Composer,
+ *     Drawers, Modals, Sheets, Popovers, Voice Call controls) so content blurs
+ *     live behind them with zero 2-3 layer Chromium bugs!
+ *   - Scrolling list cards use matching frosted glass fill + glowing 1px border
+ *     without per-row live blur -> locked 60/120 FPS buttery scrolling!
+ *   - Smooth 3D Orbital Animation on Sora · Dost's 3 spheres + 3D Voice Orb
+ * ============================================================================ */
+
+:root,
+html:not([data-ia-theme="light"]) {
+  /* Pure monochrome accents (no stray cyan/teal) */
+  --pp-ac: rgba(255, 255, 255, 0.62) !important;
+  --pp-teal: #ffffff !important;
+  --pp-teal-dim: rgba(255, 255, 255, 0.55) !important;
+  --pp-teal-soft: rgba(255, 255, 255, 0.12) !important;
+  --pp-teal-ring: rgba(255, 255, 255, 0.28) !important;
+  --ia-accent: #ffffff !important;
+
+  /* Exact Real Glassmorphism Tokens */
+  --gm-bg: #0b0c0f;
+  --gm-fill: rgba(255, 255, 255, 0.15);
+  --gm-fill-card: rgba(255, 255, 255, 0.10);
+  --gm-fill-facet: rgba(255, 255, 255, 0.08);
+  --gm-fill-facet-hi: rgba(255, 255, 255, 0.16);
+  --gm-border: rgba(255, 255, 255, 0.25);
+  --gm-border-soft: rgba(255, 255, 255, 0.20);
+  --gm-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  --gm-blur: blur(18px);
+}
+
+html[data-ia-theme="light"],
+body.light-theme {
+  --pp-ac: rgba(18, 20, 26, 0.58) !important;
+  --pp-teal: #12141a !important;
+  --ia-accent: #12141a !important;
+  --gm-l-bg: #f1f3f6;
+  --gm-l-fill: rgba(255, 255, 255, 0.62);
+  --gm-l-card: rgba(255, 255, 255, 0.52);
+  --gm-l-border: rgba(255, 255, 255, 0.78);
+  --gm-l-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+}
+
+/* Ready-to-use utility class matching the exact Glassmorphism spec */
+.glass-card {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+/* ============================================================================
+ * 0. MONOCHROME WHITE VECTOR ICONS (.it-vec-ico) & CLEAN SWITCHES
+ * ============================================================================ */
+.it-vec-ico {
+  display: inline-block;
+  width: 1.05em;
+  height: 1.05em;
+  min-width: 14px;
+  min-height: 14px;
+  vertical-align: -0.17em;
+  margin-right: 0.28em;
+  flex-shrink: 0;
+  color: currentColor;
+  stroke: currentColor;
+  fill: none;
+  pointer-events: none;
+}
+button > .it-vec-ico:only-child,
+span > .it-vec-ico:only-child,
+div > .it-vec-ico:only-child,
+.ia-sc-ic .it-vec-ico,
+.g-tool-ic .it-vec-ico,
+.plus-row-icon .it-vec-ico {
+  margin-right: 0;
+  width: 17px;
+  height: 17px;
+  vertical-align: middle;
+}
+
+html:not([data-ia-theme="light"]) .pp-sec,
+html:not([data-ia-theme="light"]) .g-sec-label,
+html:not([data-ia-theme="light"]) .drawer-section-label {
+  color: rgba(255, 255, 255, 0.56) !important;
+}
+html:not([data-ia-theme="light"]) .v126-switch:checked {
+  background: #ffffff !important;
+  border-color: #ffffff !important;
+}
+html:not([data-ia-theme="light"]) .v126-switch:checked::after {
+  background: #0b0c0f !important;
+}
+
+/* ============================================================================
+ * 1. CLEAN CANVAS (ZERO GRID LINES, ZERO COLORED NOISE)
+ * ============================================================================ */
+#itachiGlassAmbient { display: none !important; }
+
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h),
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h) .app-shell,
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h) #pplxRoot#pplxRoot,
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h) .g-page-view,
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h) .g-page-view.active,
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h) .g-subpage,
+html:not([data-ia-theme="light"]) body.v171-standalone:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h) {
+  background-color: var(--gm-bg) !important;
+  background-image: none !important;
+  color: #f5f6f8 !important;
+}
+
+html body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h) #mainArea,
+html body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h) .main-area,
+html body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h) .chat-area {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* ============================================================================
+ * 2. KILL CHROMIUM BACKDROP-ROOT BREAKERS & OVERLAY BACKDROP BLUR
+ * ============================================================================ */
+html body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h) :is(
+  .app-shell, .main-area, #mainArea, .composer-dock,
+  .g-page-view.active, .g-card-group, .g-bm-card, .g-doc-card,
+  .pp-card, .pp-surface-list, .pp-proj, .pp-srow, .pp-tpl, .pp-list,
+  .st-card, .vs-card, .mo-tilt-3d, .sheet-card, .plus-sheet, .ia-modal-card
+) {
+  contain: none !important;
+  isolation: auto !important;
+}
+html body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h) .composer-dock {
+  will-change: auto !important;
+}
+
+html body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h) :is(
+  .drawer-backdrop,
+  .plus-menu-backdrop,
+  .plus-menu-backdrop.open,
+  .sheet-backdrop,
+  .ia-modal-backdrop,
+  .ia-modal-backdrop:not(:has(.ia-safety-card)),
+  .ia-theme-picker-backdrop,
+  #pplxSheet#pplxSheet,
+  #iaSwarmOverlay, #iaV86Overlay, #iaV87Overlay, #iaV88Overlay, #iaV89Overlay, #iaV90Overlay, #iaV91Overlay
+) {
+  background: rgba(0, 0, 0, 0.30) !important;
+  background-color: rgba(0, 0, 0, 0.30) !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* ============================================================================
+ * 3. FLOATING ZERO-WALL HEADERS & COMPOSER DOCK (Content scrolls behind glass!)
+ * ============================================================================ */
+.app-shell { position: relative !important; }
+.app-shell > .top-header {
+  position: absolute !important;
+  top: 0 !important; left: 0 !important; right: 0 !important;
+  z-index: 46 !important;
+  pointer-events: none !important;
+}
+.app-shell > .top-header > * { pointer-events: auto !important; }
+
+.app-shell > .main-area,
+.app-shell > #mainArea {
+  flex: 1 1 auto !important;
+  height: 100% !important;
+  padding-top: calc(68px + var(--safe-top, 0px)) !important;
+  padding-bottom: calc(116px + var(--safe-bottom, 0px)) !important;
+}
+
+.app-shell > .composer-dock {
+  position: absolute !important;
+  left: 0 !important; right: 0 !important; bottom: 0 !important;
+  z-index: 46 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  border: 0 !important;
+  pointer-events: none !important;
+}
+.app-shell > .composer-dock > * { pointer-events: auto !important; }
+
+/* Transparent header wrappers so floating pills inside are pure Layer-1 Glass */
+html body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h) :is(
+  .top-header,
+  #pplxRoot#pplxRoot .pp-top,
+  .g-page-header,
+  .g-sub-header,
+  .st-header,
+  .vs-header,
+  .sheet-card .sheet-header,
+  .ia-modal-card .ia-modal-head
+) {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-bottom: 0 !important;
+  box-shadow: none !important;
+}
+#pplxRoot#pplxRoot .pp-top,
+.st-header,
+.vs-header {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 44 !important;
+}
+
+/* ============================================================================
+ * 4. LAYER-1 REAL FLOATING GLASSMORPHISM (Exact 0.15 fill + blur(18px) + 0.25 border)
+ *    Applied to Floating Bars, Modals, Drawers, Sheets, Popovers & Top Header Pills
+ * ============================================================================ */
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h) :is(
+  .composer-bar,
+  .pp-comp,
+  .g-chat-popover,
+  .g-filter-popover,
+  .g-slash-menu,
+  .plus-sheet,
+  .sheet-card,
+  .ia-modal-card,
+  .v125-modal-card,
+  #pplxSheet#pplxSheet .pp-sheet,
+  .ia-theme-picker-card,
+  .nav-drawer,
+  .right-drawer,
+  .preview-modal,
+  .g-find-bar,
+  .active-tool-bar,
+  .voice-live-bar,
+  .toast,
+  .top-header .icon-btn,
+  .top-header .g-model-dropdown,
+  .top-header .ia-theme-pill-btn,
+  .top-header .ia-top-hub-btn,
+  .g-page-header .icon-btn,
+  #pplxRoot#pplxRoot .pp-top .pp-circ,
+  #pplxRoot#pplxRoot .pp-top .pp-pill,
+  .st-header .st-back,
+  .st-header .st-countdown,
+  .vs-header .vs-back,
+  .vs-header .vs-badge
+) {
+  background: var(--gm-fill) !important;
+  background-image: none !important;
+  backdrop-filter: var(--gm-blur) !important;
+  -webkit-backdrop-filter: var(--gm-blur) !important;
+  border: 1px solid var(--gm-border) !important;
+  box-shadow: var(--gm-shadow) !important;
+}
+
+.composer-bar, .pp-comp { border-radius: 26px !important; }
+.g-chat-popover, .g-filter-popover, .g-slash-menu { border-radius: 16px !important; }
+.plus-sheet, .sheet-card, .ia-modal-card, .v125-modal-card, #pplxSheet#pplxSheet .pp-sheet { border-radius: 22px !important; }
+.top-header .g-model-dropdown { border-radius: 999px !important; padding: 7px 14px !important; }
+.nav-drawer { border-top: 0 !important; border-bottom: 0 !important; border-left: 0 !important; }
+.right-drawer { border-top: 0 !important; border-bottom: 0 !important; border-right: 0 !important; }
+
+/* ============================================================================
+ * 5. LOCKED 60/120 FPS SCROLLING LIST CARDS (NO PER-ROW LIVE BLUR LAG!)
+ *    Exact matching low-opacity white glass fill + 1px glowing white border +
+ *    soft drop shadow — buttery smooth 120 FPS scrolling across long lists!
+ * ============================================================================ */
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h) :is(
+  #pplxRoot#pplxRoot .pp-surface-list,
+  #pplxRoot#pplxRoot .pp-card,
+  #pplxRoot#pplxRoot .pp-proj,
+  #pplxRoot#pplxRoot .pp-srow,
+  #pplxRoot#pplxRoot .pp-tpl,
+  #pplxRoot#pplxRoot .pp-list,
+  #pplxRoot#pplxRoot .pp-hero,
+  #pplxRoot#pplxRoot .pp-seg-tabs,
+  .g-card-group,
+  .g-free-studio-box,
+  .g-py-loader-card,
+  .g-doc-card,
+  .g-visual-card,
+  .ia-studio-card,
+  .mode-card,
+  .ia-el-pill,
+  .voice-card,
+  .st-card,
+  .st-support-banner,
+  .st-nav-tab:not(.active),
+  .vs-card,
+  .vs-tab:not(.active),
+  #stPlusProg,
+  #stPlusTest,
+  #welcomeScreen .pp-inc,
+  #pplxInc,
+  .user-bubble,
+  .followup-chip,
+  .g-quick-chip,
+  .quick-chip
+) {
+  background: var(--gm-fill-card) !important;
+  background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.0) 100%) !important;
+  border: 1px solid var(--gm-border) !important;
+  border-radius: 16px !important;
+  box-shadow: var(--gm-shadow) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.user-bubble { border-radius: 20px 20px 6px 20px !important; }
+.followup-chip, .g-quick-chip, .quick-chip { border-radius: 999px !important; color: #f2f4f7 !important; }
+
+/* Preserve v194 plain wrapper fix on Sessions container */
+html body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i) #pplxRoot#pplxRoot .pp-sess {
+  background: none !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* ============================================================================
+ * 6. STRICT SINGLE-LAYER LAW (NO 2nd/3rd NESTED BLUR) + CLEAN COMPOSER INPUT
+ * ============================================================================ */
+html body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i) :is(
+  .composer-bar, .pp-comp, .g-chat-popover, .g-filter-popover, .g-slash-menu,
+  .plus-sheet, .sheet-card, .ia-modal-card, .v125-modal-card, .pp-sheet,
+  .nav-drawer, .right-drawer, .g-card-group, .g-free-studio-box,
+  .st-card, .st-support-banner, .vs-card, #stPlusProg, #stPlusTest,
+  .pp-surface-list, .pp-card, .pp-hero
+) * {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Composer textarea stays borderless & clean inside the glass composer bar */
+html body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i) :is(
+  .composer-bar textarea,
+  .composer-bar .composer-input,
+  #chatInput,
+  .pp-comp textarea,
+  .pp-comp input
+) {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+/* Clean matching nested glass facets (0.08 white fill + 1px soft white rim) */
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i) :is(
+  .composer-bar, .pp-comp, .plus-sheet, .sheet-card, .ia-modal-card, .v125-modal-card,
+  .pp-sheet, .nav-drawer, .right-drawer, .g-card-group, .st-card, .st-support-banner, .vs-card, .pp-surface-list, .pp-hero
+) :is(
+  .g-card-group, .mode-card, .backup-box, .voice-toggle-row, .g-tool-row, .ia-board-card,
+  .ia-toggle-row, .ia-code-box, .ia-plan-item, .g-setting-row, .st-stat, .st-subj-pill,
+  .st-ov-card, .st-task, .st-var-card, .vs-scene-item, .vs-chip, .bar-circle-btn,
+  .mode-pill-center, .ia-px-create-pill, .secondary-btn, .backup-action-btn, .st-mini-btn,
+  .st-btn:not(.primary), .vs-btn:not(.primary), .g-tool-ic, .ia-sc-ic, .pp-ico,
+  .icon-btn, .pp-circ, .pp-btn:not(.w), .g-cat-pill:not(.active), .g-pill-tab:not(.active),
+  .field-input, .st-input, .st-select, .st-textarea, .vs-input, .vs-select, .vs-textarea
+) {
+  background: var(--gm-fill-facet) !important;
+  background-color: var(--gm-fill-facet) !important;
+  background-image: none !important;
+  border: 1px solid var(--gm-border-soft) !important;
+  box-shadow: none !important;
+  color: #f5f6f8 !important;
+}
+
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i) :is(
+  #pplxRoot#pplxRoot .pp-chip.on,
+  .st-nav-tab.active,
+  .vs-tab.active,
+  #primaryActionBtn,
+  .save-btn,
+  .st-btn.primary,
+  .vs-btn.primary,
+  .art-btn.primary,
+  .pp-btn.w
+) {
+  background: #f5f6f8 !important;
+  background-color: #f5f6f8 !important;
+  background-image: none !important;
+  color: #0b0c0f !important;
+  border: 0 !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25) !important;
+}
+
+/* ============================================================================
+ * 7. SMOOTH 3D ORBITAL ANIMATION ON THE 3 COLORED SPHERES (.pp-orbs in Sora · Dost)
+ * ============================================================================ */
+#pplxRoot .pp-team { overflow: visible !important; }
+#pplxRoot .pp-orbs,
+.pp-orbs {
+  position: absolute !important;
+  right: 12px !important;
+  top: 10px !important;
+  width: 78px !important;
+  height: 70px !important;
+  perspective: 260px !important;
+  transform-style: preserve-3d !important;
+  pointer-events: none;
+}
+#pplxRoot .pp-orbs i,
+.pp-orbs i {
+  position: absolute !important;
+  display: block !important;
+  border-radius: 50% !important;
+  will-change: transform !important;
+  transform-style: preserve-3d !important;
+  border: 0.5px solid rgba(255, 255, 255, 0.30) !important;
+}
+.pp-orbs i::after {
+  content: '' !important;
+  position: absolute !important;
+  top: 14% !important;
+  left: 18% !important;
+  width: 34% !important;
+  height: 22% !important;
+  border-radius: 50% !important;
+  background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0) 75%) !important;
+  transform: rotate(-28deg) !important;
+  pointer-events: none !important;
+}
+.pp-orbs i:nth-child(1) {
+  width: 34px !important; height: 34px !important; left: 4px !important; top: 18px !important;
+  background: radial-gradient(circle at 30% 28%, #ffe1b5 0%, #eda452 44%, #a85e1e 86%, #5c2e0a 100%) !important;
+  box-shadow: inset -6px -8px 12px rgba(0, 0, 0, 0.42), inset 3px 4px 8px rgba(255, 255, 255, 0.52), 0 8px 18px rgba(237, 164, 82, 0.28) !important;
+  animation: soraOrb3dA 6.4s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite !important;
+}
+.pp-orbs i:nth-child(2) {
+  width: 24px !important; height: 24px !important; right: 6px !important; top: 4px !important;
+  background: radial-gradient(circle at 30% 28%, #c7fbff 0%, #37c6d6 45%, #167385 86%, #0b3944 100%) !important;
+  box-shadow: inset -5px -6px 10px rgba(0, 0, 0, 0.42), inset 3px 3px 7px rgba(255, 255, 255, 0.55), 0 7px 16px rgba(55, 198, 214, 0.28) !important;
+  animation: soraOrb3dB 5.6s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite !important;
+}
+.pp-orbs i:nth-child(3) {
+  width: 30px !important; height: 30px !important; right: 10px !important; bottom: 4px !important;
+  background: radial-gradient(circle at 30% 28%, #e8dcff 0%, #9f71f2 46%, #5c33a8 86%, #2f1661 100%) !important;
+  box-shadow: inset -6px -7px 11px rgba(0, 0, 0, 0.42), inset 3px 4px 8px rgba(255, 255, 255, 0.52), 0 8px 18px rgba(159, 113, 242, 0.30) !important;
+  animation: soraOrb3dC 7.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite !important;
+}
+@keyframes soraOrb3dA {
+  0%   { transform: translate3d(0px, 0px, 14px) scale(1.03); z-index: 3; }
+  25%  { transform: translate3d(12px, -9px, 24px) scale(1.10); z-index: 4; }
+  50%  { transform: translate3d(20px, 3px, -10px) scale(0.90); z-index: 1; }
+  75%  { transform: translate3d(6px, 9px, 4px) scale(0.97); z-index: 2; }
+  100% { transform: translate3d(0px, 0px, 14px) scale(1.03); z-index: 3; }
+}
+@keyframes soraOrb3dB {
+  0%   { transform: translate3d(0px, 0px, -6px) scale(0.94); z-index: 1; }
+  25%  { transform: translate3d(-14px, 6px, 16px) scale(1.08); z-index: 3; }
+  50%  { transform: translate3d(-22px, 16px, 22px) scale(1.12); z-index: 4; }
+  75%  { transform: translate3d(-8px, 10px, -12px) scale(0.88); z-index: 1; }
+  100% { transform: translate3d(0px, 0px, -6px) scale(0.94); z-index: 1; }
+}
+@keyframes soraOrb3dC {
+  0%   { transform: translate3d(0px, 0px, 8px) scale(1.00); z-index: 2; }
+  25%  { transform: translate3d(-10px, -12px, -12px) scale(0.88); z-index: 1; }
+  50%  { transform: translate3d(4px, -18px, 10px) scale(1.04); z-index: 3; }
+  75%  { transform: translate3d(10px, -6px, 22px) scale(1.11); z-index: 4; }
+  100% { transform: translate3d(0px, 0px, 8px) scale(1.00); z-index: 2; }
+}
+
+/* ============================================================================
+ * 8. 100% REAL GLASSMORPHISM LIVE VOICE CALL SCREEN (#iaLiveCallOverlay)
+ *    Exact rgba(255,255,255,0.15) + blur(18px) + 1px solid rgba(255,255,255,0.25)
+ * ============================================================================ */
+html body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h) #iaLiveCallOverlay#iaLiveCallOverlay {
+  background: rgba(8, 9, 12, 0.86) !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+html body #iaLiveCallOverlay::before,
+html body #iaLiveCallOverlay::after {
+  display: none !important;
+  content: none !important;
+  background: none !important;
+}
+html body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h) #iaLiveCallOverlay :is(
+  .ia-px-pill,
+  .ia-px-mini-btn,
+  .ia-px-captions,
+  .ia-px-center-pill,
+  .ia-px-close-btn,
+  .ia-px-hint,
+  .ia-lc-fallback input
+) {
+  background: var(--gm-fill) !important;
+  background-image: none !important;
+  backdrop-filter: var(--gm-blur) !important;
+  -webkit-backdrop-filter: var(--gm-blur) !important;
+  border: 1px solid var(--gm-border) !important;
+  box-shadow: var(--gm-shadow) !important;
+  color: #f5f6f8 !important;
+}
+html body #iaLiveCallOverlay .ia-px-captions { border-radius: 16px !important; }
+html body #iaLiveCallOverlay .ia-px-center-pill .ia-px-ic-btn {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  color: #f5f6f8 !important;
+}
+html body #iaLiveCallOverlay .ia-lc-dot {
+  background: #ffffff !important;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.65) !important;
+}
+html body #iaLiveCallOverlay#iaLiveCallOverlay .ia-px-orb {
+  width: min(92vw, 390px) !important;
+  min-height: 240px !important;
+}
+html body #iaLiveCallOverlay .ia-orb3d {
+  height: min(100%, 390px) !important;
+  width: auto !important;
+  aspect-ratio: 1 !important;
+  filter: drop-shadow(0 20px 44px rgba(0, 0, 0, 0.5));
+}
+
+/* ============================================================================
+ * 9. LIGHT MODE REAL GLASSMORPHISM PARITY (60/120 FPS)
+ * ============================================================================ */
+html[data-ia-theme="light"] body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h),
+body.light-theme:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h),
+html[data-ia-theme="light"] body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h) .app-shell,
+html[data-ia-theme="light"] body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h) #pplxRoot#pplxRoot,
+html[data-ia-theme="light"] body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h) .g-page-view.active {
+  background-color: var(--gm-l-bg) !important;
+  background-image: none !important;
+  color: #111318 !important;
+}
+html[data-ia-theme="light"] body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h) :is(
+  .composer-bar, .pp-comp, .g-chat-popover, .g-filter-popover, .g-slash-menu,
+  .plus-sheet, .sheet-card, .ia-modal-card, .v125-modal-card, #pplxSheet#pplxSheet .pp-sheet,
+  .nav-drawer, .right-drawer, .top-header .icon-btn, .top-header .g-model-dropdown,
+  #pplxRoot#pplxRoot .pp-top .pp-circ, #pplxRoot#pplxRoot .pp-top .pp-pill,
+  .st-header .st-back, .vs-header .vs-back
+) {
+  background: var(--gm-l-fill) !important;
+  backdrop-filter: var(--gm-blur) !important;
+  -webkit-backdrop-filter: var(--gm-blur) !important;
+  border: 1px solid var(--gm-l-border) !important;
+  box-shadow: var(--gm-l-shadow) !important;
+}
+html[data-ia-theme="light"] body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h) :is(
+  #pplxRoot#pplxRoot .pp-surface-list, #pplxRoot#pplxRoot .pp-card, #pplxRoot#pplxRoot .pp-proj,
+  .g-card-group, .st-card, .vs-card, .ia-el-pill, .user-bubble
+) {
+  background: var(--gm-l-card) !important;
+  border: 1px solid var(--gm-l-border) !important;
+  border-radius: 16px !important;
+  box-shadow: var(--gm-l-shadow) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pp-orbs i { animation: none !important; }
+}

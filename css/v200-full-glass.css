@@ -1,0 +1,1251 @@
+/* ============================================================================
+ * css/v200-full-glass.css — Itachi AI V203 · Dual Flagship Monochrome UI
+ *   1. PURE BLACK MODE (default / dark):
+ *      True pitch-deep AMOLED #000000 canvas, ultra-clean obsidian glass panels
+ *      with razor-sharp specular hairlines, zero cloudy grey washout.
+ *   2. REDESIGNED WHITE MODE (light):
+ *      Crisp editorial Porcelain White #FFFFFF canvas, elevated pure-white
+ *      glass surfaces, cool-neutral silver pills (zero muddy grey or beige),
+ *      high-contrast Jet Black #0A0A0B typography & primary CTAs.
+ * ============================================================================ */
+
+:root {
+  /* Pure Black Mode Tokens */
+  --bw-b-canvas: #000000;
+  --bw-b-panel: rgba(14, 14, 17, 0.86);
+  --bw-b-panel-grad: linear-gradient(155deg, rgba(28, 28, 33, 0.72) 0%, rgba(11, 11, 14, 0.90) 60%, rgba(18, 18, 22, 0.82) 100%);
+  --bw-b-card: rgba(16, 16, 20, 0.78);
+  --bw-b-card-grad: linear-gradient(155deg, rgba(255, 255, 255, 0.055) 0%, rgba(255, 255, 255, 0.015) 100%);
+  --bw-b-facet: rgba(255, 255, 255, 0.06);
+  --bw-b-facet-hover: rgba(255, 255, 255, 0.11);
+  --bw-b-edge: rgba(255, 255, 255, 0.14);
+  --bw-b-edge-strong: rgba(255, 255, 255, 0.24);
+  --bw-b-rim: inset 0 1px 0 rgba(255, 255, 255, 0.13), inset 0 -1px 0 rgba(255, 255, 255, 0.03);
+  --bw-b-shadow: 0 14px 40px rgba(0, 0, 0, 0.78), 0 2px 10px rgba(0, 0, 0, 0.55);
+  --bw-b-ink: #fafafa;
+  --bw-b-muted: #9898a2;
+
+  /* Redesigned Pure White Mode Tokens */
+  --bw-w-canvas: #ffffff;
+  --bw-w-canvas-soft: #f6f7f9;
+  --bw-w-panel: rgba(255, 255, 255, 0.92);
+  --bw-w-panel-grad: linear-gradient(160deg, rgba(255, 255, 255, 0.98) 0%, rgba(248, 249, 251, 0.92) 100%);
+  --bw-w-card: rgba(255, 255, 255, 0.95);
+  --bw-w-card-grad: linear-gradient(160deg, #ffffff 0%, #fafbfc 100%);
+  --bw-w-facet: rgba(15, 23, 42, 0.045);
+  --bw-w-facet-hover: rgba(15, 23, 42, 0.085);
+  --bw-w-edge: rgba(15, 23, 42, 0.10);
+  --bw-w-edge-strong: rgba(15, 23, 42, 0.20);
+  --bw-w-rim: inset 0 1px 0 rgba(255, 255, 255, 0.98);
+  --bw-w-shadow: 0 10px 30px rgba(15, 23, 42, 0.07), 0 1px 3px rgba(15, 23, 42, 0.04);
+  --bw-w-ink: #0a0a0b;
+  --bw-w-muted: #52525b;
+
+  --gl-blur: blur(18px) saturate(1.05);
+  --gl-blur-strong: blur(22px) saturate(1.08);
+}
+
+/* ===========================================================================
+ * 1. PURE BLACK MODE — TRUE AMOLED #000000 CANVAS (NO GREY WASHOUT)
+ * ========================================================================= */
+html:not([data-ia-theme="light"]),
+html[data-ia-theme="dark"],
+html[data-ia-theme="premium"],
+html[data-ia-theme="glass"] {
+  background: #000000 !important;
+  background-color: #000000 !important;
+  color-scheme: dark;
+}
+
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j),
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j) .app-shell,
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j) #pplxRoot#pplxRoot,
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j) .g-page-view,
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j) .g-page-view.active,
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j) .g-subpage,
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j) .main-area,
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j) #mainArea,
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j) .chat-area,
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j) .welcome-screen,
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j) #welcomeScreen,
+html:not([data-ia-theme="light"]) body.v171-standalone:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j) {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  color: var(--bw-b-ink) !important;
+}
+
+/* Pitch-black canvas with an ultra-subtle crown whisper so AMOLED stays true black */
+html:not([data-ia-theme="light"]) body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(65vmax 38vmax at 50% -10%, rgba(255, 255, 255, 0.045), transparent 64%),
+    #000000 !important;
+  animation: none !important;
+}
+
+/* ===========================================================================
+ * 2. REDESIGNED WHITE MODE — LUMINOUS PORCELAIN #FFFFFF (ZERO GREY/BEIGE)
+ * ========================================================================= */
+html[data-ia-theme="light"]:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j),
+html[data-ia-theme="light"] {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  color-scheme: light;
+  --bg: #ffffff !important;
+  --surface: #ffffff !important;
+  --surface-2: #f6f7f9 !important;
+  --pp-bg: #ffffff !important;
+  --pp-card: #ffffff !important;
+  --pp-surf: #f6f7f9 !important;
+  --pp-tx: #0a0a0b !important;
+  --pp-mut: #52525b !important;
+  --pp-hairline: rgba(15, 23, 42, 0.09) !important;
+}
+
+html[data-ia-theme="light"] body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j),
+html[data-ia-theme="light"] body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j) .app-shell,
+html[data-ia-theme="light"] body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j) #pplxRoot#pplxRoot,
+html[data-ia-theme="light"] body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j) .g-page-view,
+html[data-ia-theme="light"] body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j) .g-page-view.active,
+html[data-ia-theme="light"] body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j) .g-subpage,
+html[data-ia-theme="light"] body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j) .main-area,
+html[data-ia-theme="light"] body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j) #mainArea,
+html[data-ia-theme="light"] body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j) .chat-area,
+html[data-ia-theme="light"] body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j) .welcome-screen,
+html[data-ia-theme="light"] body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j) #welcomeScreen,
+html[data-ia-theme="light"] body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j) .composer-dock,
+html[data-ia-theme="light"] body.v171-standalone:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j) {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  color: var(--bw-w-ink) !important;
+}
+
+/* Crisp porcelain white studio backdrop with subtle soft radial light */
+html[data-ia-theme="light"] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(75vmax 45vmax at 50% -8%, #ffffff 0%, transparent 65%),
+    radial-gradient(55vmax 55vmax at 90% 100%, rgba(15, 23, 42, 0.03), transparent 65%),
+    linear-gradient(180deg, #ffffff 0%, #f8f9fb 100%) !important;
+  animation: none !important;
+}
+
+/* ===========================================================================
+ * 3. FLOATING PANELS & CONTROLS — PURE BLACK MODE
+ * ========================================================================= */
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j) :is(
+  .composer-bar, .pp-comp, .g-chat-popover, .g-filter-popover, .g-slash-menu,
+  .plus-sheet, .sheet-card, .ia-modal-card, .v125-modal-card,
+  #pplxSheet#pplxSheet .pp-sheet, .ia-theme-picker-card,
+  .nav-drawer, .right-drawer, .preview-modal, .g-find-bar, .active-tool-bar,
+  .voice-live-bar, .toast, .itb-fab, .itb-card, .itb-toast,
+  .top-header .icon-btn, .top-header .pp-circ, .top-header .g-model-dropdown,
+  .top-header .ia-theme-pill-btn, .top-header .ia-top-hub-btn, .g-page-header .icon-btn,
+  #pplxRoot#pplxRoot .pp-top .pp-circ, #pplxRoot#pplxRoot .pp-top .pp-pill,
+  .st-header .st-back, .st-header .st-countdown, .vs-header .vs-back, .vs-header .vs-badge,
+  .ia-standalone-theme-btn
+) {
+  background-color: var(--bw-b-panel) !important;
+  background-image: var(--bw-b-panel-grad) !important;
+  backdrop-filter: var(--gl-blur-strong) !important;
+  -webkit-backdrop-filter: var(--gl-blur-strong) !important;
+  border: 1px solid var(--bw-b-edge) !important;
+  box-shadow: var(--bw-b-rim), var(--bw-b-shadow) !important;
+  color: var(--bw-b-ink) !important;
+}
+
+/* Cards, rows & bubbles — Pure Black Mode */
+html:not([data-ia-theme="light"]):not(.gl-lite) body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j) :is(
+  #pplxRoot#pplxRoot .pp-surface-list, #pplxRoot#pplxRoot .pp-card,
+  #pplxRoot#pplxRoot .pp-proj, #pplxRoot#pplxRoot .pp-srow, #pplxRoot#pplxRoot .pp-tpl,
+  #pplxRoot#pplxRoot .pp-list, #pplxRoot#pplxRoot .pp-hero, #pplxRoot#pplxRoot .pp-seg-tabs,
+  .g-card-group, .g-free-studio-box, .g-py-loader-card, .g-doc-card, .g-visual-card,
+  .ia-studio-card, .mode-card, .ia-el-pill, .voice-card,
+  .st-card, .st-support-banner, .st-nav-tab:not(.active),
+  .vs-card, .vs-tab:not(.active), #stPlusProg, #stPlusTest,
+  #welcomeScreen .pp-inc, #pplxInc,
+  .user-bubble, .followup-chip, .g-quick-chip, .quick-chip,
+  .code-block, .table-wrap, .ai-content blockquote
+) {
+  background-color: var(--bw-b-card) !important;
+  background-image: var(--bw-b-card-grad) !important;
+  backdrop-filter: var(--gl-blur) !important;
+  -webkit-backdrop-filter: var(--gl-blur) !important;
+  border: 1px solid var(--bw-b-edge) !important;
+  box-shadow: var(--bw-b-rim), 0 8px 26px rgba(0, 0, 0, 0.55) !important;
+  color: var(--bw-b-ink) !important;
+}
+
+/* Keep the single-layer blur law: nothing inside a glass panel blurs again */
+html body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j) :is(
+  .composer-bar, .pp-comp, .plus-sheet, .sheet-card, .ia-modal-card, .v125-modal-card,
+  .pp-sheet, .nav-drawer, .right-drawer, .g-card-group, .st-card, .vs-card, .itb-card,
+  .pp-surface-list, .pp-card, .pp-hero
+) * {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Nested facets (buttons, inputs, chips) — Pure Black Mode */
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j) :is(
+  .composer-bar, .pp-comp, .plus-sheet, .sheet-card, .ia-modal-card, .v125-modal-card,
+  .pp-sheet, .nav-drawer, .right-drawer, .g-card-group, .st-card, .st-support-banner,
+  .vs-card, .pp-surface-list, .pp-hero, .itb-card
+) :is(
+  .mode-card, .backup-box, .voice-toggle-row, .g-tool-row, .ia-board-card, .ia-toggle-row,
+  .ia-plan-item, .g-setting-row, .st-stat, .st-subj-pill, .st-ov-card, .st-task, .st-var-card,
+  .vs-scene-item, .vs-chip, .bar-circle-btn, .mode-pill-center, .secondary-btn,
+  .backup-action-btn, .st-mini-btn, .st-btn:not(.primary), .vs-btn:not(.primary),
+  .g-tool-ic, .ia-sc-ic, .pp-ico, .icon-btn, .pp-circ, .pp-btn:not(.w),
+  .g-cat-pill:not(.active), .g-pill-tab:not(.active),
+  .field-input, .st-input, .st-select, .st-textarea, .vs-input, .vs-select, .vs-textarea,
+  .itb-in, .itb-row, .itb-chip, .itb-x, .itb-go, .itb-del
+) {
+  background-color: var(--bw-b-facet) !important;
+  background-image: none !important;
+  border: 1px solid rgba(255, 255, 255, 0.11) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+  color: var(--bw-b-ink) !important;
+}
+
+/* Primary CTAs — Crisp Pure White on Black */
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j) :is(
+  #pplxRoot#pplxRoot .pp-chip.on, .st-nav-tab.active, .vs-tab.active, #primaryActionBtn,
+  .save-btn, .st-btn.primary, .vs-btn.primary, .art-btn.primary, .pp-btn.w
+) {
+  background-color: #ffffff !important;
+  background-image: linear-gradient(180deg, #ffffff 0%, #ededf0 100%) !important;
+  color: #000000 !important;
+  border: 1px solid #ffffff !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45) !important;
+}
+
+/* ===========================================================================
+ * 4. FLOATING PANELS & CONTROLS — REDESIGNED PURE WHITE MODE
+ * ========================================================================= */
+html[data-ia-theme="light"] body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j) :is(
+  .composer-bar, .pp-comp, .g-chat-popover, .g-filter-popover, .g-slash-menu,
+  .plus-sheet, .sheet-card, .ia-modal-card, .v125-modal-card,
+  #pplxSheet#pplxSheet .pp-sheet, .ia-theme-picker-card,
+  .nav-drawer, .right-drawer, .preview-modal, .g-find-bar, .active-tool-bar,
+  .voice-live-bar, .toast, .itb-fab, .itb-card, .itb-toast,
+  .top-header .icon-btn, .top-header .pp-circ, .top-header .g-model-dropdown,
+  .top-header .ia-theme-pill-btn, .top-header .ia-top-hub-btn, .g-page-header .icon-btn,
+  #pplxRoot#pplxRoot .pp-top .pp-circ, #pplxRoot#pplxRoot .pp-top .pp-pill,
+  .st-header .st-back, .st-header .st-countdown, .vs-header .vs-back, .vs-header .vs-badge,
+  .ia-standalone-theme-btn
+) {
+  background-color: var(--bw-w-panel) !important;
+  background-image: var(--bw-w-panel-grad) !important;
+  backdrop-filter: var(--gl-blur-strong) !important;
+  -webkit-backdrop-filter: var(--gl-blur-strong) !important;
+  border: 1px solid var(--bw-w-edge) !important;
+  box-shadow: var(--bw-w-rim), var(--bw-w-shadow) !important;
+  color: var(--bw-w-ink) !important;
+}
+
+/* Cards, rows & bubbles — Redesigned Pure White Mode */
+html[data-ia-theme="light"]:not(.gl-lite) body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j) :is(
+  #pplxRoot#pplxRoot .pp-surface-list, #pplxRoot#pplxRoot .pp-card,
+  #pplxRoot#pplxRoot .pp-proj, #pplxRoot#pplxRoot .pp-srow, #pplxRoot#pplxRoot .pp-tpl,
+  #pplxRoot#pplxRoot .pp-list, #pplxRoot#pplxRoot .pp-hero, #pplxRoot#pplxRoot .pp-seg-tabs,
+  .g-card-group, .g-free-studio-box, .g-py-loader-card, .g-doc-card, .g-visual-card,
+  .ia-studio-card, .mode-card, .ia-el-pill, .voice-card,
+  .st-card, .st-support-banner, .st-nav-tab:not(.active),
+  .vs-card, .vs-tab:not(.active), #stPlusProg, #stPlusTest,
+  #welcomeScreen .pp-inc, #pplxInc,
+  .user-bubble, .followup-chip, .g-quick-chip, .quick-chip,
+  .code-block, .table-wrap, .ai-content blockquote
+) {
+  background-color: var(--bw-w-card) !important;
+  background-image: var(--bw-w-card-grad) !important;
+  backdrop-filter: var(--gl-blur) !important;
+  -webkit-backdrop-filter: var(--gl-blur) !important;
+  border: 1px solid var(--bw-w-edge) !important;
+  box-shadow: var(--bw-w-rim), 0 6px 22px rgba(15, 23, 42, 0.055), 0 1px 2px rgba(15, 23, 42, 0.03) !important;
+  color: var(--bw-w-ink) !important;
+}
+
+/* Nested facets (buttons, inputs, chips) — Redesigned Pure White Mode (cool neutral, zero beige) */
+html[data-ia-theme="light"] body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j) :is(
+  .composer-bar, .pp-comp, .plus-sheet, .sheet-card, .ia-modal-card, .v125-modal-card,
+  .pp-sheet, .nav-drawer, .right-drawer, .g-card-group, .st-card, .st-support-banner,
+  .vs-card, .pp-surface-list, .pp-hero, .itb-card
+) :is(
+  .mode-card, .backup-box, .voice-toggle-row, .g-tool-row, .ia-board-card, .ia-toggle-row,
+  .ia-plan-item, .g-setting-row, .st-stat, .st-subj-pill, .st-ov-card, .st-task, .st-var-card,
+  .vs-scene-item, .vs-chip, .bar-circle-btn, .mode-pill-center, .secondary-btn,
+  .backup-action-btn, .st-mini-btn, .st-btn:not(.primary), .vs-btn:not(.primary),
+  .g-tool-ic, .ia-sc-ic, .pp-ico, .icon-btn, .pp-circ, .pp-btn:not(.w),
+  .g-cat-pill:not(.active), .g-pill-tab:not(.active),
+  .field-input, .st-input, .st-select, .st-textarea, .vs-input, .vs-select, .vs-textarea,
+  .itb-in, .itb-row, .itb-chip, .itb-x, .itb-go, .itb-del
+) {
+  background-color: var(--bw-w-facet) !important;
+  background-image: none !important;
+  border: 1px solid rgba(15, 23, 42, 0.09) !important;
+  box-shadow: none !important;
+  color: var(--bw-w-ink) !important;
+}
+
+/* Primary CTAs — High-Contrast Jet Black on Pure White */
+html[data-ia-theme="light"] body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j) :is(
+  #pplxRoot#pplxRoot .pp-chip.on, .st-nav-tab.active, .vs-tab.active, #primaryActionBtn,
+  .save-btn, .st-btn.primary, .vs-btn.primary, .art-btn.primary, .pp-btn.w
+) {
+  background-color: #0a0a0b !important;
+  background-image: linear-gradient(180deg, #1a1a1e 0%, #0a0a0b 100%) !important;
+  color: #ffffff !important;
+  border: 1px solid #0a0a0b !important;
+  box-shadow: 0 6px 18px rgba(10, 10, 11, 0.16) !important;
+}
+
+/* ===========================================================================
+ * 5. FULL-SCREEN OVERLAYS — OPAQUE MATCHING BACKDROP (NO BLEED-THROUGH)
+ * ========================================================================= */
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k) :is(
+  #pplxRoot#pplxRoot.on,
+  .g-page-view.active,
+  .g-page-view.sub-page.active,
+  #iaSwarmOverlay, #iaV86Overlay, #iaV87Overlay, #iaV88Overlay,
+  #iaV89Overlay, #iaV90Overlay, #iaV91Overlay, #iaMissionOverlay
+) {
+  background-color: #000000 !important;
+  background-image: radial-gradient(65vmax 38vmax at 50% -10%, rgba(255, 255, 255, 0.045), transparent 64%) !important;
+  background-repeat: no-repeat !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html[data-ia-theme="light"] body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k) :is(
+  #pplxRoot#pplxRoot.on,
+  .g-page-view.active,
+  .g-page-view.sub-page.active,
+  #iaSwarmOverlay, #iaV86Overlay, #iaV87Overlay, #iaV88Overlay,
+  #iaV89Overlay, #iaV90Overlay, #iaV91Overlay, #iaMissionOverlay
+) {
+  background-color: #ffffff !important;
+  background-image: linear-gradient(180deg, #ffffff 0%, #f8f9fb 100%) !important;
+  background-repeat: no-repeat !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Hide home chrome when full page is open */
+html body:has(#pplxRoot.on) :is(.app-shell > .top-header, .app-shell > .composer-dock),
+html body:has(.g-page-view.active) :is(.app-shell > .top-header, .app-shell > .composer-dock) {
+  visibility: hidden !important;
+}
+
+/* Sticky header soft fades */
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b):not(#_c) :is(.st-header, .vs-header, #pplxRoot#pplxRoot .pp-top, .g-page-header) {
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.94) 0%, rgba(0, 0, 0, 0.65) 75%, rgba(0, 0, 0, 0) 100%) !important;
+}
+html[data-ia-theme="light"] body:not(#_a):not(#_b):not(#_c) :is(.st-header, .vs-header, #pplxRoot#pplxRoot .pp-top, .g-page-header) {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.72) 75%, rgba(255, 255, 255, 0) 100%) !important;
+}
+
+/* ===========================================================================
+ * 6. SINGLE-BOX CLEAN COMPOSER & UNIFIED PILLS (ZERO NESTED DOUBLE-BOX!)
+ * ========================================================================= */
+html body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k) :is(
+  #chatInput, .composer-bar .composer-input, .composer-bar textarea, .pp-comp textarea, .pp-comp input
+) {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+html:not([data-ia-theme="light"]) body :is(.composer-bar, .pp-comp):focus-within {
+  border-color: rgba(255, 255, 255, 0.34) !important;
+  box-shadow: var(--bw-b-rim), 0 16px 44px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.10) !important;
+}
+html[data-ia-theme="light"] body :is(.composer-bar, .pp-comp):focus-within {
+  border-color: rgba(10, 10, 11, 0.30) !important;
+  box-shadow: var(--bw-w-rim), 0 14px 36px rgba(15, 23, 42, 0.10), 0 0 0 3px rgba(15, 23, 42, 0.05) !important;
+}
+
+/* Composer inner pills — Pure Black Mode */
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j) :is(.composer-bar, .pp-comp) :is(.pp-seg, #pplxModelPill, .pp-pill, #plusBtn, #micBtn, #liveCallBtn) {
+  background-color: rgba(255, 255, 255, 0.06) !important;
+  background-image: none !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  box-shadow: none !important;
+  color: #f4f4f5 !important;
+  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.14s ease !important;
+}
+html:not([data-ia-theme="light"]) body :is(.composer-bar, .pp-comp) .pp-seg button.on {
+  background: rgba(255, 255, 255, 0.18) !important;
+  color: #ffffff !important;
+}
+
+/* Composer inner pills — Redesigned Pure White Mode (crisp cool neutral, zero beige!) */
+html[data-ia-theme="light"] body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j) :is(.composer-bar, .pp-comp) :is(.pp-seg, #pplxModelPill, .pp-pill, #plusBtn, #micBtn, #liveCallBtn) {
+  background-color: #f4f5f7 !important;
+  background-image: none !important;
+  border: 1px solid rgba(15, 23, 42, 0.09) !important;
+  box-shadow: none !important;
+  color: #0a0a0b !important;
+  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.14s ease !important;
+}
+html[data-ia-theme="light"] body :is(.composer-bar, .pp-comp) .pp-seg button.on {
+  background: #0a0a0b !important;
+  color: #ffffff !important;
+}
+
+/* Composer text & placeholder */
+html:not([data-ia-theme="light"]) body :is(#chatInput, .pp-comp textarea, .pp-comp input) {
+  color: #fafafa !important;
+}
+html:not([data-ia-theme="light"]) body :is(#chatInput, .pp-comp textarea, .pp-comp input)::placeholder {
+  color: rgba(255, 255, 255, 0.44) !important;
+  opacity: 1 !important;
+}
+html[data-ia-theme="light"] body :is(#chatInput, .pp-comp textarea, .pp-comp input) {
+  color: #0a0a0b !important;
+}
+html[data-ia-theme="light"] body :is(#chatInput, .pp-comp textarea, .pp-comp input)::placeholder {
+  color: rgba(10, 10, 11, 0.44) !important;
+  opacity: 1 !important;
+}
+
+/* ===========================================================================
+ * 7. BRANDING, THEME TOGGLE BUTTON, OFFLINE PILL & DETAILS
+ * ========================================================================= */
+/* 1-tap standalone theme button on Study Topper & Video Studio */
+.ia-standalone-theme-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  margin-left: 8px;
+  transition: transform 0.16s ease, border-color 0.18s ease, background-color 0.18s ease;
+}
+.ia-standalone-theme-btn:active,
+#pplxThemeBtn:active {
+  transform: scale(0.92);
+}
+
+/* Offline pill — monochrome & never overlapping header */
+html[data-ia-theme="light"] #upg1Net {
+  background: rgba(255, 255, 255, 0.94) !important;
+  border: 1px solid rgba(15, 23, 42, 0.12) !important;
+  color: #18181b !important;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08) !important;
+}
+
+/* Ensure 1-tap Black/White toggle button is always visible in header */
+html body:not(#_a):not(#_b):not(#_c) .header-right #pplxThemeBtn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+/* Pure monochrome Uchiha emblem (zero cyan/teal) */
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j) #gHomeItachiEye .g-ms-svg,
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j) .g-home-emblem img {
+  filter: contrast(1.06) drop-shadow(0 10px 28px rgba(255, 255, 255, 0.12)) !important;
+}
+html[data-ia-theme="light"] body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j) #gHomeItachiEye .g-ms-svg,
+html[data-ia-theme="light"] body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j) .g-home-emblem img {
+  filter: contrast(1.12) drop-shadow(0 10px 24px rgba(15, 23, 42, 0.18)) !important;
+}
+
+/* Monochrome Sora orbs */
+#pplxRoot .pp-orbs i:nth-child(n),
+.pp-orbs i:nth-child(n) {
+  background: radial-gradient(circle at 30% 28%, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.35) 50%, rgba(255,255,255,0.08) 100%) !important;
+  box-shadow: inset -5px -6px 10px rgba(0,0,0,0.45), inset 3px 3px 7px rgba(255,255,255,0.5) !important;
+  backdrop-filter: none !important;
+}
+html[data-ia-theme="light"] #pplxRoot .pp-orbs i:nth-child(n),
+html[data-ia-theme="light"] .pp-orbs i:nth-child(n) {
+  background: radial-gradient(circle at 30% 28%, #ffffff 0%, #cbd5e1 55%, #94a3b8 100%) !important;
+  box-shadow: inset -4px -5px 9px rgba(15,23,42,0.18), inset 3px 3px 7px #ffffff !important;
+}
+
+/* Crisp contrast on tabs, selects, muted text */
+html:not([data-ia-theme="light"]) :is(.st-nav-tab:not(.active), .vs-tab:not(.active)) {
+  color: rgba(244, 244, 245, 0.84) !important;
+}
+html[data-ia-theme="light"] :is(.st-nav-tab:not(.active), .vs-tab:not(.active)) {
+  color: #3f3f46 !important;
+}
+html:not([data-ia-theme="light"]) select option {
+  background: #0e0e11;
+  color: #fafafa;
+}
+html[data-ia-theme="light"] select option {
+  background: #ffffff;
+  color: #0a0a0b;
+}
+html[data-ia-theme="light"] .vs-empty-stage,
+html[data-ia-theme="light"] .st-sub,
+html[data-ia-theme="light"] .vs-sub {
+  color: var(--bw-w-muted) !important;
+}
+html:not([data-ia-theme="light"]) .vs-empty-stage,
+html:not([data-ia-theme="light"]) .st-sub,
+html:not([data-ia-theme="light"]) .vs-sub {
+  color: var(--bw-b-muted) !important;
+}
+.vs-empty-stage .it-vec-ico {
+  width: 34px !important;
+  height: 34px !important;
+}
+
+/* Live Call Screen — Pure Black Glass */
+html body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_j) #iaLiveCallOverlay#iaLiveCallOverlay {
+  background:
+    radial-gradient(60vmax 50vmax at 50% 10%, rgba(255, 255, 255, 0.08), transparent 62%),
+    rgba(0, 0, 0, 0.90) !important;
+}
+html body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_j) #iaLiveCallOverlay :is(
+  .ia-px-pill, .ia-px-mini-btn, .ia-px-captions, .ia-px-center-pill, .ia-px-close-btn, .ia-px-hint
+) {
+  background-color: var(--bw-b-panel) !important;
+  background-image: var(--bw-b-panel-grad) !important;
+  backdrop-filter: var(--gl-blur-strong) !important;
+  -webkit-backdrop-filter: var(--gl-blur-strong) !important;
+  border: 1px solid var(--bw-b-edge) !important;
+  box-shadow: var(--bw-b-rim), var(--bw-b-shadow) !important;
+}
+
+/* ===========================================================================
+ * 8. ITACHI RE LAB · REA v7.0.0 MONOCHROME BAR & HUB MODAL (BLACK + WHITE)
+ * ========================================================================= */
+.rea-bar-v203 {
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 12px;
+  margin: 0 12px 8px;
+  border-radius: 16px;
+  font-size: 12px;
+  background: var(--bw-b-panel);
+  border: 1px solid var(--bw-b-edge);
+  box-shadow: var(--bw-b-rim), var(--bw-b-shadow);
+  color: var(--bw-b-ink);
+  backdrop-filter: var(--gl-blur-strong);
+  -webkit-backdrop-filter: var(--gl-blur-strong);
+}
+html[data-ia-theme="light"] .rea-bar-v203 {
+  background: var(--bw-w-panel);
+  border-color: var(--bw-w-edge);
+  box-shadow: var(--bw-w-rim), var(--bw-w-shadow);
+  color: var(--bw-w-ink);
+}
+.rea-bar-status {
+  flex: 1 1 100%;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.rea-bar-btn {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.07);
+  color: #fafafa;
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+html[data-ia-theme="light"] .rea-bar-btn {
+  border-color: rgba(15, 23, 42, 0.11);
+  background: #f4f5f7;
+  color: #0a0a0b;
+}
+.rea-bar-input {
+  flex: 1;
+  min-width: 0;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  color: #fafafa;
+  padding: 6px 10px;
+  font-size: 12px;
+}
+html[data-ia-theme="light"] .rea-bar-input {
+  border-color: rgba(15, 23, 42, 0.11);
+  background: #f6f7f9;
+  color: #0a0a0b;
+}
+.rea-v7-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10050;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+html[data-ia-theme="light"] .rea-v7-backdrop {
+  background: rgba(15, 23, 42, 0.36);
+}
+.rea-v7-card {
+  width: min(640px, 100%);
+  max-height: 84vh;
+  overflow-y: auto;
+  border-radius: 22px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: #0b0b0e;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.85);
+  color: #fafafa;
+}
+html[data-ia-theme="light"] .rea-v7-card {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.12);
+  box-shadow: 0 24px 64px rgba(15, 23, 42, 0.16);
+  color: #0a0a0b;
+}
+.rea-v7-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.rea-v7-title { font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
+.rea-v7-sub { font-size: 12px; opacity: 0.68; margin-top: 2px; }
+.rea-v7-close {
+  width: 32px; height: 32px; border-radius: 50%; cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(255, 255, 255, 0.06); color: inherit;
+}
+html[data-ia-theme="light"] .rea-v7-close {
+  border-color: rgba(15, 23, 42, 0.12); background: #f4f5f7;
+}
+.rea-v7-cmds { display: flex; flex-direction: column; gap: 6px; }
+.rea-v7-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.65; }
+.rea-v7-cmd-row {
+  display: flex; align-items: center; gap: 8px; padding: 7px 10px; border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.10);
+}
+html[data-ia-theme="light"] .rea-v7-cmd-row {
+  background: #f6f7f9; border-color: rgba(15, 23, 42, 0.09);
+}
+.rea-v7-cmd-row code { flex: 1; font-size: 11.5px; overflow-x: auto; white-space: nowrap; }
+.rea-v7-copy {
+  border-radius: 999px; padding: 4px 10px; font-size: 11px; font-weight: 600; cursor: pointer;
+  background: #ffffff; color: #000000; border: 0;
+}
+html[data-ia-theme="light"] .rea-v7-copy { background: #0a0a0b; color: #ffffff; }
+.rea-v7-search {
+  width: 100%; box-sizing: border-box; padding: 9px 12px; border-radius: 12px; font-size: 13px;
+  border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(255, 255, 255, 0.05); color: inherit;
+}
+html[data-ia-theme="light"] .rea-v7-search {
+  border-color: rgba(15, 23, 42, 0.12); background: #f6f7f9;
+}
+.rea-v7-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 8px;
+}
+.rea-v7-item {
+  padding: 10px 12px; border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.10);
+}
+html[data-ia-theme="light"] .rea-v7-item {
+  background: #f8f9fb; border-color: rgba(15, 23, 42, 0.08);
+}
+.rea-v7-item-t { font-size: 13px; font-weight: 600; }
+.rea-v7-item-d { font-size: 11.5px; opacity: 0.72; margin-top: 3px; line-height: 1.4; }
+
+/* ===========================================================================
+ * 9. LIVE BROWSER VIEWPORT BOX ("चारकोण डिब्बा") — PURE BLACK + PURE WHITE
+ * ========================================================================= */
+html body:not(#_a):not(#_b):not(#_c) .header-right #pplxBrowserBtn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+.ia-lbb-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10060;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+html[data-ia-theme="light"] .ia-lbb-backdrop {
+  background: rgba(15, 23, 42, 0.34);
+}
+.ia-lbb-box {
+  width: min(980px, 96vw);
+  height: min(680px, 88vh);
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: #08080a;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.88);
+  color: #fafafa;
+  transition: width 0.2s ease, height 0.2s ease;
+}
+.ia-lbb-box.expanded {
+  width: 98vw;
+  height: 94vh;
+}
+html[data-ia-theme="light"] .ia-lbb-box {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.14);
+  box-shadow: 0 24px 70px rgba(15, 23, 42, 0.18);
+  color: #0a0a0b;
+}
+.ia-lbb-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+  background: rgba(255, 255, 255, 0.02);
+}
+html[data-ia-theme="light"] .ia-lbb-topbar {
+  border-bottom-color: rgba(15, 23, 42, 0.09);
+  background: #f8f9fb;
+}
+.ia-lbb-dots { display: flex; align-items: center; gap: 6px; }
+.ia-lbb-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255, 255, 255, 0.24); }
+html[data-ia-theme="light"] .ia-lbb-dot { background: rgba(15, 23, 42, 0.18); }
+.ia-lbb-badge {
+  margin-left: 6px; font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em;
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 3px 8px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.14);
+}
+html[data-ia-theme="light"] .ia-lbb-badge {
+  background: #eef0f4; border-color: rgba(15, 23, 42, 0.10);
+}
+.ia-lbb-pulse {
+  width: 6px; height: 6px; border-radius: 50%; background: #ffffff;
+}
+html[data-ia-theme="light"] .ia-lbb-pulse { background: #0a0a0b; }
+.ia-lbb-tabs { display: flex; gap: 4px; background: rgba(255, 255, 255, 0.05); padding: 3px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.10); }
+html[data-ia-theme="light"] .ia-lbb-tabs { background: #eef0f4; border-color: rgba(15, 23, 42, 0.08); }
+.ia-lbb-tab {
+  border: 0; background: transparent; color: inherit; opacity: 0.72;
+  padding: 4px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 600; cursor: pointer;
+}
+.ia-lbb-tab.active { background: #ffffff; color: #000000; opacity: 1; }
+html[data-ia-theme="light"] .ia-lbb-tab.active { background: #0a0a0b; color: #ffffff; }
+.ia-lbb-actions { display: flex; align-items: center; gap: 6px; }
+.ia-lbb-ico {
+  width: 30px; height: 30px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.12); background: rgba(255, 255, 255, 0.06); color: inherit;
+  cursor: pointer; text-decoration: none; font-size: 13px; flex-shrink: 0;
+}
+html[data-ia-theme="light"] .ia-lbb-ico {
+  border-color: rgba(15, 23, 42, 0.10); background: #f2f3f6; color: #0a0a0b;
+}
+.ia-lbb-urlbar {
+  display: flex; align-items: center; gap: 6px; padding: 8px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+}
+html[data-ia-theme="light"] .ia-lbb-urlbar { border-bottom-color: rgba(15, 23, 42, 0.08); }
+.ia-lbb-url-input {
+  flex: 1; min-width: 0; height: 32px; border-radius: 9px; padding: 0 10px; font-size: 12.5px;
+  border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(255, 255, 255, 0.05); color: inherit;
+}
+html[data-ia-theme="light"] .ia-lbb-url-input {
+  border-color: rgba(15, 23, 42, 0.11); background: #f6f7f9; color: #0a0a0b;
+}
+.ia-lbb-go-btn, .ia-lbb-ask-btn {
+  height: 32px; padding: 0 14px; border-radius: 9px; border: 0; font-size: 12px; font-weight: 600; cursor: pointer;
+  background: #ffffff; color: #000000; flex-shrink: 0;
+}
+html[data-ia-theme="light"] .ia-lbb-go-btn,
+html[data-ia-theme="light"] .ia-lbb-ask-btn { background: #0a0a0b; color: #ffffff; }
+.ia-lbb-stage {
+  flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 10px; background: #000000; gap: 8px;
+}
+html[data-ia-theme="light"] .ia-lbb-stage { background: #f1f3f6; }
+.ia-lbb-viewport {
+  flex: 1; min-height: 0; width: 100%; border-radius: 10px; overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14); background: #ffffff;
+  transition: width 0.2s ease;
+}
+.ia-lbb-viewport.mobile { width: min(390px, 100%); }
+html[data-ia-theme="light"] .ia-lbb-viewport { border-color: rgba(15, 23, 42, 0.12); }
+.ia-lbb-iframe { width: 100%; height: 100%; border: 0; display: block; background: #ffffff; }
+.ia-lbb-hint { font-size: 11px; opacity: 0.72; text-align: center; line-height: 1.4; }
+.ia-lbb-footer {
+  display: flex; align-items: center; gap: 8px; padding: 10px 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.10);
+}
+html[data-ia-theme="light"] .ia-lbb-footer { border-top-color: rgba(15, 23, 42, 0.08); background: #ffffff; }
+.ia-lbb-task-input {
+  flex: 1; min-width: 0; height: 34px; border-radius: 10px; padding: 0 12px; font-size: 12.5px;
+  border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(255, 255, 255, 0.05); color: inherit;
+}
+html[data-ia-theme="light"] .ia-lbb-task-input {
+  border-color: rgba(15, 23, 42, 0.11); background: #f6f7f9; color: #0a0a0b;
+}
+
+/* ===========================================================================
+ * 10. PREMIUM HOME HERO DOCK & UNLIMITED STORY STUDIO (PURE BLACK + WHITE)
+ * ========================================================================= */
+.ia-home-hero-dock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  margin-top: 18px;
+  z-index: 2;
+}
+.ia-home-hero-sub {
+  font-size: 12.5px;
+  letter-spacing: 0.04em;
+  color: var(--bw-b-muted);
+  text-align: center;
+}
+html[data-ia-theme="light"] .ia-home-hero-sub {
+  color: var(--bw-w-muted);
+}
+.ia-home-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  max-width: min(520px, 92vw);
+}
+.ia-home-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 15px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  background: rgba(18, 18, 22, 0.84);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 8px 24px rgba(0, 0, 0, 0.55);
+  color: #fafafa;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  transition: transform 0.16s ease, border-color 0.18s ease, background-color 0.18s ease;
+}
+.ia-home-pill:hover {
+  transform: translateY(-1.5px);
+  border-color: rgba(255, 255, 255, 0.30);
+  background: rgba(28, 28, 34, 0.92);
+}
+html[data-ia-theme="light"] .ia-home-pill {
+  background: rgba(255, 255, 255, 0.94);
+  border-color: rgba(15, 23, 42, 0.11);
+  box-shadow: inset 0 1px 0 #ffffff, 0 6px 20px rgba(15, 23, 42, 0.06);
+  color: #0a0a0b;
+}
+html[data-ia-theme="light"] .ia-home-pill:hover {
+  border-color: rgba(15, 23, 42, 0.24);
+  background: #ffffff;
+}
+
+/* Unlimited Story Studio Modal */
+.ia-story-backdrop {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 10070 !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 14px !important;
+  background: rgba(0, 0, 0, 0.78) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+}
+html[data-ia-theme="light"] .ia-story-backdrop {
+  background: rgba(15, 23, 42, 0.35) !important;
+}
+.ia-story-card {
+  width: min(680px, 96vw) !important;
+  max-height: 88vh !important;
+  overflow-y: auto !important;
+  border-radius: 22px !important;
+  padding: 18px !important;
+  gap: 14px !important;
+  background: #0a0a0d !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.9) !important;
+  color: #fafafa !important;
+}
+html[data-ia-theme="light"] .ia-story-card {
+  background: #ffffff !important;
+  border-color: rgba(15, 23, 42, 0.12) !important;
+  box-shadow: 0 24px 68px rgba(15, 23, 42, 0.16) !important;
+  color: #0a0a0b !important;
+}
+.ia-story-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.ia-story-title { font-size: 16.5px; font-weight: 700; letter-spacing: -0.015em; }
+.ia-story-sub { font-size: 12px; opacity: 0.68; margin-top: 2px; }
+.ia-story-body { display: flex; flex-direction: column; gap: 12px; }
+.ia-story-panel {
+  display: flex; flex-direction: column; gap: 9px; padding: 13px; border-radius: 16px;
+  background: rgba(255, 255, 255, 0.035); border: 1px solid rgba(255, 255, 255, 0.10);
+}
+html[data-ia-theme="light"] .ia-story-panel {
+  background: #f8f9fb; border-color: rgba(15, 23, 42, 0.08);
+}
+.ia-story-label { font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; opacity: 0.65; }
+.ia-story-status {
+  font-size: 12px; padding: 8px 11px; border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.10);
+}
+html[data-ia-theme="light"] .ia-story-status {
+  background: #ffffff; border-color: rgba(15, 23, 42, 0.09);
+}
+.ia-story-btn-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.ia-story-dl-link {
+  flex: 1; text-align: center; text-decoration: none; display: inline-flex;
+  align-items: center; justify-content: center; padding: 10px 14px; border-radius: 12px;
+  font-size: 12.5px; font-weight: 700; margin-top: 0 !important;
+}
+.ia-story-genres { display: flex; flex-wrap: wrap; gap: 6px; }
+.ia-story-chip {
+  padding: 5px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 600; cursor: pointer;
+  background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12); color: inherit;
+}
+.ia-story-chip.active { background: #ffffff; color: #000000; border-color: #ffffff; }
+html[data-ia-theme="light"] .ia-story-chip { background: #ffffff; border-color: rgba(15, 23, 42, 0.10); }
+html[data-ia-theme="light"] .ia-story-chip.active { background: #0a0a0b; color: #ffffff; border-color: #0a0a0b; }
+.ia-story-feed {
+  max-height: 170px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px;
+  padding: 10px; border-radius: 12px;
+  background: rgba(0, 0, 0, 0.45); border: 1px solid rgba(255, 255, 255, 0.09);
+}
+html[data-ia-theme="light"] .ia-story-feed {
+  background: #ffffff; border-color: rgba(15, 23, 42, 0.09);
+}
+.ia-st-empty { font-size: 12px; opacity: 0.65; text-align: center; padding: 14px 6px; }
+.ia-st-ch { padding: 8px 10px; border-radius: 10px; background: rgba(255, 255, 255, 0.04); }
+html[data-ia-theme="light"] .ia-st-ch { background: #f6f7f9; }
+.ia-st-ch-head { font-size: 11px; font-weight: 700; opacity: 0.7; margin-bottom: 4px; }
+.ia-st-ch-body { font-size: 12.5px; white-space: pre-wrap; line-height: 1.5; }
+
+/* ===========================================================================
+ * 11. PRISM AI · REDNOTE-INSPIRED 3D LIQUID-GLASS INTERACTIVE ORB & HMI HERO
+ *     Pure Black & Pure White Monochrome Palette (Zero Rainbow / Orange)
+ * ========================================================================= */
+/* Subtle HMI micro-grid behind welcome screen */
+html:not([data-ia-theme="light"]) #welcomeScreen::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.032) 1px, transparent 1px);
+  background-size: 36px 36px;
+  mask-image: radial-gradient(circle at 50% 42%, #000 0%, transparent 72%);
+  -webkit-mask-image: radial-gradient(circle at 50% 42%, #000 0%, transparent 72%);
+}
+html[data-ia-theme="light"] #welcomeScreen::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+  background-size: 36px 36px;
+  mask-image: radial-gradient(circle at 50% 42%, #000 0%, transparent 72%);
+  -webkit-mask-image: radial-gradient(circle at 50% 42%, #000 0%, transparent 72%);
+}
+
+.prism-hmi-hero {
+  gap: 10px !important;
+  margin-top: 0 !important;
+}
+
+.prism-orb-stage {
+  position: relative;
+  width: 156px;
+  height: 156px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 6px;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* The 3D Liquid-Glass Sphere — Pure Black Mode */
+.prism-orb {
+  position: relative;
+  width: 136px;
+  height: 136px;
+  border-radius: 50%;
+  cursor: pointer;
+  overflow: hidden;
+  background: radial-gradient(circle at 32% 24%, #2c2d34 0%, #0e0f13 55%, #030305 100%);
+  box-shadow:
+    inset 0 2px 10px rgba(255, 255, 255, 0.42),
+    inset 0 -14px 26px rgba(255, 255, 255, 0.14),
+    inset 0 0 32px rgba(255, 255, 255, 0.08),
+    0 20px 55px rgba(0, 0, 0, 0.92),
+    0 0 38px rgba(255, 255, 255, 0.08);
+  transition: transform 0.18s ease-out, box-shadow 0.3s ease;
+  animation: prismOrbFloat 5.2s ease-in-out infinite;
+}
+
+/* The 3D Liquid-Glass Sphere — Redesigned Pure White Mode */
+html[data-ia-theme="light"] .prism-orb {
+  background: radial-gradient(circle at 30% 22%, #ffffff 0%, #eef0f5 52%, #d8dce6 100%);
+  box-shadow:
+    inset 0 3px 12px rgba(255, 255, 255, 0.98),
+    inset 0 -14px 24px rgba(15, 23, 42, 0.10),
+    inset 0 0 22px rgba(255, 255, 255, 0.85),
+    0 18px 46px rgba(15, 23, 42, 0.14),
+    0 2px 8px rgba(15, 23, 42, 0.06);
+}
+
+/* Internal Swirling Liquid Silver Waves */
+.prism-orb-liquid,
+.prism-orb-liquid-2 {
+  position: absolute;
+  inset: -24%;
+  border-radius: 44%;
+  pointer-events: none;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    rgba(255, 255, 255, 0.28) 65deg,
+    transparent 130deg,
+    rgba(255, 255, 255, 0.18) 220deg,
+    transparent 300deg
+  );
+  filter: blur(12px);
+  animation: prismSwirl 8.5s linear infinite;
+}
+.prism-orb-liquid-2 {
+  inset: -18%;
+  opacity: 0.65;
+  animation: prismSwirl 12.5s linear infinite reverse;
+}
+html[data-ia-theme="light"] .prism-orb-liquid,
+html[data-ia-theme="light"] .prism-orb-liquid-2 {
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    rgba(15, 23, 42, 0.12) 70deg,
+    rgba(255, 255, 255, 0.95) 150deg,
+    rgba(15, 23, 42, 0.08) 240deg,
+    transparent 320deg
+  );
+}
+
+/* Glossy Top Specular Glass Reflection */
+.prism-orb-specular {
+  position: absolute;
+  top: 7%;
+  left: 16%;
+  width: 68%;
+  height: 36%;
+  border-radius: 50%;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.52) 0%, rgba(255, 255, 255, 0) 100%);
+  filter: blur(1.5px);
+}
+html[data-ia-theme="light"] .prism-orb-specular {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0) 100%);
+}
+
+/* Razor-sharp glass rim */
+.prism-orb-rim {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  border: 1.5px solid rgba(255, 255, 255, 0.34);
+}
+html[data-ia-theme="light"] .prism-orb-rim {
+  border-color: rgba(255, 255, 255, 0.92);
+}
+
+/* Two Expressive Pill Eyes (White on Black, Jet-Black on White) */
+.prism-orb-eyes {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  z-index: 3;
+  pointer-events: none;
+  transition: transform 0.14s ease-out;
+}
+.prism-eye {
+  width: 11px;
+  height: 27px;
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow: 0 0 14px rgba(255, 255, 255, 0.65);
+  transition: height 0.16s ease, transform 0.18s ease, border-radius 0.16s ease;
+}
+html[data-ia-theme="light"] .prism-eye {
+  background: #0a0a0b;
+  box-shadow: 0 2px 8px rgba(10, 10, 11, 0.22);
+}
+
+/* Blink State */
+.prism-orb-stage.is-blink .prism-eye {
+  height: 3px;
+}
+
+/* Listen State */
+.prism-orb-stage.is-listen .prism-eye {
+  height: 31px;
+}
+.prism-orb-stage.is-listen .prism-orb-liquid {
+  animation-duration: 3.4s;
+}
+
+/* Sleep / Idle State (Closed horizontal eyes — — + floating z Z) */
+.prism-orb-stage.is-sleep .prism-eye {
+  height: 3.5px;
+  width: 15px;
+  opacity: 0.78;
+}
+.prism-orb-zzz {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  display: flex;
+  gap: 3px;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.78);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+html[data-ia-theme="light"] .prism-orb-zzz {
+  color: rgba(10, 10, 11, 0.65);
+}
+.prism-orb-stage.is-sleep .prism-orb-zzz {
+  opacity: 1;
+  animation: prismZzzFloat 2.4s ease-in-out infinite;
+}
+.prism-orb-zzz span:last-child { font-size: 17px; margin-top: -6px; }
+
+/* Playful Alert / Poke State (\ / slanted eyes + comic spark ticks) */
+.prism-orb-stage.is-alert .prism-eye.left {
+  height: 20px;
+  transform: rotate(22deg) translateY(2px);
+}
+.prism-orb-stage.is-alert .prism-eye.right {
+  height: 20px;
+  transform: rotate(-22deg) translateY(2px);
+}
+.prism-orb-stage.is-alert .prism-orb {
+  animation: prismOrbShake 0.32s ease-in-out 2;
+}
+.prism-orb-sparks {
+  position: absolute;
+  inset: -6px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.16s ease;
+}
+.prism-orb-stage.is-alert .prism-orb-sparks {
+  opacity: 1;
+}
+.prism-orb-sparks i {
+  position: absolute;
+  width: 12px;
+  height: 2.5px;
+  border-radius: 99px;
+  background: #ffffff;
+}
+html[data-ia-theme="light"] .prism-orb-sparks i {
+  background: #0a0a0b;
+}
+.prism-orb-sparks i:nth-child(1) { top: 14px; left: 12px; transform: rotate(35deg); }
+.prism-orb-sparks i:nth-child(2) { top: 14px; right: 12px; transform: rotate(-35deg); }
+.prism-orb-sparks i:nth-child(3) { bottom: 18px; left: 10px; transform: rotate(-30deg); }
+.prism-orb-sparks i:nth-child(4) { bottom: 18px; right: 10px; transform: rotate(30deg); }
+
+/* RedNote HMI Greeting & Monochrome Gradient Heading */
+.prism-hmi-greet {
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: rgba(255, 255, 255, 0.56);
+  margin-top: 2px;
+}
+html[data-ia-theme="light"] .prism-hmi-greet {
+  color: rgba(10, 10, 11, 0.52);
+}
+.prism-hmi-title {
+  margin: 0 0 10px;
+  font-size: clamp(24px, 4.8vw, 32px);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.18;
+  text-align: center;
+  background: linear-gradient(90deg, #ffffff 0%, #b8bcc6 55%, #ffffff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+html[data-ia-theme="light"] .prism-hmi-title {
+  background: linear-gradient(90deg, #0a0a0b 0%, #52525b 55%, #0a0a0b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes prismSwirl {
+  0% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(180deg) scale(1.06); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+@keyframes prismOrbFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+@keyframes prismZzzFloat {
+  0%, 100% { transform: translate(0, 0); opacity: 0.55; }
+  50% { transform: translate(4px, -7px); opacity: 1; }
+}
+@keyframes prismOrbShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px) rotate(-3deg); }
+  75% { transform: translateX(5px) rotate(3deg); }
+}
+
+/* Hide legacy static emblem when Prism Live Orb is active */
+html body:not(#_a):not(#_b):not(#_c) #gHomeItachiEye { display: none !important; }

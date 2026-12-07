@@ -1,0 +1,425 @@
+/* ============================================================================
+ * css/v175-telegram-4k.css — Itachi AI V185 Luxury Monochrome 8K Glass
+ * Inspired by Claude, Perplexity & Linear:
+ *   - 95% Neutral Obsidian-Graphite (Dark) / Warm Alabaster (Light)
+ *   - ZERO neon gradients, ZERO colorful background auras, ZERO visual noise
+ *   - Depth via clean luminance stepping + 1px specular glass rim (2D-in-3D)
+ *   - 100% identical across Home, Chat, Hub, Plugins, Settings, Study & Video
+ *   - Locked 120 FPS (zero backdrop-filter on scrolling cards)
+ * ============================================================================ */
+:root,
+html:not([data-ia-theme="light"]) {
+  /* Override legacy tokens at root */
+  --ql-canvas: #0e0f11;
+  --ql-surface: #16171a;
+  --ql-elevated: #202227;
+  --ql-hairline: rgba(255, 255, 255, 0.08);
+  --ql-hairline-hi: rgba(255, 255, 255, 0.16);
+  --ql-glass-bar: rgba(14, 15, 17, 0.82);
+  --ql-glass-sheet: rgba(20, 21, 25, 0.94);
+
+  /* Master Luxury Monochrome Dark Tokens */
+  --it-bg: #0e0f11;
+  --it-card-top: #1a1b1f;
+  --it-card-bot: #141518;
+  --it-well: #0b0c0e;
+  --it-pill-top: #22242a;
+  --it-pill-bot: #191a1f;
+  --it-border: rgba(255, 255, 255, 0.08);
+  --it-rim: rgba(255, 255, 255, 0.16);
+  --it-divider: rgba(255, 255, 255, 0.065);
+  --it-text: #ededf0;
+  --it-muted: #8e919a;
+  --it-btn-bg: #f2f3f5;
+  --it-btn-ink: #0e0f11;
+  --it-inset: inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 -1px 0 rgba(0, 0, 0, 0.45);
+  --it-shadow: 0 12px 28px rgba(0, 0, 0, 0.42), 0 2px 6px rgba(0, 0, 0, 0.28);
+
+  /* Master Luxury Monochrome Light Tokens (Warm Editorial Alabaster) */
+  --it-l-bg: #f6f6f4;
+  --it-l-card-top: #ffffff;
+  --it-l-card-bot: #fafaf8;
+  --it-l-border: rgba(18, 19, 22, 0.085);
+  --it-l-inset: inset 0 1px 0 #ffffff, inset 0 -1px 0 rgba(18, 19, 22, 0.04);
+  --it-l-shadow: 0 8px 22px rgba(18, 19, 22, 0.06), 0 1px 4px rgba(18, 19, 22, 0.04);
+
+  --it-spring: cubic-bezier(0.22, 1.12, 0.36, 1);
+}
+
+/* 1. 8K Optical Typography & Pure Geometric Vector Crispness */
+html, body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  -webkit-tap-highlight-color: transparent;
+}
+h1, h2, h3, .welcome-title, .st-title, .vs-title { letter-spacing: -0.02em; }
+svg { shape-rendering: geometricPrecision; }
+
+/* 2. CALM, ZERO-COLOR-NOISE UNIFIED CANVAS ACROSS 100% OF SCREENS */
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b):not(#_c),
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b):not(#_c) .app-shell,
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b):not(#_c) #mainArea,
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b):not(#_c) #pplxRoot#pplxRoot,
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b):not(#_c) .g-page-view,
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b):not(#_c) .g-page-view.active,
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b):not(#_c) .g-subpage,
+html:not([data-ia-theme="light"]) body.v171-standalone:not(#_a):not(#_b):not(#_c) {
+  background-color: var(--it-bg) !important;
+  background-image: radial-gradient(ellipse 80% 32% at 50% -10%, rgba(255, 255, 255, 0.035), transparent 65%) !important;
+  background-attachment: scroll !important;
+  color: var(--it-text);
+}
+
+html[data-ia-theme="light"] body:not(#_a):not(#_b):not(#_c),
+body.light-theme:not(#_a):not(#_b):not(#_c),
+html[data-ia-theme="light"] body:not(#_a):not(#_b):not(#_c) #mainArea,
+html[data-ia-theme="light"] body:not(#_a):not(#_b):not(#_c) #pplxRoot#pplxRoot,
+html[data-ia-theme="light"] body:not(#_a):not(#_b):not(#_c) .g-page-view,
+html[data-ia-theme="light"] body:not(#_a):not(#_b):not(#_c) .g-subpage,
+html[data-ia-theme="light"] body.v171-standalone:not(#_a):not(#_b):not(#_c) {
+  background-color: var(--it-l-bg) !important;
+  background-image: none !important;
+}
+
+/* 3. FROSTED GLASS HEADERS (SUBTLE, QUIET, IDENTICAL EVERYWHERE) */
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b):not(#_c) .top-header,
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b):not(#_c) #pplxRoot#pplxRoot .pp-top,
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b):not(#_c) .g-page-header,
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b):not(#_c) .st-header,
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b):not(#_c) .vs-header {
+  background: rgba(14, 15, 17, 0.84) !important;
+  backdrop-filter: blur(22px) saturate(130%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(130%) !important;
+  border-bottom: 1px solid var(--it-border) !important;
+  box-shadow: none !important;
+}
+
+html[data-ia-theme="light"] body:not(#_a):not(#_b):not(#_c) .top-header,
+html[data-ia-theme="light"] body:not(#_a):not(#_b):not(#_c) #pplxRoot#pplxRoot .pp-top,
+html[data-ia-theme="light"] body:not(#_a):not(#_b):not(#_c) .g-page-header,
+html[data-ia-theme="light"] body:not(#_a):not(#_b):not(#_c) .st-header,
+html[data-ia-theme="light"] body:not(#_a):not(#_b):not(#_c) .vs-header {
+  background: rgba(246, 246, 244, 0.86) !important;
+  backdrop-filter: blur(22px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(140%) !important;
+  border-bottom: 1px solid var(--it-l-border) !important;
+}
+
+/* 4. ONE IDENTICAL MONOCHROME 2D-IN-3D CARD SURFACE EVERYWHERE (120 FPS!) */
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b):not(#_c) #pplxRoot#pplxRoot .pp-surface-list,
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b):not(#_c) #pplxRoot#pplxRoot .pp-card,
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b):not(#_c) #pplxRoot#pplxRoot .pp-proj,
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b):not(#_c) #pplxRoot#pplxRoot .pp-sess,
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b):not(#_c) #pplxRoot#pplxRoot .pp-srow,
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b):not(#_c) #pplxRoot#pplxRoot .pp-tpl,
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b):not(#_c) #pplxRoot#pplxRoot .pp-list,
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b):not(#_c) .g-card-group,
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b):not(#_c) .st-card,
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b):not(#_c) .st-support-banner,
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b):not(#_c) .vs-card,
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b):not(#_c) .ia-studio-card,
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b):not(#_c) .mode-card,
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b):not(#_c) .ia-el-pill {
+  background: linear-gradient(172deg, var(--it-card-top) 0%, var(--it-card-bot) 100%) !important;
+  border: 1px solid var(--it-border) !important;
+  border-top-color: var(--it-rim) !important;
+  border-radius: 20px !important;
+  box-shadow: var(--it-inset), var(--it-shadow) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  contain: layout style;
+}
+
+html[data-ia-theme="light"] body:not(#_a):not(#_b):not(#_c) #pplxRoot#pplxRoot .pp-surface-list,
+html[data-ia-theme="light"] body:not(#_a):not(#_b):not(#_c) #pplxRoot#pplxRoot .pp-card,
+html[data-ia-theme="light"] body:not(#_a):not(#_b):not(#_c) #pplxRoot#pplxRoot .pp-proj,
+html[data-ia-theme="light"] body:not(#_a):not(#_b):not(#_c) #pplxRoot#pplxRoot .pp-sess,
+html[data-ia-theme="light"] body:not(#_a):not(#_b):not(#_c) .g-card-group,
+html[data-ia-theme="light"] body:not(#_a):not(#_b):not(#_c) .st-card,
+html[data-ia-theme="light"] body:not(#_a):not(#_b):not(#_c) .st-support-banner,
+html[data-ia-theme="light"] body:not(#_a):not(#_b):not(#_c) .vs-card,
+html[data-ia-theme="light"] body:not(#_a):not(#_b):not(#_c) .ia-el-pill {
+  background: linear-gradient(172deg, var(--it-l-card-top) 0%, var(--it-l-card-bot) 100%) !important;
+  border: 1px solid var(--it-l-border) !important;
+  border-top-color: #ffffff !important;
+  border-radius: 20px !important;
+  box-shadow: var(--it-l-inset), var(--it-l-shadow) !important;
+  contain: layout style;
+}
+
+html:not([data-ia-theme="light"]) .g-card-group .g-list-row + .g-list-row,
+html:not([data-ia-theme="light"]) #pplxRoot .pp-surface-list > * + * {
+  border-top: 1px solid var(--it-divider) !important;
+}
+
+/* 5. MONOCHROME PILLS, SEARCH WELLS & ACTIVE TABS (ZERO RAINBOW GRADIENTS!) */
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b):not(#_c) #pplxRoot#pplxRoot .pp-circ,
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b):not(#_c) .top-header .icon-btn,
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b):not(#_c) .g-page-header .icon-btn,
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b):not(#_c) .st-back,
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b):not(#_c) .vs-back,
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b):not(#_c) #pplxRoot#pplxRoot .pp-pill,
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b):not(#_c) #pplxRoot#pplxRoot .pp-seg-tabs,
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b):not(#_c) .st-nav-tab:not(.active),
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b):not(#_c) .vs-tab:not(.active) {
+  background: linear-gradient(168deg, var(--it-pill-top) 0%, var(--it-pill-bot) 100%) !important;
+  border: 1px solid var(--it-border) !important;
+  border-top-color: var(--it-rim) !important;
+  box-shadow: var(--it-inset), 0 4px 12px rgba(0, 0, 0, 0.28) !important;
+}
+
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b):not(#_c) #pplxRoot#pplxRoot .pp-in,
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b):not(#_c) .ia-px-search-wrap,
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b):not(#_c) .st-input,
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b):not(#_c) .st-select,
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b):not(#_c) .st-textarea,
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b):not(#_c) .vs-input,
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b):not(#_c) .vs-select,
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b):not(#_c) .vs-textarea {
+  background: var(--it-well) !important;
+  border: 1px solid var(--it-border) !important;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.44) !important;
+  border-radius: 14px !important;
+  color: var(--it-text) !important;
+}
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b):not(#_c) #pplxRoot#pplxRoot .pp-in:focus,
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b):not(#_c) .st-input:focus,
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b):not(#_c) .st-textarea:focus,
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b):not(#_c) .vs-input:focus,
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b):not(#_c) .vs-textarea:focus {
+  border-color: rgba(255, 255, 255, 0.28) !important;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.40), 0 0 0 2px rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Crisp Luxury Monochrome Active Pill (Claude / Perplexity Style!) */
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b):not(#_c) #pplxRoot#pplxRoot .pp-chip.on,
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b):not(#_c) .st-nav-tab.active,
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b):not(#_c) .vs-tab.active {
+  background: var(--it-btn-bg) !important;
+  border: 0 !important;
+  color: var(--it-btn-ink) !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.34) !important;
+}
+
+/* Crisp Monochrome Primary Buttons Everywhere (No Neon Cyan-Purple!) */
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b):not(#_c) #primaryActionBtn,
+html:not([data-ia-theme="light"]) .save-btn,
+html:not([data-ia-theme="light"]) .st-btn.primary,
+html:not([data-ia-theme="light"]) .vs-btn.primary {
+  background: var(--it-btn-bg) !important;
+  color: var(--it-btn-ink) !important;
+  border: 0 !important;
+  box-shadow: inset 0 1px 0 #ffffff, 0 6px 18px rgba(0, 0, 0, 0.36) !important;
+}
+html[data-ia-theme="light"] #primaryActionBtn,
+html[data-ia-theme="light"] .save-btn,
+html[data-ia-theme="light"] .st-btn.primary,
+html[data-ia-theme="light"] .vs-btn.primary,
+body.light-theme #primaryActionBtn {
+  background: #141518 !important;
+  color: #ffffff !important;
+  border: 0 !important;
+  box-shadow: 0 6px 16px rgba(18, 19, 22, 0.18) !important;
+}
+
+/* 6. INCOGNITO MODE CARD */
+#welcomeScreen .pp-inc,
+#pplxInc {
+  position: static !important;
+  transform: none !important;
+  inset: auto !important;
+  margin: 14px auto 4px !important;
+  padding: 13px 16px !important;
+  max-width: 360px !important;
+  width: min(90vw, 360px) !important;
+  border-radius: 18px !important;
+  text-align: center !important;
+  font-size: 12.5px !important;
+  line-height: 1.48 !important;
+  background: linear-gradient(172deg, var(--it-card-top), var(--it-card-bot)) !important;
+  border: 1px solid var(--it-border) !important;
+  border-top-color: var(--it-rim) !important;
+  box-shadow: var(--it-inset), var(--it-shadow) !important;
+  color: rgba(237, 237, 240, 0.86) !important;
+}
+#welcomeScreen .pp-inc b,
+#pplxInc b {
+  display: block !important; font-size: 15px !important; font-weight: 800 !important;
+  color: #ffffff !important; margin-bottom: 4px !important;
+}
+
+/* 7. STUDY COACH & VIDEO STUDIO SUB-CARDS (SAME CALM MONOCHROME!) */
+.st-header, .vs-header { position: sticky !important; top: 0 !important; z-index: 40 !important; }
+.st-nav-tabs {
+  position: relative !important; z-index: 10 !important;
+  margin: 14px auto 4px !important; padding: 2px 12px 4px !important; gap: 6px !important;
+}
+.st-nav-tab {
+  padding: 10px 5px !important; border-radius: 14px !important; font-size: 11.5px !important;
+  white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important;
+}
+html:not([data-ia-theme="light"]) .st-stat,
+html:not([data-ia-theme="light"]) .st-subj-pill,
+html:not([data-ia-theme="light"]) .st-ov-card,
+html:not([data-ia-theme="light"]) .st-task,
+html:not([data-ia-theme="light"]) .st-var-card {
+  background: linear-gradient(172deg, #1f2126, #16171b) !important;
+  border: 1px solid var(--it-border) !important;
+  border-top-color: var(--it-rim) !important;
+  box-shadow: var(--it-inset), 0 6px 14px rgba(0, 0, 0, 0.28) !important;
+}
+html:not([data-ia-theme="light"]) .st-subj-pill.active {
+  border-color: rgba(255, 255, 255, 0.42) !important;
+  background: linear-gradient(172deg, #282a31, #1c1e24) !important;
+}
+html:not([data-ia-theme="light"]) .st-stat b,
+html:not([data-ia-theme="light"]) .st-countdown,
+html:not([data-ia-theme="light"]) .vs-badge {
+  color: #f2f3f5 !important;
+}
+html:not([data-ia-theme="light"]) .st-countdown,
+html:not([data-ia-theme="light"]) .vs-badge {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+}
+.st-progress-fill {
+  background: #f2f3f5 !important;
+}
+
+/* 8. HOME 2x2 QUICK-LAUNCH & FLOATING COMPOSER */
+.ia-easy-launch {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;
+  margin-top: 16px; padding: 0 14px; width: min(92vw, 390px);
+}
+.ia-el-pill {
+  position: relative; display: flex; align-items: center; gap: 10px;
+  padding: 12px 14px; border-radius: 18px !important;
+  color: var(--it-text); font-size: 13px; font-weight: 700; text-align: left; cursor: pointer;
+  transition: transform 0.16s var(--it-spring), border-color 0.18s ease !important;
+}
+.ia-el-pill small { display: block; font-size: 10.5px; font-weight: 500; opacity: 0.62; margin-top: 1px; }
+.ia-el-pill:active { transform: scale(0.95) translateZ(0); border-color: rgba(255, 255, 255, 0.28) !important; }
+html[data-ia-theme="light"] .ia-el-pill,
+body.light-theme .ia-el-pill { color: #121316; }
+
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b):not(#_c) .composer-dock {
+  background: linear-gradient(180deg, rgba(14, 15, 17, 0) 0%, rgba(14, 15, 17, 0.92) 30%, #0e0f11 100%) !important;
+}
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b):not(#_c) .pp-comp,
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b):not(#_c) .composer-bar {
+  background: linear-gradient(172deg, rgba(28, 30, 35, 0.94) 0%, rgba(20, 21, 25, 0.97) 100%) !important;
+  border: 1px solid var(--it-border) !important;
+  border-top-color: var(--it-rim) !important;
+  border-radius: 28px !important;
+  box-shadow: var(--it-inset), 0 12px 30px rgba(0, 0, 0, 0.42) !important;
+  backdrop-filter: blur(20px) saturate(135%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(135%) !important;
+}
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b):not(#_c) .pp-comp:focus-within,
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b):not(#_c) .composer-bar:focus-within {
+  border-color: rgba(255, 255, 255, 0.26) !important;
+  box-shadow: var(--it-inset), 0 0 0 2px rgba(255, 255, 255, 0.07), 0 12px 30px rgba(0, 0, 0, 0.46) !important;
+}
+
+/* 9. CRYSTAL MONOCHROME ICON BADGES, CHAT BUBBLES & MODALS */
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b):not(#_c) #pplxRoot#pplxRoot .pp-plug .pp-ico {
+  width: 40px !important; height: 40px !important; border-radius: 14px !important;
+  display: inline-flex !important; align-items: center !important; justify-content: center !important;
+  background: linear-gradient(162deg, #24262c, #18191e) !important;
+  border: 1px solid var(--it-border) !important;
+  border-top-color: var(--it-rim) !important;
+  box-shadow: var(--it-inset), 0 4px 12px rgba(0, 0, 0, 0.30) !important;
+}
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b):not(#_c) #pplxRoot#pplxRoot .pp-plug .pp-ico svg,
+html:not([data-ia-theme="light"]) .ia-el-pill svg {
+  stroke: #e2e4e9 !important;
+}
+html[data-ia-theme="light"] .ia-el-pill svg,
+body.light-theme .ia-el-pill svg {
+  stroke: #1c1e24 !important;
+}
+
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b):not(#_c) .user-bubble {
+  background: linear-gradient(168deg, #23252b 0%, #191b20 100%) !important;
+  color: var(--it-text) !important;
+  border: 1px solid var(--it-border) !important;
+  border-top-color: var(--it-rim) !important;
+  border-radius: 22px 22px 6px 22px !important;
+  box-shadow: var(--it-inset), 0 8px 20px rgba(0, 0, 0, 0.32) !important;
+}
+
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b):not(#_c) .ia-modal-card,
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b):not(#_c) .v125-modal-card,
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b):not(#_c) #pplxSheet .pp-sheet,
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b):not(#_c) .sheet-card,
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b):not(#_c) .plus-sheet {
+  background: linear-gradient(170deg, rgba(30, 32, 38, 0.95) 0%, rgba(18, 19, 23, 0.98) 100%) !important;
+  border: 1px solid var(--it-border) !important;
+  border-top-color: var(--it-rim) !important;
+  border-radius: 24px !important;
+  box-shadow: var(--it-inset), 0 24px 56px rgba(0, 0, 0, 0.60) !important;
+  backdrop-filter: blur(24px) saturate(135%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(135%) !important;
+}
+
+/* 10. 120 FPS GPU-ONLY SPRING MOTION & SUBTLE MONOCHROME 3D GLARE */
+@keyframes itMsgLift {
+  0%   { opacity: 0; transform: translate3d(0, 12px, 0) scale(0.98); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+.chat-list > .msg-row:last-child .user-bubble,
+.chat-list > .msg-row:last-child .ai-content,
+.st-chat-box > .st-msg:last-child {
+  animation: itMsgLift 0.24s var(--it-spring) both;
+}
+
+.pp-row, .pp-plug, .g-list-row, .g-dnav-item, .st-task, .st-ov-card, .vs-chip,
+.pp-circ, .icon-btn, .bar-circle-btn, .save-btn, .pp-btn, .st-btn, .vs-btn, #primaryActionBtn {
+  transition: transform 0.14s var(--it-spring) !important;
+}
+.pp-row:active, .pp-plug:active, .g-list-row:active, .g-dnav-item:active, .st-task:active, .st-ov-card:active {
+  transform: scale(0.985) translateZ(0);
+}
+.pp-circ:active, .icon-btn:active, .bar-circle-btn:active, .save-btn:active, .pp-btn:active, .st-btn:active, .vs-btn:active, #primaryActionBtn:active {
+  transform: scale(0.92) translateZ(0);
+}
+
+.mo-tilt-3d { position: relative; transform-style: preserve-3d; will-change: transform; }
+.mo-tilt-3d::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  opacity: var(--mo-sheen, 0);
+  background: radial-gradient(circle at var(--mo-gx, 50%) var(--mo-gy, 20%), rgba(255, 255, 255, 0.16), transparent 64%);
+  transition: opacity 0.22s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chat-list > .msg-row:last-child .user-bubble,
+  .chat-list > .msg-row:last-child .ai-content,
+  .st-chat-box > .st-msg:last-child { animation: none !important; }
+  .mo-tilt-3d { transform: none !important; }
+  .mo-tilt-3d::after { display: none !important; }
+}
+
+/* V190 Study-Plus cards matched identically to V186 .st-card surface */
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b):not(#_c) #stPlusProg,
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b):not(#_c) #stPlusTest {
+  background: linear-gradient(172deg, var(--it-card-top) 0%, var(--it-card-bot) 100%) !important;
+  border: 1px solid var(--it-border) !important;
+  border-top-color: var(--it-rim) !important;
+  border-radius: 20px !important;
+  box-shadow: var(--it-inset), var(--it-shadow) !important;
+}
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b):not(#_c) .st-mini-btn {
+  background: linear-gradient(168deg, var(--it-pill-top) 0%, var(--it-pill-bot) 100%) !important;
+  border: 1px solid var(--it-border) !important;
+  border-top-color: var(--it-rim) !important;
+  color: var(--it-text) !important;
+  border-radius: 12px !important;
+}
+
+/* v194 fix: the Sessions wrapper was styled as a card AND each row inside was a card -> two stacked cards. Wrapper is now plain. */
+html body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f) #pplxRoot#pplxRoot .pp-sess {
+  background: none !important; background-image: none !important; border: 0 !important; box-shadow: none !important;
+  padding: 0 !important; border-radius: 0 !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+}

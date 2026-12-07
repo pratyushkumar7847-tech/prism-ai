@@ -1,0 +1,451 @@
+/* ============================================================
+ * smooth.css — "Telegram-feel" polish layer (v145)
+ * Loaded LAST. Layout and palette are untouched; this file only
+ * adds: one shared easing curve, press feedback, softer
+ * transitions, GPU hints and a few micro-animations.
+ * Delete the <link> in index.html to get the old feel back.
+ * ============================================================ */
+:root{
+  --sm-ease:cubic-bezier(.22,1,.36,1);        /* smooth decelerate (main curve) */
+  --sm-spring:cubic-bezier(.34,1.4,.64,1);    /* tiny overshoot for pops */
+  --sm-fast:.14s;--sm-mid:.26s;--sm-slow:.38s;
+}
+
+/* ---------- base feel ---------- */
+html{-webkit-tap-highlight-color:transparent;text-size-adjust:100%;-webkit-text-size-adjust:100%}
+body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+*{-webkit-tap-highlight-color:transparent}
+::selection{background:rgba(95,184,194,.32)}
+input,textarea{caret-color:#5fb8c2}
+
+/* thin, quiet scrollbars (desktop); phones keep native momentum scroll */
+*{scrollbar-width:thin;scrollbar-color:rgba(160,165,175,.28) transparent}
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-thumb{background:rgba(160,165,175,.26);border-radius:6px}
+::-webkit-scrollbar-thumb:hover{background:rgba(160,165,175,.42)}
+.chat-area,.pp-body,.sheet-card,.nav-drawer,.recents-list,.g-page-view{-webkit-overflow-scrolling:touch}
+
+/* ---------- press feedback (the Telegram "tap squish") ---------- */
+button,.icon-btn,.secondary-btn,.save-btn,.art-btn,.pp-circ,.pp-pill,.pp-chip,.pp-btn,.pp-filter,
+.g-pill-tab,.g-cat-pill,.g-tool-circle,.g-tool-plus,.plus-tile,.mode-card,.voice-card,.backup-action-btn,
+.ia-studio-card,.g-card-group,.pp-card,.pp-tpl,.pp-3 div{
+  transition:transform var(--sm-fast) var(--sm-ease),
+             background-color var(--sm-mid) ease,
+             border-color var(--sm-mid) ease,
+             color var(--sm-mid) ease,
+             opacity var(--sm-mid) ease,
+             box-shadow var(--sm-mid) ease;
+  -webkit-user-drag:none;touch-action:manipulation;
+}
+button:active,.icon-btn:active,.secondary-btn:active,.save-btn:active,.art-btn:active,.pp-circ:active,
+.pp-pill:active,.pp-chip:active,.pp-btn:active,.pp-filter:active,.g-pill-tab:active,.g-cat-pill:active,
+.g-tool-circle:active,.plus-tile:active,.backup-action-btn:active{transform:scale(.94)}
+.mode-card:active,.voice-card:active,.ia-studio-card:active,.g-card-group:active,.pp-card:active,
+.pp-tpl:active,.pp-3 div:active{transform:scale(.975)}
+.send-voice-btn:active,#primaryActionBtn:active{transform:scale(.88)}
+
+/* list rows: soft highlight instead of a hard flash */
+.drawer-item,.g-list-row,.pp-row,.g-popover-item,.plus-row,.g-dnav-item{
+  transition:background-color var(--sm-mid) ease,transform var(--sm-fast) var(--sm-ease),opacity var(--sm-mid) ease;
+  -webkit-user-select:none;user-select:none;
+}
+.drawer-item:active,.g-list-row:active,.pp-row:active,.g-popover-item:active,.plus-row:active,.g-dnav-item:active{
+  background-color:rgba(255,255,255,.06);transform:scale(.99)}
+html[data-ia-theme="light"] .drawer-item:active,html[data-ia-theme="light"] .g-list-row:active,
+html[data-ia-theme="light"] .pp-row:active,html[data-ia-theme="light"] .plus-row:active,
+body.light-theme .drawer-item:active,body.light-theme .g-list-row:active,body.light-theme .plus-row:active{
+  background-color:rgba(20,30,40,.06)}
+
+/* ---------- inputs / composer ---------- */
+.field-input,textarea,input[type="text"],input[type="search"],input[type="password"]{
+  transition:border-color var(--sm-mid) ease,box-shadow var(--sm-mid) ease,background-color var(--sm-mid) ease}
+.field-input:focus{box-shadow:0 0 0 3px rgba(95,184,194,.16)}
+.composer-dock{will-change:transform}
+.pp-comp{transition:border-color var(--sm-mid) ease,box-shadow var(--sm-mid) ease,transform var(--sm-mid) var(--sm-ease)}
+.pp-comp:focus-within{transform:translateY(-1px)}
+.send-voice-btn,#primaryActionBtn{transition:transform var(--sm-fast) var(--sm-ease),background-color var(--sm-mid) ease,color var(--sm-mid) ease,opacity var(--sm-mid) ease}
+
+/* ---------- drawer + backdrops: smoother slide, no jank ---------- */
+.nav-drawer,.right-drawer{will-change:transform;backface-visibility:hidden;
+  transition:transform .32s var(--sm-ease) !important}
+.drawer-backdrop,.sheet-backdrop{transition:opacity .28s ease}
+.nav-drawer.open{box-shadow:12px 0 40px rgba(0,0,0,.28) !important}
+
+/* ---------- bottom sheets: slide up with a gentle settle ---------- */
+.sheet-backdrop.open .sheet-card,.sheet-backdrop.open .plus-sheet{
+  animation:smSheetUp .36s var(--sm-ease) both;will-change:transform,opacity}
+@keyframes smSheetUp{from{opacity:0;transform:translate3d(0,42px,0) scale(.985)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+#pplxSheet.on .pp-sheet{animation:smSheetUp .36s var(--sm-ease) both}
+#pplxSheet.on{animation:smFade .22s ease both}
+@keyframes smFade{from{opacity:0}to{opacity:1}}
+
+/* ---------- pages / hub: gentle fade-rise on open ---------- */
+#pplxRoot.on{animation:smPageIn .28s var(--sm-ease)}
+@keyframes smPageIn{from{opacity:0;transform:translate3d(0,14px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+.pp-body>*{animation:smRise .36s var(--sm-ease)}
+.pp-body>*:nth-child(1){animation-delay:.02s}.pp-body>*:nth-child(2){animation-delay:.05s}
+.pp-body>*:nth-child(3){animation-delay:.08s}.pp-body>*:nth-child(4){animation-delay:.11s}
+.pp-body>*:nth-child(5){animation-delay:.14s}.pp-body>*:nth-child(n+6){animation-delay:.17s}
+@keyframes smRise{from{opacity:0;transform:translate3d(0,12px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+
+/* ---------- toggles: springy knob ---------- */
+.pp-sw{transition:background-color var(--sm-mid) ease,border-color var(--sm-mid) ease}
+.pp-sw i{transition:left .26s var(--sm-spring),background-color var(--sm-mid) ease !important}
+
+/* ---------- images / media fade in instead of popping ---------- */
+.ai-content img,.chat-list img{animation:smFade .4s ease both}
+
+/* ---------- toasts ---------- */
+.pp-toast{animation:smToast .32s var(--sm-ease) both}
+@keyframes smToast{from{opacity:0;transform:translate(-50%,14px) scale(.96)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
+
+/* ---------- respect users who turn animations off ---------- */
+@media (prefers-reduced-motion:reduce){
+  .pp-body>*,#pplxRoot.on,#pplxSheet.on,#pplxSheet.on .pp-sheet,.pp-toast,
+  .sheet-backdrop.open .sheet-card,.sheet-backdrop.open .plus-sheet,.chat-list img{animation:none !important}
+  button:active,.pp-circ:active,.pp-chip:active{transform:none}
+}
+
+/* ---------- video modal: full-screen button + landscape fills the screen ---------- */
+.pp-vacts{display:inline-flex;gap:8px;align-items:center}
+.pp-vstage:fullscreen{width:100vw;height:100vh;aspect-ratio:auto;background:#000}
+.pp-vstage:-webkit-full-screen{width:100vw;height:100vh;aspect-ratio:auto;background:#000}
+.pp-vstage:fullscreen video,.pp-vstage:fullscreen iframe{object-fit:contain}
+@media (orientation:landscape) and (max-height:520px){
+  .pp-vmodal{padding:0}
+  .pp-vbox{width:100vw;height:100vh;height:100dvh;border-radius:0;border:0;display:flex;flex-direction:column}
+  .pp-vhead{padding:6px 12px}
+  .pp-vstage{flex:1;aspect-ratio:auto;min-height:0}
+  .pp-vmeta{display:none}
+}
+
+/* ---------- chat scroll: don't fight the user's finger while streaming ---------- */
+/* instant programmatic scroll (the scroll-to-bottom button still glides via scrollTo smooth) */
+.main-area,#mainArea{scroll-behavior:auto !important}
+
+/* ============================================================
+ * v146 — scroll-up fix + smoother motion + nicer icon tiles
+ * ============================================================ */
+
+/* ---- 1. WHY UP-SCROLL STUCK: content-visibility:auto made every off-screen
+ *         chat row "96px" until it was painted. Scrolling DOWN you never see it;
+ *         scrolling UP each row pops in at its real height -> layout jumps ->
+ *         the browser fights your finger. Rows now keep their real size. ---- */
+.msg-row{content-visibility:visible !important;contain-intrinsic-size:none !important;contain:none !important}
+.main-area,#mainArea{
+  overscroll-behavior-y:contain;
+  will-change:scroll-position;
+  scroll-behavior:auto !important;
+}
+.chat-list{contain:none}
+/* only the newest message animates in; old rows never replay while you scroll */
+.msg-row,.msg,.message,.chat-msg{animation:none !important}
+.chat-list>.msg-row:last-child{animation:smMsgIn .34s var(--sm-ease) both !important}
+@keyframes smMsgIn{from{opacity:0;transform:translate3d(0,10px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+/* cheaper paint while scrolling: no shadows/blur re-rastered on every row */
+.chat-list pre{box-shadow:none !important}
+.chat-list .user-bubble{box-shadow:none !important}
+.chat-list img,.chat-list video{content-visibility:visible}
+/* images keep their space so late-loading ones can't shove the scroll position */
+.ai-content img{max-width:100%;height:auto}
+
+/* ---- 2. smoother, springier UI motion (layout untouched) ---- */
+.drawer-item,.g-list-row,.recent-row{transition:background-color .22s ease,transform .18s var(--sm-ease),color .2s ease}
+.drawer-item:hover{transform:translateX(2px)}
+.drawer-item:active{transform:scale(.985)}
+.nav-drawer,.right-drawer{transition:transform .38s cubic-bezier(.32,.72,0,1) !important}
+.sheet-backdrop.open .sheet-card,.sheet-backdrop.open .plus-sheet{animation:smSheetUp .42s cubic-bezier(.32,.72,0,1) both}
+.scroll-bottom-btn{transition:opacity .22s ease,transform .28s var(--sm-spring) !important}
+.scroll-bottom-btn:not(.visible){transform:translateY(10px) scale(.9)}
+.scroll-bottom-btn.visible{transform:translateY(0) scale(1)}
+/* drawer entries cascade in when the drawer opens */
+.nav-drawer.open .drawer-item,.right-drawer.open .drawer-item,.right-drawer.open .drawer-section-label{animation:smRise .4s var(--sm-ease) both}
+.right-drawer.open .drawer-item:nth-child(2){animation-delay:.03s}.right-drawer.open .drawer-item:nth-child(3){animation-delay:.06s}
+.right-drawer.open .drawer-item:nth-child(4){animation-delay:.09s}.right-drawer.open .drawer-item:nth-child(5){animation-delay:.12s}
+.right-drawer.open .drawer-item:nth-child(6){animation-delay:.15s}.right-drawer.open .drawer-item:nth-child(n+7){animation-delay:.18s}
+
+/* ---- 3. icons in front of names: soft rounded colour tiles instead of bare outlines.
+ *         Pure CSS — no markup / layout change, each row just gets its own hue. ---- */
+.drawer-item-left{gap:12px}
+.drawer-item-left>svg{
+  box-sizing:content-box;width:18px;height:18px;padding:7px;flex:0 0 auto;border-radius:11px;
+  color:hsl(var(--ic-h,185) 70% 68%);
+  background:linear-gradient(145deg,hsl(var(--ic-h,185) 70% 60% / .22),hsl(var(--ic-h,185) 70% 45% / .08));
+  border:1px solid hsl(var(--ic-h,185) 70% 65% / .22);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10);
+  transition:transform .26s var(--sm-spring),background .22s ease;
+}
+.drawer-item:hover .drawer-item-left>svg{transform:scale(1.08) rotate(-3deg)}
+.drawer-item:active .drawer-item-left>svg{transform:scale(.92)}
+.right-drawer .drawer-item:nth-of-type(8n+1){--ic-h:185}.right-drawer .drawer-item:nth-of-type(8n+2){--ic-h:265}
+.right-drawer .drawer-item:nth-of-type(8n+3){--ic-h:150}.right-drawer .drawer-item:nth-of-type(8n+4){--ic-h:32}
+.right-drawer .drawer-item:nth-of-type(8n+5){--ic-h:330}.right-drawer .drawer-item:nth-of-type(8n+6){--ic-h:210}
+.right-drawer .drawer-item:nth-of-type(8n+7){--ic-h:95}.right-drawer .drawer-item:nth-of-type(8n+8){--ic-h:5}
+.nav-drawer .drawer-item:nth-of-type(6n+1){--ic-h:185}.nav-drawer .drawer-item:nth-of-type(6n+2){--ic-h:265}
+.nav-drawer .drawer-item:nth-of-type(6n+3){--ic-h:150}.nav-drawer .drawer-item:nth-of-type(6n+4){--ic-h:32}
+.nav-drawer .drawer-item:nth-of-type(6n+5){--ic-h:330}.nav-drawer .drawer-item:nth-of-type(6n+6){--ic-h:210}
+html[data-ia-theme="light"] .drawer-item-left>svg,body.light-theme .drawer-item-left>svg{color:hsl(var(--ic-h,185) 65% 36%)}
+/* same treatment for list-row / tool icons elsewhere */
+.g-tool-ic,.g-list-row>svg:first-child{transition:transform .26s var(--sm-spring)}
+.g-list-row:active .g-tool-ic{transform:scale(.9)}
+
+@media (prefers-reduced-motion:reduce){
+  .chat-list>.msg-row:last-child,.nav-drawer.open .drawer-item,.right-drawer.open .drawer-item,
+  .right-drawer.open .drawer-section-label{animation:none !important}
+  .drawer-item:hover,.drawer-item:hover .drawer-item-left>svg{transform:none}
+}
+
+/* emoji/photo tiles on the hub pages: tinted glass tile + gentle pop on tap */
+.pp-ico{filter:none !important;background:linear-gradient(145deg,rgba(95,184,194,.20),rgba(255,255,255,.04)) !important;
+  border:1px solid rgba(255,255,255,.10);box-shadow:inset 0 1px 0 rgba(255,255,255,.12);transition:transform .26s var(--sm-spring)}
+.pp-row:active .pp-ico,.pp-card:active .pp-ico{transform:scale(.92)}
+.pp-tpl span{filter:none !important}
+
+/* ============================================================
+ * v148 — UNIVERSAL FAST-SCROLL FIX + NEXT-LEVEL ANIMATIONS +
+ *        MODERN 2026 YOUTUBE LIQUID-GLASS SECTION (DISCOVER)
+ * ============================================================ */
+
+/* ---- 1. UNIVERSAL FAST-SCROLL FIX (EVERYWHERE IN APP) ----
+ * Fixes Android WebView / mobile fast-fling sticking at bottom
+ * and refusing to scroll back up:
+ * - Disables scroll-anchoring snaps (overflow-anchor: none)
+ * - Removes overscroll boundary lock (overscroll-behavior-y: auto)
+ * - Forces instant native fling (scroll-behavior: auto)
+ * - Keeps pan-y touch-action on all scroll containers & cards
+ * - Removes content-visibility/will-change tile-starvation stalls
+ */
+html, body, .app-shell {
+  overscroll-behavior-y: auto !important;
+  scroll-behavior: auto !important;
+}
+.main-area, #mainArea, .chat-area, .pp-body, .g-page-view,
+.g-drawer-scroll, .nav-drawer, .right-drawer-body, .recents-list,
+.sheet-card, .plus-sheet, .v125-modal-card, #ppFeed,
+.v131-code-scroll, .v131-out-body {
+  scroll-behavior: auto !important;
+  overscroll-behavior-y: auto !important;
+  overflow-anchor: none !important;
+  -webkit-overflow-scrolling: touch !important;
+  touch-action: pan-y !important;
+  will-change: auto !important;
+  content-visibility: visible !important;
+  contain: none !important;
+}
+/* Cards/rows inside vertical scrollers must allow pan-y flings */
+.pp-card, .pp-row, .pp-srow, .pp-tpl, .pp-plug, .msg-row,
+.drawer-item, .g-list-row, .recent-row {
+  touch-action: pan-y !important;
+  content-visibility: visible !important;
+  contain: none !important;
+}
+/* Horizontal chip bars allow pan-x without locking vertical scroll */
+.pp-chips {
+  touch-action: pan-x pan-y !important;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ---- 2. NEXT-LEVEL SILKY MICRO-ANIMATIONS (LAYOUT UNTOUCHED) ---- */
+@keyframes v148SpringPop {
+  0% { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.975); }
+  65% { opacity: 1; transform: translate3d(0, -1px, 0) scale(1.004); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+@keyframes v148GlassSheen {
+  0% { transform: translateX(-120%) skewX(-18deg); opacity: 0; }
+  40% { opacity: 0.28; }
+  100% { transform: translateX(220%) skewX(-18deg); opacity: 0; }
+}
+.pp-btn, .pp-chip, .pp-pill, .pp-circ, .save-btn, .art-btn {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.18s var(--sm-spring), background-color 0.22s ease,
+              border-color 0.22s ease, box-shadow 0.24s ease, color 0.2s ease !important;
+}
+.pp-btn:active, .pp-chip:active, .pp-pill:active, .pp-circ:active {
+  transform: scale(0.93) !important;
+}
+.pp-card, .pp-team, .pp-proj {
+  transition: transform 0.24s var(--sm-spring), border-color 0.24s ease,
+              box-shadow 0.26s ease, background-color 0.24s ease !important;
+}
+.pp-card:active {
+  transform: scale(0.982) !important;
+}
+.pp-chip.on {
+  box-shadow: 0 4px 16px rgba(32, 184, 205, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+.v125-modal-overlay.open .v125-modal-card {
+  animation: v148SpringPop 0.34s var(--sm-ease) both;
+}
+.pp-vmodal.open .pp-vbox {
+  animation: v148SpringPop 0.34s var(--sm-ease) both;
+}
+
+/* v149: guarantee flex scroll containers shrink & scroll freely */
+.pp-body,.g-page-view,.main-area,#mainArea{min-height:0 !important;overscroll-behavior-y:contain !important}
+
+/* ============================================================
+ * v150 — ULTRA-SMOOTH 60FPS MOTION & MICRO-ANIMATIONS
+ *        (Zero UI/layout/color changes; GPU-only transforms)
+ * ============================================================ */
+:root {
+  --sm-silk: cubic-bezier(0.2, 0.85, 0.25, 1);
+  --sm-bounce: cubic-bezier(0.32, 1.28, 0.58, 1);
+}
+
+/* Silky tap & hover micro-physics on interactive elements */
+.pp-row, .pp-srow, .pp-plug, .pp-tpl, .drawer-item, .g-list-row, .recent-row {
+  transition: transform 0.18s var(--sm-silk), background-color 0.22s ease, opacity 0.2s ease !important;
+}
+.pp-row:active, .pp-srow:active, .pp-plug:active, .pp-tpl:active, .recent-row:active {
+  transform: scale(0.985) !important;
+}
+
+/* Crisp spring feedback on pills, chips, buttons & icon circles */
+.pp-circ, .pp-pill, .pp-chip, .pp-btn, .icon-btn, .secondary-btn, .save-btn, .art-btn {
+  transition: transform 0.16s var(--sm-bounce), background-color 0.2s ease,
+              border-color 0.2s ease, box-shadow 0.22s ease, opacity 0.2s ease !important;
+}
+.pp-circ:active, .icon-btn:active {
+  transform: scale(0.90) !important;
+}
+
+/* Smooth composer focus & send button pop */
+.composer-dock, .pp-comp {
+  transition: transform 0.22s var(--sm-silk), border-color 0.22s ease, box-shadow 0.24s ease !important;
+}
+#primaryActionBtn, .send-voice-btn {
+  transition: transform 0.16s var(--sm-bounce), background-color 0.2s ease, opacity 0.18s ease !important;
+}
+#primaryActionBtn:active, .send-voice-btn:active {
+  transform: scale(0.86) !important;
+}
+
+/* Buttery page, drawer, sheet & modal entrances */
+@keyframes v150SlideFade {
+  from { opacity: 0; transform: translate3d(0, 10px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes v150PopIn {
+  0% { opacity: 0; transform: translate3d(0, 16px, 0) scale(0.97); }
+  70% { opacity: 1; transform: translate3d(0, -1px, 0) scale(1.003); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+.g-page-view.active {
+  animation: v150SlideFade 0.24s var(--sm-silk);
+}
+.sheet-backdrop.open .sheet-card,
+.sheet-backdrop.open .plus-sheet,
+#pplxSheet.on .pp-sheet,
+.v125-modal-overlay.open .v125-modal-card {
+  animation: v150PopIn 0.30s var(--sm-silk);
+}
+.nav-drawer, .right-drawer {
+  transition: transform 0.32s var(--sm-silk) !important;
+}
+.drawer-backdrop, .sheet-backdrop {
+  transition: opacity 0.24s ease !important;
+}
+
+/* Gentle icon tile spring on tap */
+.pp-ico, .drawer-item-left > svg, .g-tool-ic {
+  transition: transform 0.22s var(--sm-bounce), background-color 0.2s ease !important;
+}
+.pp-row:active .pp-ico, .pp-plug:active .pp-ico {
+  transform: scale(0.90) !important;
+}
+
+/* Newest chat message glides in softly without affecting older rows or scroll */
+.chat-list > .msg-row:last-child {
+  animation: v150SlideFade 0.26s var(--sm-silk) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .g-page-view.active,
+  .sheet-backdrop.open .sheet-card,
+  .sheet-backdrop.open .plus-sheet,
+  #pplxSheet.on .pp-sheet,
+  .v125-modal-overlay.open .v125-modal-card,
+  .chat-list > .msg-row:last-child {
+    animation: none !important;
+  }
+}
+
+/* ============================================================
+ * v153 — NATIVE APP FEEL:
+ *   1. Stop accidental text-copy/highlight on UI chrome
+ *      (Only chat messages, code blocks & inputs stay copyable)
+ *   2. GPU-light 60/120fps vertical scrolling (no blur jank on
+ *      scrolling rows/cards; glass stays on headers & modals)
+ * ============================================================ */
+
+/* Lock UI chrome against accidental selection & long-press copy popup */
+html, body, body * {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* Keep ONLY real copyable content selectable */
+input, textarea, [contenteditable="true"], #ppSearch, .pp-in,
+.ai-content, .ai-content *,
+.user-bubble, .user-bubble *,
+pre, pre *, code, code *,
+.v131-code-editor, .v131-out-body, .v131-out-body *,
+.pp-article-body, .pp-article-body * {
+  -webkit-user-select: text !important;
+  user-select: text !important;
+  -webkit-touch-callout: default !important;
+}
+
+/* Native pull-to-refresh lock via pure CSS (no JS touchmove jank) */
+html, body {
+  overscroll-behavior-y: none !important;
+}
+.main-area, #mainArea, .chat-area, .pp-body, .g-page-view,
+.g-drawer-scroll, .nav-drawer, .right-drawer-body, .recents-list,
+.sheet-card, .plus-sheet, .v125-modal-card {
+  overscroll-behavior-y: contain !important;
+  -webkit-overflow-scrolling: touch !important;
+  scroll-behavior: auto !important;
+  overflow-anchor: none !important;
+  /* V159.2: yahan 'transform: translateZ(0)' tha — wo .nav-drawer / .plus-sheet / .sheet-card ka
+     translateX/Y(-100%) (band hone wala off-screen transform) cancel kar deta tha, isliye drawer aur
+     '+' sheet hamesha screen par khule dikhte the. Hata diya. */
+}
+
+/* Eliminate per-frame backdrop-filter re-blurring on scrolling cards/items */
+.pp-body .pp-card,
+.pp-body .pp-row,
+.pp-body .pp-srow,
+.pp-body .pp-tpl,
+.pp-body .pp-plug,
+.chat-list .msg-row,
+.chat-list .user-bubble,
+.chat-list .ai-content,
+.g-page-view .g-card-group,
+.g-page-view .g-list-row {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+#ppSearch, .pp-in { pointer-events: auto !important; touch-action: manipulation !important; -webkit-user-select: text !important; user-select: text !important; }
+
+/* ============================================================
+ * V165 — Ultra-Smooth Touch Ergonomics & Zero Tap Flicker
+ * ============================================================ */
+button, a, .pp-row, .pp-plug, .pp-chip, .pp-circ, .g-list-row, .mode-card {
+  -webkit-tap-highlight-color: transparent !important;
+}
+.chat-area, .pp-body, .g-page-view, .g-drawer-scroll, .recents-list, .right-drawer-body {
+  touch-action: pan-y;
+}
+.pp-chips, .pp-seg-tabs {
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.pp-chips::-webkit-scrollbar, .pp-seg-tabs::-webkit-scrollbar {
+  display: none;
+}

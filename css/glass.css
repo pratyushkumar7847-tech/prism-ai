@@ -1,0 +1,2382 @@
+/* ============================================================
+ * Glass layer: frosted panels, aurora backdrop, 3D voice screen.
+ * Loaded last. pplx.css switches blur off for "*", so each
+ * glass surface turns it back on with a more specific selector.
+ * ============================================================ */
+:root{--gl-fill:linear-gradient(145deg,rgba(255,255,255,.11),rgba(255,255,255,.035));--gl-line:rgba(255,255,255,.13);
+--gl-shine:inset 0 1px 0 rgba(255,255,255,.16),0 10px 30px rgba(0,0,0,.28);--gl-blur:blur(18px) saturate(160%);
+--gl-aurora:radial-gradient(70% 42% at 0% 8%,rgba(32,184,205,.26),transparent 70%),radial-gradient(65% 40% at 100% 36%,rgba(124,92,255,.22),transparent 70%),radial-gradient(80% 45% at 30% 104%,rgba(47,190,140,.2),transparent 70%)}
+html[data-ia-theme="light"]{--gl-fill:linear-gradient(145deg,rgba(255,255,255,.82),rgba(255,255,255,.48));--gl-line:rgba(20,30,40,.1);--gl-shine:inset 0 1px 0 #fff,0 8px 24px rgba(30,50,70,.1)}
+
+/* aurora behind the app and drawer pages */
+html:not([data-ia-theme="light"]) body:not(#_a) .app-shell:not(#_a){background-image:var(--gl-aurora) !important}
+html:not([data-ia-theme="light"]) body:not(#_a) .top-header:not(#_a),
+html:not([data-ia-theme="light"]) body:not(#_a) .main-area:not(#_a),
+html:not([data-ia-theme="light"]) body:not(#_a) .composer-dock:not(#_a),
+html:not([data-ia-theme="light"]) body:not(#_a) .welcome-screen:not(#_a),
+html:not([data-ia-theme="light"]) body:not(#_a) .chat-area:not(#_a){background:transparent !important}
+html:not([data-ia-theme="light"]) body #pplxRoot#pplxRoot{background:var(--gl-aurora),#101216 !important}
+html[data-ia-theme="light"] body #pplxRoot#pplxRoot{background:var(--gl-aurora),#fcfcf9 !important}
+
+/* glass surfaces */
+html body #pplxRoot .pp-circ, html body #pplxRoot .pp-card, html body #pplxRoot .pp-tpl, html body #pplxRoot .pp-chip,
+html body #pplxRoot .pp-ico, html body #pplxRoot .pp-in, html body #pplxRoot .pp-srow, html body #pplxRoot .pp-filter,
+html body #pplxRoot .pp-float i, html body #pplxSheet .pp-list, html body #pplxSheet .pp-3 div, html body #pplxSheet .pp-in,
+html body #pplxSheet .pp-circ, html body #pplxSheet#pplxSheet .pp-card,
+html body:not(#_a) .app-header .pp-circ.pp-circ{
+  background:var(--gl-fill) !important;border:1px solid var(--gl-line) !important;box-shadow:var(--gl-shine) !important;
+  -webkit-backdrop-filter:var(--gl-blur) !important;backdrop-filter:var(--gl-blur) !important}
+html body:not(#_a) .app-header #pplxIncBtn.on#pplxIncBtn{background:#e4e5e8 !important;color:#111 !important}
+html body #pplxRoot .pp-chip.on{background:rgba(95,184,194,.28) !important;border-color:rgba(130,225,235,.55) !important}
+#pplxRoot .pp-btn:not(.w){background:var(--gl-fill);border:1px solid var(--gl-line);box-shadow:var(--gl-shine)}
+html body #pplxSheet#pplxSheet{background:rgba(4,6,10,.45) !important;-webkit-backdrop-filter:blur(6px) !important;backdrop-filter:blur(6px) !important}
+html:not([data-ia-theme="light"]) body #pplxSheet#pplxSheet .pp-sheet{background:linear-gradient(160deg,rgba(52,60,74,.72),rgba(18,20,26,.88)) !important;border-top:1px solid var(--gl-line) !important;box-shadow:var(--gl-shine) !important;-webkit-backdrop-filter:blur(28px) saturate(170%) !important;backdrop-filter:blur(28px) saturate(170%) !important}
+
+/* drawer layout */
+.pp-sech,.pp-h{width:100%;background:none;border:0;color:var(--pp-tx);font-family:inherit;padding:0;text-align:left}
+.pp-h{margin:22px 0 10px;padding:0 4px}.pp-sech{min-height:40px;cursor:pointer;margin:12px 0 6px}
+.pp-div{height:1px;background:var(--gl-line);margin:18px -14px 0}
+.pp-filter{border-radius:20px;padding:9px 16px;color:var(--pp-tx);font-size:14px;cursor:pointer}
+.pp-labs{padding:4px 14px}.pp-labs .pp-row{padding:13px 0}
+.pp-projs .pp-proj{position:relative;margin:0;min-height:118px;cursor:pointer;overflow:hidden}.pp-proj small{display:block;color:var(--pp-mut);font-size:12px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.pp-pic{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.09);display:flex;align-items:center;justify-content:center;margin-bottom:12px;font-size:19px}
+.pp-x{position:absolute;right:6px;top:6px;width:32px;height:32px;border:0;background:none;color:var(--pp-mut);cursor:pointer}
+.pp-srow{display:flex;align-items:center;gap:8px;border-radius:18px;padding:12px 8px 12px 16px;margin-bottom:10px;cursor:pointer}
+.pp-srow .g{flex:1;min-width:0}.pp-srow .g div,.pp-srow small{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.pp-srow small{color:var(--pp-mut);font-size:13px;margin-top:3px}
+.pp-srow button{width:40px;height:40px;border:0;background:none;color:var(--pp-tx);font-size:17px;cursor:pointer;flex:none}
+.pp-none{text-align:center;color:var(--pp-mut)}
+.pp-team{position:relative;padding-top:18px}.pp-team>div:not(.pp-orbs),.pp-team small{display:block;padding-right:84px}
+.pp-orbs{position:absolute;right:14px;top:12px;width:70px;height:62px}
+.pp-orbs i{position:absolute;border-radius:50%;box-shadow:inset -5px -7px 12px rgba(0,0,0,.4),inset 3px 4px 8px rgba(255,255,255,.5)}
+.pp-orbs i:nth-child(1){width:34px;height:34px;left:0;top:14px;background:#e29a4c}.pp-orbs i:nth-child(2){width:24px;height:24px;right:4px;top:0;background:#30bccb}.pp-orbs i:nth-child(3){width:30px;height:30px;right:8px;bottom:0;background:#9b6cf0}
+
+/* centre card: floating glass globe over light waves */
+#pplxRoot .pp-hero{position:relative;overflow:hidden;border-radius:28px;padding:158px 18px 20px;text-align:center;color:#f4f7fa;border:1px solid var(--gl-line);box-shadow:var(--gl-shine);
+background:radial-gradient(90% 55% at 50% 38%,rgba(52,190,205,.38),transparent 70%),radial-gradient(70% 50% at 90% 90%,rgba(124,92,255,.4),transparent 70%),radial-gradient(70% 50% at 0% 100%,rgba(47,190,130,.34),transparent 70%),#0a1017}
+#pplxRoot .pp-hero:before{content:"";position:absolute;left:-30%;right:-30%;top:84px;height:120px;border-radius:50%;opacity:.7;
+background:repeating-radial-gradient(ellipse at 50% 50%,transparent 0 9px,rgba(150,240,235,.28) 10px,transparent 11px);-webkit-mask-image:radial-gradient(ellipse,#000 20%,transparent 70%);mask-image:radial-gradient(ellipse,#000 20%,transparent 70%);animation:glWave 7s ease-in-out infinite}
+#pplxRoot .pp-hero h3{font:500 25px/1.25 Georgia,serif;margin:0 0 6px}#pplxRoot .pp-hero p{margin:0 0 8px;color:#b9c6d0;font-size:14.5px}
+#pplxRoot .pp-hero .pp-btn{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.22);-webkit-backdrop-filter:var(--gl-blur) !important;backdrop-filter:var(--gl-blur) !important;display:flex;justify-content:center;align-items:center;gap:8px}
+.pp-globe{position:absolute;left:50%;top:26px;width:108px;height:108px;margin-left:-54px;border-radius:50%;overflow:hidden;animation:glFloat 5s ease-in-out infinite;
+box-shadow:inset -14px -18px 30px rgba(0,10,25,.75),inset 8px 10px 22px rgba(190,255,250,.45),inset 0 0 0 1px rgba(255,255,255,.28),0 0 44px rgba(60,205,220,.45)}
+.pp-globe i{position:absolute;inset:-30%;filter:blur(10px);opacity:.75;background:conic-gradient(#0d5566,#52e0d2,#17344f,#8b6cf6,#0f6d78,#a2fff0,#0d5566);animation:glSpin 12s linear infinite}
+.pp-globe:after{content:"";position:absolute;left:15%;top:8%;width:46%;height:28%;border-radius:50%;transform:rotate(-27deg);background:radial-gradient(ellipse,rgba(255,255,255,.88),transparent 70%)}
+
+/* pages and forms */
+.pp-serif{font:500 28px/1.25 Georgia,serif;text-align:center;margin:12px 0 6px}
+.pp-float{display:flex;justify-content:center;align-items:flex-end;gap:14px;margin:30px 0 8px}
+.pp-float i{font-style:normal;width:62px;height:62px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:26px;animation:glFloat 5s ease-in-out infinite}
+.pp-float i:nth-child(1){width:86px;height:86px;transform:rotate(-10deg)}.pp-float i:nth-child(2){margin-bottom:46px;animation-delay:-1.6s}.pp-float i:nth-child(3){animation-delay:-3.2s}.pp-float .pi{width:34px;height:34px;color:var(--pp-ac)}
+.pp-lab{display:block;margin:18px 2px 8px;font-size:15px}
+.pp-in{display:block;width:100%;box-sizing:border-box;border-radius:18px;padding:15px 16px;color:var(--pp-tx);font:16px system-ui,sans-serif;resize:vertical;margin-bottom:12px;outline:0}
+html body .pp-in:focus{border-color:rgba(130,225,235,.7) !important}
+.pp-icons{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}.pp-icons button{width:44px;height:44px;border-radius:50%;border:1px solid var(--gl-line);background:var(--gl-fill);font-size:19px;cursor:pointer}.pp-icons button.on{border-color:#7fe0ea;box-shadow:0 0 0 2px rgba(127,224,234,.45)}
+.pp-slide{position:relative;height:300px;margin-top:6px}.pp-slide .pp-role,.pp-slide .pp-ask{display:inline-block;border-radius:18px;border:1px solid var(--gl-line);background:var(--gl-fill);box-shadow:var(--gl-shine);padding:9px 15px;font-size:14px}
+.pp-slide .pp-ask{display:block;max-width:82%;margin-top:10px;line-height:1.45}.pp-slide .pp-globe.big{top:150px;width:136px;height:136px;margin-left:-68px}
+.pp-slide[data-c="1"] .pp-globe{filter:hue-rotate(70deg)}.pp-slide[data-c="2"] .pp-globe{filter:hue-rotate(205deg)}
+.pp-dots{display:flex;justify-content:center;gap:8px;margin:14px}.pp-dots i{width:7px;height:7px;border-radius:4px;background:#666;transition:width .2s}.pp-dots i.on{width:24px;background:var(--pp-tx)}
+
+/* home centre: the 3D glass orb replaces the flat watermark */
+html body #gHomeItachiEye#gHomeItachiEye{position:relative;width:210px !important;height:210px !important;margin:0 auto;opacity:1 !important;filter:none !important;background:none !important;border:0 !important;box-shadow:none !important}
+html body #gHomeItachiEye#gHomeItachiEye img{display:none !important}
+html body #gHomeItachiEye .ia-orb3d{position:absolute;inset:0;width:100%;height:100%}
+html body #gHomeItachiEye:not(.has-orb3d):after{content:"";position:absolute;inset:44px;border-radius:50%;background:radial-gradient(circle at 32% 26%,#dffffa,#3bb9c4 28%,#12485a 62%,#081820);box-shadow:inset -14px -18px 30px rgba(0,0,0,.5),0 0 50px rgba(60,205,220,.4)}
+
+/* composer must fit narrow phones */
+@media (max-width:420px){.composer-dock .pp-seg button{padding:6px 9px}.composer-dock #pplxModelPill#pplxModelPill{padding:9px 10px;margin:0;max-width:84px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.composer-dock .pp-seg{margin:0}}
+
+/* ---------- full-screen 3D glass voice mode (dark in every theme) ---------- */
+html body #iaLiveCallOverlay#iaLiveCallOverlay{padding:0 !important;justify-content:stretch !important;background:rgba(5,8,14,.72) !important;-webkit-backdrop-filter:blur(30px) saturate(150%) !important;backdrop-filter:blur(30px) saturate(150%) !important;overflow:hidden}
+#iaLiveCallOverlay:before,#iaLiveCallOverlay:after{content:"";position:absolute;width:90vmax;height:90vmax;border-radius:50%;pointer-events:none;filter:blur(30px);transition:background .6s;animation:glDrift 14s ease-in-out infinite alternate}
+#iaLiveCallOverlay:before{left:-45vmax;top:-30vmax;background:radial-gradient(circle,rgba(32,184,205,.38),transparent 62%)}
+#iaLiveCallOverlay:after{right:-45vmax;bottom:-35vmax;background:radial-gradient(circle,rgba(47,190,140,.3),transparent 62%);animation-delay:-7s}
+#iaLiveCallOverlay[data-phase="thinking"]:before{background:radial-gradient(circle,rgba(139,92,246,.48),transparent 62%)}
+#iaLiveCallOverlay[data-phase="thinking"]:after{background:radial-gradient(circle,rgba(70,160,255,.34),transparent 62%)}
+#iaLiveCallOverlay[data-phase="speaking"]:before{background:radial-gradient(circle,rgba(255,93,122,.42),transparent 62%)}
+#iaLiveCallOverlay[data-phase="speaking"]:after{background:radial-gradient(circle,rgba(255,176,90,.3),transparent 62%)}
+html body #iaLiveCallOverlay#iaLiveCallOverlay .ia-px-sheet{position:relative;z-index:1;width:100%;max-width:520px;height:100%;box-sizing:border-box;background:transparent;border:0;border-radius:0;box-shadow:none;gap:10px;color:#f2f5f8;align-items:stretch;padding:calc(14px + env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px))}
+#iaLiveCallOverlay .ia-px-handle{display:none !important}
+html body #iaLiveCallOverlay#iaLiveCallOverlay .ia-px-head{display:flex;order:0}
+html body #iaLiveCallOverlay .ia-px-pill,html body #iaLiveCallOverlay .ia-px-mini-btn,
+html body #iaLiveCallOverlay .ia-px-captions,html body #iaLiveCallOverlay .ia-px-center-pill,
+html body #iaLiveCallOverlay .ia-px-close-btn,html body #iaLiveCallOverlay .ia-px-hint,html body #iaLiveCallOverlay .ia-lc-fallback input{
+  background:linear-gradient(145deg,rgba(255,255,255,.14),rgba(255,255,255,.04)) !important;border:1px solid rgba(255,255,255,.16) !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 12px 32px rgba(0,0,0,.3) !important;color:#f2f5f8;
+  -webkit-backdrop-filter:blur(20px) saturate(170%) !important;backdrop-filter:blur(20px) saturate(170%) !important}
+#iaLiveCallOverlay .ia-px-pill,#iaLiveCallOverlay .ia-px-mini-btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:11px 16px;font-size:14px}
+/* middle: orb, status, captions */
+html body #iaLiveCallOverlay .ia-px-bar{display:contents}
+html body #iaLiveCallOverlay#iaLiveCallOverlay .ia-px-orb{order:1;flex:1 1 auto;align-self:center;position:relative;width:min(100%,380px) !important;height:auto !important;min-height:170px;overflow:visible;background:none !important;box-shadow:none !important;animation:none !important;border:0 !important;border-radius:50% !important;padding:0}
+#iaLiveCallOverlay .ia-px-orb::before,#iaLiveCallOverlay .ia-px-orb::after{display:none}
+#iaLiveCallOverlay .ia-px-orb-glow{display:none}
+#iaLiveCallOverlay .ia-orb3d{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);height:min(100%,380px);width:auto;aspect-ratio:1}
+/* CSS fallback orb */
+#iaLiveCallOverlay .ia-px-orb:not(.has-orb3d) .ia-px-orb-glow{display:block;position:absolute;left:50%;top:50%;width:170px;height:170px;margin:-85px 0 0 -85px;border-radius:50%;background:radial-gradient(circle at 32% 26%,#e6fffb,#3cc3cf 28%,#14505f 62%,#08161e);box-shadow:inset -20px -26px 44px rgba(0,0,0,.5),0 0 70px rgba(60,205,220,.5);animation:glFloat 3s ease-in-out infinite}
+html body #iaLiveCallOverlay#iaLiveCallOverlay .ia-px-hint{order:2;align-self:center;margin:0;border-radius:999px;padding:9px 18px;font-size:14px;text-align:center;color:#d5e2ea}
+html body #iaLiveCallOverlay#iaLiveCallOverlay .ia-px-sheet .ia-px-captions{order:3;display:flex !important;flex-direction:column;gap:8px;border-radius:26px;padding:16px 18px;margin:0;min-height:76px;max-height:26vh;overflow:auto;text-align:center}
+#iaLiveCallOverlay .ia-px-ai-txt{font-size:17px;line-height:1.5;color:#fff}#iaLiveCallOverlay .ia-px-user-txt{font-size:14px;color:#9fd9e2}
+#iaLiveCallOverlay .ia-lc-fallback{order:4;gap:8px}#iaLiveCallOverlay .ia-lc-fallback input{border-radius:999px;padding:12px 16px;min-width:0}#iaLiveCallOverlay .ia-lc-fallback .save-btn{border-radius:999px}
+/* bottom controls */
+html body #iaLiveCallOverlay#iaLiveCallOverlay .ia-px-center-pill{order:5;align-self:center;display:flex;gap:14px;height:72px;padding:0 16px;margin-top:4px;border-radius:999px}
+html body #iaLiveCallOverlay#iaLiveCallOverlay .ia-px-ic-btn{width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.08);color:#fff}
+html body #iaLiveCallOverlay#iaLiveCallOverlay .ia-px-close-btn{order:6;align-self:center;width:62px;height:62px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(145deg,rgba(255,105,125,.55),rgba(190,35,70,.35)) !important}
+#iaLiveCallOverlay .ia-vi{width:24px;height:24px}
+@media (max-height:640px){html body #iaLiveCallOverlay#iaLiveCallOverlay .ia-px-close-btn{width:52px;height:52px}html body #iaLiveCallOverlay#iaLiveCallOverlay .ia-px-center-pill{height:62px}#iaLiveCallOverlay .ia-px-ic-btn{height:46px}}
+
+@keyframes glSpin{to{transform:rotate(360deg)}}
+@keyframes glFloat{0%,100%{translate:0 0}50%{translate:0 -7px}}
+@keyframes glWave{0%,100%{transform:scaleX(1)}50%{transform:scaleX(1.12) translateY(6px)}}
+@keyframes glDrift{to{transform:translate(14vmax,10vmax) scale(1.15)}}
+@media (prefers-reduced-motion:reduce){.pp-globe,.pp-globe i,.pp-float i,#pplxRoot .pp-hero:before,#iaLiveCallOverlay:before,#iaLiveCallOverlay:after,#iaLiveCallOverlay .ia-px-orb-glow{animation:none !important}}
+@supports not ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){html body #iaLiveCallOverlay#iaLiveCallOverlay{background:#080b12 !important}}
+
+/* closed drawer button peeked in from the left edge */
+html body .nav-drawer .g-drawer-newchat{width:calc(100% - 32px) !important;box-sizing:border-box}
+
+/* light theme: header buttons and model switch were dark-on-dark */
+html[data-ia-theme="light"] body:not(#_a) .app-header .pp-circ.pp-circ:not(.on),
+html[data-ia-theme="light"] body:not(#_a) .composer-dock #pplxModelPill#pplxModelPill{background:#ecece6 !important;color:#141516 !important}
+html[data-ia-theme="light"] body:not(#_a) .composer-dock .pp-seg button.on{background:#fff !important;color:#141516 !important}
+html[data-ia-theme="light"] body:not(#_a) #pplxHubBtn#pplxHubBtn#pplxHubBtn,html[data-ia-theme="light"] body:not(#_a) #pplxDiscBtn#pplxDiscBtn#pplxDiscBtn,html[data-ia-theme="light"] body:not(#_a) #pplxIncBtn#pplxIncBtn:not(.on){background:#ecece6 !important;color:#141516 !important}
+
+/* ============================================================
+ * GLASS v2 - hubs (Missions, Swarm, A2A, Evals, MCP, CLI, Dubbing,
+ * Control Center) and the Customise / Agent OS pages.
+ * Only surfaces change: layouts and behaviour are untouched.
+ * ============================================================ */
+:root{
+  --gl2-card:linear-gradient(150deg,rgba(255,255,255,.13),rgba(255,255,255,.04) 62%,rgba(255,255,255,.06));
+  --gl2-card-hi:linear-gradient(150deg,rgba(255,255,255,.2),rgba(255,255,255,.07));
+  --gl2-in:linear-gradient(180deg,rgba(0,0,0,.26),rgba(0,0,0,.14));
+  --gl2-edge:rgba(255,255,255,.15);
+  --gl2-edge-hi:rgba(255,255,255,.3);
+  --gl2-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 -1px 0 rgba(255,255,255,.04),0 10px 28px rgba(0,0,0,.3);
+  --gl2-blur:blur(16px) saturate(165%);
+  --gl2-accent:rgba(95,200,214,.34);
+  --gl2-bg:radial-gradient(75% 45% at 0% 0%,rgba(32,184,205,.34),transparent 70%),radial-gradient(70% 45% at 100% 30%,rgba(124,92,255,.3),transparent 70%),radial-gradient(85% 50% at 25% 105%,rgba(47,190,140,.28),transparent 70%),radial-gradient(50% 30% at 90% 100%,rgba(255,120,150,.14),transparent 70%),#0b0e14;
+}
+html[data-ia-theme="light"]{
+  --gl2-card:linear-gradient(150deg,rgba(255,255,255,.88),rgba(255,255,255,.52));
+  --gl2-card-hi:linear-gradient(150deg,#fff,rgba(255,255,255,.7));
+  --gl2-in:linear-gradient(180deg,rgba(20,30,40,.07),rgba(20,30,40,.03));
+  --gl2-edge:rgba(20,30,40,.1);--gl2-edge-hi:rgba(20,30,40,.2);
+  --gl2-shadow:inset 0 1px 0 #fff,0 8px 22px rgba(30,50,70,.12);
+  --gl2-accent:rgba(32,150,170,.24);
+  --gl2-bg:radial-gradient(75% 45% at 0% 0%,rgba(32,184,205,.3),transparent 70%),radial-gradient(70% 45% at 100% 30%,rgba(124,92,255,.2),transparent 70%),radial-gradient(85% 50% at 25% 105%,rgba(47,190,140,.24),transparent 70%),#f4f6f8;
+}
+
+/* ---- hub backdrop and card: aurora shows through ---- */
+html body:not(#_a) .ia-modal-backdrop:not(:has(.ia-safety-card)):not(#_a){background:var(--gl2-bg) !important}
+html body:not(#_a) .ia-modal-backdrop:not(:has(.ia-safety-card)) > .ia-modal-card:not(.ia-safety-card):not(#_a){
+  background:transparent !important;position:relative;z-index:1;
+  color:var(--ia-ink,#f2f5f8) !important}
+html[data-ia-theme="light"] body:not(#_a) .ia-modal-backdrop:not(:has(.ia-safety-card)) > .ia-modal-card:not(.ia-safety-card):not(#_a){color:#141516 !important}
+
+/* old sticky negative-margin modal head removed in V132 */
+html[data-ia-theme="light"] body:not(#_a) .ia-modal-card:not(.ia-safety-card) .ia-modal-head:not(#_a){background:linear-gradient(180deg,rgba(255,255,255,.8),rgba(255,255,255,.52)) !important}
+
+/* glass cards inside the hubs */
+html body:not(#_a) .ia-modal-card:not(.ia-safety-card) :is(.ia-launch-box,.ia-mission-item,.ia-board-card,.ia-toggle-row,.ia-code-box,.ia-empty,.ia-plan-item,.ia-resume-text):not(#_a){
+  background:var(--gl2-card) !important;border:1px solid var(--gl2-edge) !important;border-radius:20px !important;
+  box-shadow:var(--gl2-shadow) !important;-webkit-backdrop-filter:var(--gl2-blur) !important;backdrop-filter:var(--gl2-blur) !important}
+html body:not(#_a) .ia-modal-card:not(.ia-safety-card) .ia-code-box:not(#_a){background:var(--gl2-in) !important;border-radius:16px !important}
+html body:not(#_a) .ia-modal-card:not(.ia-safety-card) .ia-mission-item:not(#_a):active{border-color:var(--gl2-edge-hi) !important}
+html body:not(#_a) .ia-modal-card:not(.ia-safety-card) .ia-section-title:not(#_a){letter-spacing:.07em;text-transform:uppercase;font-size:11.5px;opacity:.72}
+
+/* tabs: one glass track, active tab glows */
+html body:not(#_a) .ia-modal-card:not(.ia-safety-card) .ia-tabs:not(#_a){
+  background:var(--gl2-in) !important;border:1px solid var(--gl2-edge) !important;border-radius:999px !important;padding:4px !important;gap:4px;
+  -webkit-backdrop-filter:var(--gl2-blur) !important;backdrop-filter:var(--gl2-blur) !important;box-shadow:inset 0 1px 3px rgba(0,0,0,.25) !important}
+html body:not(#_a) .ia-modal-card:not(.ia-safety-card) .ia-tab:not(#_a){background:transparent !important;border:1px solid transparent !important;border-radius:999px !important;color:inherit !important;opacity:.78}
+html body:not(#_a) .ia-modal-card:not(.ia-safety-card) .ia-tab.active:not(#_a){
+  background:linear-gradient(145deg,rgba(130,225,235,.5),rgba(70,150,200,.3)) !important;border-color:rgba(160,235,245,.5) !important;opacity:1;color:#fff !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 18px rgba(40,170,190,.3) !important}
+
+/* buttons */
+html body:not(#_a) .ia-modal-card:not(.ia-safety-card) :is(.ia-mini-btn,.ia-btn):not(.ia-mini-primary):not(.ia-mini-danger):not(.ia-btn-approve):not(.ia-btn-reject):not(.ia-btn-abort):not(#_a){
+  background:var(--gl2-card-hi) !important;border:1px solid var(--gl2-edge) !important;color:inherit !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 4px 12px rgba(0,0,0,.18) !important;-webkit-backdrop-filter:var(--gl2-blur) !important;backdrop-filter:var(--gl2-blur) !important}
+html body:not(#_a) .ia-modal-card:not(.ia-safety-card) :is(.ia-mini-primary,.ia-btn-approve,.save-btn,.extracted-btn):not(#_a){
+  background:linear-gradient(145deg,rgba(120,225,235,.62),rgba(50,140,190,.46)) !important;border:1px solid rgba(170,240,248,.55) !important;color:#fff !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 8px 22px rgba(40,170,190,.34) !important}
+html body:not(#_a) .ia-modal-card:not(.ia-safety-card) :is(.ia-mini-danger,.ia-btn-reject,.ia-btn-abort):not(#_a){
+  background:linear-gradient(145deg,rgba(255,110,130,.5),rgba(190,40,75,.34)) !important;border:1px solid rgba(255,160,175,.45) !important;color:#fff !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 8px 20px rgba(220,60,90,.28) !important}
+html body:not(#_a) .ia-modal-card:not(.ia-safety-card) .ia-icon-x:not(#_a){
+  background:var(--gl2-card-hi) !important;border:1px solid var(--gl2-edge) !important;border-radius:50% !important;color:inherit !important;
+  -webkit-backdrop-filter:var(--gl2-blur) !important;backdrop-filter:var(--gl2-blur) !important}
+
+/* fields: sunken glass with a bright focus ring */
+html body:not(#_a) .ia-modal-card:not(.ia-safety-card) :is(textarea,select,input:not([type=checkbox]):not([type=radio]):not([type=range]),.field-input):not(#_a){
+  background:var(--gl2-in) !important;border:1px solid var(--gl2-edge) !important;border-radius:14px !important;color:inherit !important;
+  box-shadow:inset 0 2px 6px rgba(0,0,0,.22) !important;-webkit-backdrop-filter:blur(10px) !important;backdrop-filter:blur(10px) !important;outline:0}
+html body:not(#_a) .ia-modal-card:not(.ia-safety-card) :is(textarea,select,input,.field-input):focus:not(#_a){border-color:rgba(130,225,235,.75) !important;box-shadow:0 0 0 3px rgba(95,200,214,.22),inset 0 2px 6px rgba(0,0,0,.2) !important}
+html body:not(#_a) .ia-modal-card:not(.ia-safety-card) :is(.ia-status-pill,.ia-risk-pill):not(#_a){background:var(--gl2-card-hi) !important;border:1px solid var(--gl2-edge) !important;-webkit-backdrop-filter:blur(10px) !important;backdrop-filter:blur(10px) !important}
+
+/* ---- Customise page, Agent OS and the other drawer pages ---- */
+html:not([data-ia-theme="light"]) body:not(#_a) .g-page-view:not(#_a),
+html[data-ia-theme="light"] body:not(#_a) .g-page-view:not(#_a){background:var(--gl2-bg) !important;background-attachment:local}
+html body:not(#_a) :is(.g-tool-row,.ia-studio-card,.g-doc-card,.g-visual-card,.g-suggest-row):not(#_a){
+  background:var(--gl2-card) !important;border:1px solid var(--gl2-edge) !important;box-shadow:var(--gl2-shadow) !important;
+  -webkit-backdrop-filter:var(--gl2-blur) !important;backdrop-filter:var(--gl2-blur) !important}
+html body:not(#_a) :is(.g-tool-row,.ia-studio-card):not(#_a):active{border-color:var(--gl2-edge-hi) !important;transform:scale(.985)}
+html body:not(#_a) .g-tool-row .g-tool-ic:not(#_a){border:1px solid var(--gl2-edge);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 4px 12px rgba(0,0,0,.18);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+html body:not(#_a) .g-pill-tabs:not(#_a){background:var(--gl2-in);border:1px solid var(--gl2-edge);border-radius:999px;padding:4px;gap:4px;-webkit-backdrop-filter:var(--gl2-blur);backdrop-filter:var(--gl2-blur)}
+html body:not(#_a) .g-pill-tab:not(#_a){background:transparent !important;border-color:transparent !important;border-radius:999px !important}
+html body:not(#_a) .g-pill-tab.active:not(#_a){background:linear-gradient(145deg,rgba(130,225,235,.46),rgba(70,150,200,.28)) !important;border-color:rgba(160,235,245,.45) !important;color:#fff !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 6px 16px rgba(40,170,190,.26)}
+html[data-ia-theme="light"] body:not(#_a) .g-pill-tab.active:not(#_a){color:#0b3a44 !important}
+html body:not(#_a) .ia-px-search-wrap:not(#_a){background:var(--gl2-in) !important;border:1px solid var(--gl2-edge) !important;border-radius:999px !important;-webkit-backdrop-filter:var(--gl2-blur) !important;backdrop-filter:var(--gl2-blur) !important;box-shadow:inset 0 2px 6px rgba(0,0,0,.18) !important}
+html body:not(#_a) .ia-px-search-wrap:focus-within:not(#_a){border-color:rgba(130,225,235,.7) !important;box-shadow:0 0 0 3px rgba(95,200,214,.2) !important}
+html body:not(#_a) .ia-px-search-wrap .ia-px-search-inp{background:transparent !important;border:0 !important;box-shadow:none !important}
+
+/* weak devices: drop blur, keep the tinted fill */
+@media (prefers-reduced-transparency:reduce){
+  html body:not(#_a) :is(.ia-launch-box,.ia-mission-item,.ia-board-card,.ia-toggle-row,.g-tool-row,.ia-studio-card,.ia-modal-head,.ia-tabs){-webkit-backdrop-filter:none !important;backdrop-filter:none !important}}
+@supports not ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){
+  html body:not(#_a) :is(.ia-launch-box,.ia-mission-item,.ia-board-card,.ia-toggle-row,.g-tool-row,.ia-studio-card){background:rgba(40,48,62,.85) !important}}
+
+/* ============================================================
+ * GLASS v3 - features and skills: easier to read and tap.
+ * Surfaces, switches, badges, forms. No layout or logic changes.
+ * ============================================================ */
+
+/* settings cards (Connectors, Skills, feature panels) */
+html body:not(#_a) :is(.g-page-view,.ia-modal-card) .g-card-group:not(#_a){
+  background:var(--gl2-card) !important;border:1px solid var(--gl2-edge) !important;border-radius:22px !important;
+  box-shadow:var(--gl2-shadow) !important;-webkit-backdrop-filter:var(--gl2-blur) !important;backdrop-filter:var(--gl2-blur) !important}
+
+/* glass switches replace the small native checkboxes */
+html body:not(#_a) :is(.voice-toggle-row,.ia-toggle-row) input[type="checkbox"]:not(#_a){
+  -webkit-appearance:none;appearance:none;flex:none;position:relative;cursor:pointer;
+  width:48px !important;height:28px !important;min-width:48px;margin:0 0 0 12px;border-radius:999px;
+  background:var(--gl2-in);border:1px solid var(--gl2-edge);box-shadow:inset 0 2px 5px rgba(0,0,0,.28);
+  transition:background .22s,border-color .22s,box-shadow .22s;outline:0;-webkit-tap-highlight-color:transparent}
+html body:not(#_a) :is(.voice-toggle-row,.ia-toggle-row) input[type="checkbox"]:not(#_a)::after{
+  content:"";position:absolute;top:2px;left:2px;width:22px;height:22px;border-radius:50%;
+  background:linear-gradient(160deg,#fff,#cfd8de);box-shadow:0 2px 6px rgba(0,0,0,.4),inset 0 1px 0 #fff;
+  transition:transform .24s cubic-bezier(.3,1.4,.5,1)}
+html body:not(#_a) :is(.voice-toggle-row,.ia-toggle-row) input[type="checkbox"]:checked:not(#_a){
+  background:linear-gradient(145deg,rgba(120,225,235,.75),rgba(50,150,195,.6));border-color:rgba(170,240,248,.6);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 0 16px rgba(60,200,215,.38)}
+html body:not(#_a) :is(.voice-toggle-row,.ia-toggle-row) input[type="checkbox"]:checked:not(#_a)::after{transform:translateX(20px)}
+html body:not(#_a) :is(.voice-toggle-row,.ia-toggle-row) input[type="checkbox"]:focus-visible:not(#_a){box-shadow:0 0 0 3px rgba(95,200,214,.4)}
+html body:not(#_a) :is(.voice-toggle-row,.ia-toggle-row):not(#_a){border-radius:16px;min-height:48px;align-items:center;justify-content:space-between;gap:10px}
+
+/* status and skill badges become glass chips */
+html body:not(#_a) :is(.g-free-badge,#gConnColabBadge,#gBrainStatusBadge):not(#_a){
+  display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;font-size:11px !important;font-weight:600;line-height:1.5;
+  background:var(--gl2-card-hi);border:1px solid var(--gl2-edge);box-shadow:inset 0 1px 0 rgba(255,255,255,.2);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+html body:not(#_a) :is(#gConnColabBadge,#gBrainStatusBadge):not(#_a)::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor}
+
+/* rows: roomier, clearer arrow */
+html body:not(#_a) .g-tool-row:not(#_a){min-height:62px;padding:12px 14px !important;border-radius:20px !important}
+html body:not(#_a) .g-tool-row .g-tool-plus:not(#_a){width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:none;
+  background:var(--gl2-in);border:1px solid var(--gl2-edge);font-size:18px;line-height:1;opacity:.85}
+html body:not(#_a) .g-tool-row .g-tool-circle:not(#_a){width:42px;height:42px;border-radius:14px;display:inline-flex;align-items:center;justify-content:center;flex:none;
+  background:var(--gl2-card-hi);border:1px solid var(--gl2-edge);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 4px 12px rgba(0,0,0,.18)}
+html body:not(#_a) .g-tool-row .g-list-sub:not(#_a){opacity:.7;line-height:1.35}
+
+/* forms inside pages and hubs */
+html body:not(#_a) :is(.g-page-view,.ia-modal-card) .field-input:not(#_a),
+html body:not(#_a) :is(.g-page-view,.ia-modal-card) select.field-input:not(#_a){
+  background:var(--gl2-in) !important;border:1px solid var(--gl2-edge) !important;border-radius:14px !important;min-height:44px;color:inherit !important;
+  box-shadow:inset 0 2px 6px rgba(0,0,0,.2) !important;outline:0}
+html body:not(#_a) :is(.g-page-view,.ia-modal-card) .field-input:focus:not(#_a){border-color:rgba(130,225,235,.75) !important;box-shadow:0 0 0 3px rgba(95,200,214,.22),inset 0 2px 6px rgba(0,0,0,.18) !important}
+html body:not(#_a) :is(.g-page-view,.ia-modal-card) .secondary-btn:not(#_a){
+  background:var(--gl2-card-hi) !important;border:1px solid var(--gl2-edge) !important;border-radius:14px !important;min-height:44px;color:inherit !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 4px 12px rgba(0,0,0,.16) !important;-webkit-backdrop-filter:var(--gl2-blur);backdrop-filter:var(--gl2-blur)}
+html body:not(#_a) :is(.g-page-view,.ia-modal-card) .save-btn:not(#_a){
+  background:linear-gradient(145deg,rgba(120,225,235,.62),rgba(50,140,190,.46)) !important;border:1px solid rgba(170,240,248,.55) !important;color:#fff !important;border-radius:14px !important;min-height:44px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 8px 22px rgba(40,170,190,.3) !important}
+html body:not(#_a) :is(.secondary-btn,.save-btn,.ia-mini-btn,.ia-mini-primary,.g-tool-row,.ia-studio-card,.ia-tab,.g-pill-tab):not(#_a):active{transform:scale(.97)}
+html body:not(#_a) :is(.secondary-btn,.save-btn,.g-tool-row,.ia-studio-card,.ia-tab,.g-pill-tab):focus-visible:not(#_a){outline:2px solid rgba(130,225,235,.7);outline-offset:2px}
+
+/* headings of each feature section */
+html body:not(#_a) #gCustDiscover > div:first-child,html body:not(#_a) #gCustConnectors > div:first-child,html body:not(#_a) #gCustSkills > div:first-child{letter-spacing:-.01em}
+
+/* old sticky 52px .ia-tabs rule removed in V132 */
+html body:not(#_a) .ia-modal-card:not(.ia-safety-card) .ia-tabs::-webkit-scrollbar{display:none}
+
+/* smooth entrance for hubs and cards */
+@keyframes gl3In{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+html body:not(#_a) .ia-modal-card:not(.ia-safety-card) > *:not(.ia-modal-head):not(#_a){animation:gl3In .38s cubic-bezier(.22,1,.36,1) both}
+html body:not(#_a) .ia-modal-card:not(.ia-safety-card) > *:nth-child(3){animation-delay:.04s}
+html body:not(#_a) .ia-modal-card:not(.ia-safety-card) > *:nth-child(4){animation-delay:.08s}
+html body:not(#_a) .ia-modal-card:not(.ia-safety-card) > *:nth-child(n+5){animation-delay:.12s}
+@media (prefers-reduced-motion:reduce){html body:not(#_a) .ia-modal-card > *{animation:none !important}}
+
+/* light theme touch-ups */
+html[data-ia-theme="light"] body:not(#_a) :is(.voice-toggle-row,.ia-toggle-row) input[type="checkbox"]:not(#_a){box-shadow:inset 0 2px 4px rgba(20,30,40,.18)}
+html[data-ia-theme="light"] body:not(#_a) .ia-modal-card:not(.ia-safety-card) :is(.ia-mini-primary,.ia-btn-approve,.save-btn),
+html[data-ia-theme="light"] body:not(#_a) .g-page-view .save-btn{color:#06323b !important}
+html body:not(#_a) .g-tool-row .g-tool-ic:not(#_a){width:42px;height:42px;border-radius:14px;display:inline-flex !important;align-items:center;justify-content:center;flex:none;font-size:19px;background-image:var(--gl2-card-hi)}
+
+
+/* ============================================================
+ * ITACHI AI V125 — QUIET LUXURY LIQUID GLASS DESIGN SYSTEM
+ * Modeled on Apple Liquid Glass HIG + YouTube Glassy Pills +
+ * Perplexity Editorial Restraint:
+ *   1. Clean neutral obsidian (#0f1012) / alabaster (#f6f6f4) canvas
+ *      — ZERO neon rainbow orbs or Diwali glow blobs.
+ *   2. Real translucent Liquid Glass ONLY on floating chrome:
+ *      headers, composer capsule, active glassy pill tabs, sheets, drawers.
+ *   3. ZERO glass-on-glass: content surfaces & rows stay crisp,
+ *      solid, and effortless to read with hairline 1px dividers.
+ *   4. Monochrome CTA hierarchy (white pill dark / ink pill light).
+ * ============================================================ */
+
+:root {
+  /* Kill neon aurora everywhere — replace with pure obsidian quiet canvas */
+  --gl-aurora: radial-gradient(70% 28% at 50% -8%, rgba(255, 255, 255, 0.042), transparent 72%);
+  --gl2-bg: radial-gradient(70% 28% at 50% -8%, rgba(255, 255, 255, 0.038), transparent 72%), #0f1012;
+
+  /* Quiet neutral canvas & surface levels (Perplexity 3-tier stack) */
+  --ql-canvas: #0f1012;
+  --ql-surface: #16171a;
+  --ql-elevated: #1d1f23;
+  --ql-hairline: rgba(255, 255, 255, 0.08);
+  --ql-hairline-hi: rgba(255, 255, 255, 0.15);
+  --ql-ink: #f2f2f4;
+  --ql-muted: #8e9198;
+
+  /* Real Apple / YouTube Smoked Liquid Glass tokens */
+  --ql-glass-bar: rgba(20, 21, 24, 0.72);
+  --ql-glass-pill: rgba(255, 255, 255, 0.09);
+  --ql-glass-sheet: rgba(21, 22, 26, 0.84);
+  --ql-glass-rim: rgba(255, 255, 255, 0.13);
+  --ql-glass-spec: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  --ql-glass-shadow: 0 12px 32px rgba(0, 0, 0, 0.44);
+  --ql-blur: blur(22px) saturate(160%);
+  --ql-blur-sheet: blur(30px) saturate(170%);
+
+  /* Override V118 gl/gl2 tokens to quiet neutral values */
+  --gl-fill: rgba(255, 255, 255, 0.055);
+  --gl-line: rgba(255, 255, 255, 0.095);
+  --gl-shine: inset 0 1px 0 rgba(255, 255, 255, 0.11), 0 8px 24px rgba(0, 0, 0, 0.28);
+  --gl-blur: blur(20px) saturate(150%);
+  --gl2-card: #16171a;
+  --gl2-card-hi: #1d1f23;
+  --gl2-in: #121316;
+  --gl2-edge: rgba(255, 255, 255, 0.085);
+  --gl2-edge-hi: rgba(255, 255, 255, 0.16);
+  --gl2-shadow: 0 2px 10px rgba(0, 0, 0, 0.22);
+  --gl2-blur: none;
+}
+
+html[data-ia-theme="light"] {
+  --gl-aurora: none;
+  --gl2-bg: #f6f6f4;
+
+  --ql-canvas: #f6f6f4;
+  --ql-surface: #ffffff;
+  --ql-elevated: #efefec;
+  --ql-hairline: rgba(15, 18, 24, 0.085);
+  --ql-hairline-hi: rgba(15, 18, 24, 0.16);
+  --ql-ink: #131416;
+  --ql-muted: #666970;
+
+  --ql-glass-bar: rgba(246, 246, 244, 0.76);
+  --ql-glass-pill: rgba(255, 255, 255, 0.78);
+  --ql-glass-sheet: rgba(252, 252, 250, 0.88);
+  --ql-glass-rim: rgba(15, 18, 24, 0.10);
+  --ql-glass-spec: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  --ql-glass-shadow: 0 10px 28px rgba(15, 18, 24, 0.10);
+  --ql-blur: blur(22px) saturate(165%);
+  --ql-blur-sheet: blur(28px) saturate(175%);
+
+  --gl-fill: rgba(255, 255, 255, 0.72);
+  --gl-line: rgba(15, 18, 24, 0.09);
+  --gl-shine: inset 0 1px 0 #ffffff, 0 6px 18px rgba(15, 18, 24, 0.07);
+  --gl2-card: #ffffff;
+  --gl2-card-hi: #f2f2ef;
+  --gl2-in: #f1f1ee;
+  --gl2-edge: rgba(15, 18, 24, 0.085);
+  --gl2-edge-hi: rgba(15, 18, 24, 0.16);
+  --gl2-shadow: 0 1px 4px rgba(15, 18, 24, 0.05);
+}
+
+/* Optional subtle glass finishes selectable inside Settings -> Glass Material */
+html[data-v125-finish="clear"] {
+  --ql-glass-bar: rgba(20, 21, 24, 0.56);
+  --ql-glass-sheet: rgba(20, 21, 25, 0.72);
+  --ql-blur: blur(28px) saturate(180%);
+  --ql-blur-sheet: blur(34px) saturate(185%);
+}
+html[data-ia-theme="light"][data-v125-finish="clear"] {
+  --ql-glass-bar: rgba(255, 255, 255, 0.62);
+  --ql-glass-sheet: rgba(255, 255, 255, 0.76);
+}
+html[data-v125-finish="fluted"] body #pplxSheet .pp-sheet,
+html[data-v125-finish="fluted"] body #v125SheetCard,
+html[data-v125-finish="fluted"] body .sheet-card {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.024) 0px,
+    rgba(255, 255, 255, 0.0) 3px,
+    rgba(0, 0, 0, 0.03) 6px
+  ) !important;
+}
+
+/* ============================================================
+ * LAYER 1: QUIET, GROUNDED CONTENT CANVAS (ZERO DIWALI LIGHTS)
+ * ============================================================ */
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b),
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b) .app-shell,
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b) .main-area,
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b) .welcome-screen,
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b) .chat-area,
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b) #pplxRoot#pplxRoot,
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b) .g-page-view,
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b) .g-page-view.active,
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b) .ia-modal-backdrop:not(:has(.ia-safety-card)) {
+  background: var(--ql-canvas) !important;
+  background-color: var(--ql-canvas) !important;
+  background-image: var(--gl-aurora) !important;
+  color: var(--ql-ink) !important;
+}
+
+html[data-ia-theme="light"] body:not(#_a):not(#_b),
+html[data-ia-theme="light"] body:not(#_a):not(#_b) .app-shell,
+html[data-ia-theme="light"] body:not(#_a):not(#_b) .main-area,
+html[data-ia-theme="light"] body:not(#_a):not(#_b) .welcome-screen,
+html[data-ia-theme="light"] body:not(#_a):not(#_b) .chat-area,
+html[data-ia-theme="light"] body:not(#_a):not(#_b) #pplxRoot#pplxRoot,
+html[data-ia-theme="light"] body:not(#_a):not(#_b) .g-page-view,
+html[data-ia-theme="light"] body:not(#_a):not(#_b) .g-page-view.active {
+  background: var(--ql-canvas) !important;
+  background-color: var(--ql-canvas) !important;
+  background-image: none !important;
+  color: var(--ql-ink) !important;
+}
+
+/* Composer dock stays transparent so chat messages glide smoothly under the glass composer pill */
+html body:not(#_a):not(#_b) .composer-dock {
+  background: linear-gradient(180deg, transparent 0%, var(--ql-canvas) 62%) !important;
+  background-color: transparent !important;
+}
+
+/* ============================================================
+ * LAYER 2: REAL LIQUID GLASS — FLOATING NAVIGATION & CONTROLS ONLY
+ * (Apple HIG & YouTube 2026: translucent ONLY over scrollable content)
+ * ============================================================ */
+
+/* 2A. Floating Translucent Sticky Top Headers */
+html body:not(#_a):not(#_b) .top-header,
+html body:not(#_a):not(#_b) #pplxRoot .pp-top,
+html body:not(#_a):not(#_b) .ia-modal-card:not(.ia-safety-card) .ia-modal-head {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--ql-glass-bar) !important;
+  border-bottom: 1px solid var(--ql-hairline) !important;
+  -webkit-backdrop-filter: var(--ql-blur) !important;
+  backdrop-filter: var(--ql-blur) !important;
+  box-shadow: none !important;
+}
+
+/* 2B. Floating Glass Circular Action Buttons (YouTube / Apple style) */
+html body:not(#_a):not(#_b) .app-header .pp-circ,
+html body:not(#_a):not(#_b) #pplxRoot .pp-circ,
+html body:not(#_a):not(#_b) #pplxSheet .pp-circ {
+  background: var(--ql-glass-pill) !important;
+  border: 1px solid var(--ql-glass-rim) !important;
+  box-shadow: var(--ql-glass-spec), 0 4px 12px rgba(0, 0, 0, 0.16) !important;
+  -webkit-backdrop-filter: var(--ql-blur) !important;
+  backdrop-filter: var(--ql-blur) !important;
+  color: var(--ql-ink) !important;
+  transition: transform 0.14s ease, background-color 0.16s ease, border-color 0.16s ease !important;
+}
+
+html body:not(#_a):not(#_b) .pp-circ:active {
+  transform: scale(0.94) !important;
+}
+
+/* 2C. Floating Smoked Liquid Glass Composer Capsule */
+html body:not(#_a):not(#_b) .pp-comp,
+html body:not(#_a):not(#_b) .composer-box,
+html body:not(#_a):not(#_b) .g-composer-pill,
+html body:not(#_a):not(#_b) .composer-bar {
+  background: var(--ql-glass-bar) !important;
+  border: 1px solid var(--ql-glass-rim) !important;
+  border-radius: 26px !important;
+  box-shadow: var(--ql-glass-spec), var(--ql-glass-shadow) !important;
+  -webkit-backdrop-filter: var(--ql-blur) !important;
+  backdrop-filter: var(--ql-blur) !important;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease !important;
+}
+
+html body:not(#_a):not(#_b) .pp-comp:focus-within,
+html body:not(#_a):not(#_b) .composer-box:focus-within {
+  border-color: var(--ql-hairline-hi) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 14px 36px rgba(0, 0, 0, 0.50) !important;
+}
+
+/* Inner composer controls: quiet monochrome, ZERO neon */
+html body:not(#_a):not(#_b) .bar-circle-btn,
+html body:not(#_a):not(#_b) #plusBtn,
+html body:not(#_a):not(#_b) #micBtn,
+html body:not(#_a):not(#_b) #pplxModelPill,
+html body:not(#_a):not(#_b) .pp-pill,
+html body:not(#_a):not(#_b) .pp-seg {
+  background: rgba(255, 255, 255, 0.065) !important;
+  border: 1px solid var(--ql-hairline) !important;
+  color: var(--ql-ink) !important;
+  box-shadow: none !important;
+}
+
+html[data-ia-theme="light"] body:not(#_a):not(#_b) .bar-circle-btn,
+html[data-ia-theme="light"] body:not(#_a):not(#_b) #plusBtn,
+html[data-ia-theme="light"] body:not(#_a):not(#_b) #micBtn,
+html[data-ia-theme="light"] body:not(#_a):not(#_b) #pplxModelPill,
+html[data-ia-theme="light"] body:not(#_a):not(#_b) .pp-pill,
+html[data-ia-theme="light"] body:not(#_a):not(#_b) .pp-seg {
+  background: rgba(15, 18, 24, 0.05) !important;
+  border: 1px solid var(--ql-hairline) !important;
+  color: var(--ql-ink) !important;
+}
+
+/* 2D. YouTube Nov 2026 Glassy Pill Tabs:
+   Unselected = plain quiet text; Selected = single smoked glass pill with faint outline */
+.pp-seg-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--ql-hairline);
+  margin: 4px 0 8px;
+}
+
+html[data-ia-theme="light"] .pp-seg-tabs {
+  background: rgba(15, 18, 24, 0.04);
+}
+
+html body:not(#_a):not(#_b) #pplxRoot .pp-chip,
+html body:not(#_a):not(#_b) .g-pill-tab,
+html body:not(#_a):not(#_b) .ia-tab {
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  color: var(--ql-muted) !important;
+  font-weight: 500 !important;
+  border-radius: 999px !important;
+  margin: 0 !important;
+  padding: 8px 16px !important;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease !important;
+}
+
+html body:not(#_a):not(#_b) #pplxRoot .pp-chip.on,
+html body:not(#_a):not(#_b) .g-pill-tab.active,
+html body:not(#_a):not(#_b) .ia-tab.active,
+html body:not(#_a):not(#_b) .pp-seg button.on {
+  background: var(--ql-glass-pill) !important;
+  border: 1px solid var(--ql-glass-rim) !important;
+  box-shadow: var(--ql-glass-spec), 0 4px 14px rgba(0, 0, 0, 0.18) !important;
+  -webkit-backdrop-filter: var(--ql-blur) !important;
+  backdrop-filter: var(--ql-blur) !important;
+  color: var(--ql-ink) !important;
+  font-weight: 600 !important;
+}
+
+/* Primary Send / Action button: timeless Perplexity/Apple solid monochrome */
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b) #primaryActionBtn,
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b) .send-voice-btn {
+  background: #f2f2f4 !important;
+  color: #0e0f11 !important;
+  border: 0 !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.30) !important;
+}
+
+html[data-ia-theme="light"] body:not(#_a):not(#_b) #primaryActionBtn,
+html[data-ia-theme="light"] body:not(#_a):not(#_b) .send-voice-btn {
+  background: #141517 !important;
+  color: #ffffff !important;
+  border: 0 !important;
+  box-shadow: 0 4px 12px rgba(15, 18, 24, 0.16) !important;
+}
+
+/* ============================================================
+ * LAYER 3: SOLID, QUIET CONTENT SURFACES (ZERO GLASS-ON-GLASS)
+ * ============================================================ */
+.pp-subcopy {
+  color: var(--ql-muted);
+  font-size: 13.5px;
+  line-height: 1.45;
+  margin: 4px 2px 14px;
+}
+
+/* Grouped iOS/Perplexity list container for Plugins & Skills */
+.pp-surface-list {
+  background: var(--ql-surface);
+  border: 1px solid var(--ql-hairline);
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 18px;
+}
+
+html body:not(#_a):not(#_b) #pplxRoot .pp-plug {
+  background: transparent !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--ql-hairline) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  padding: 14px 16px !important;
+  margin: 0 !important;
+  transition: background-color 0.14s ease !important;
+}
+
+html body:not(#_a):not(#_b) #pplxRoot .pp-plug:last-child {
+  border-bottom: 0 !important;
+}
+
+html body:not(#_a):not(#_b) #pplxRoot .pp-plug:active {
+  background: rgba(255, 255, 255, 0.04) !important;
+}
+
+html[data-ia-theme="light"] body:not(#_a):not(#_b) #pplxRoot .pp-plug:active {
+  background: rgba(15, 18, 24, 0.035) !important;
+}
+
+html body:not(#_a):not(#_b) #pplxRoot .pp-plug .pp-ico {
+  width: 42px !important;
+  height: 42px !important;
+  border-radius: 12px !important;
+  background: var(--ql-elevated) !important;
+  border: 1px solid var(--ql-hairline) !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  font-size: 20px !important;
+}
+
+.pp-plug-title {
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--ql-ink);
+}
+
+.pp-chev {
+  font-size: 19px;
+  color: var(--ql-muted);
+  opacity: 0.7;
+  padding-left: 6px;
+}
+
+/* Search inputs & content cards: crisp, quiet, zero neon */
+html body:not(#_a):not(#_b) #pplxRoot .pp-in,
+html body:not(#_a):not(#_b) .ia-px-search-wrap {
+  background: var(--ql-surface) !important;
+  border: 1px solid var(--ql-hairline) !important;
+  border-radius: 14px !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  color: var(--ql-ink) !important;
+}
+
+html body:not(#_a):not(#_b) #pplxRoot .pp-in:focus,
+html body:not(#_a):not(#_b) .ia-px-search-wrap:focus-within {
+  border-color: var(--ql-hairline-hi) !important;
+  box-shadow: none !important;
+}
+
+html body:not(#_a):not(#_b) #pplxRoot .pp-card,
+html body:not(#_a):not(#_b) #pplxRoot .pp-srow,
+html body:not(#_a):not(#_b) #pplxRoot .pp-tpl,
+html body:not(#_a):not(#_b) .g-tool-row,
+html body:not(#_a):not(#_b) .g-card-group {
+  background: var(--ql-surface) !important;
+  border: 1px solid var(--ql-hairline) !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-radius: 18px !important;
+}
+
+/* Quiet monochrome hero card in Hub (no rainbow neon) */
+html body:not(#_a):not(#_b) #pplxRoot .pp-hero {
+  background: radial-gradient(80% 60% at 50% 0%, rgba(255, 255, 255, 0.06), transparent 70%), #141518 !important;
+  border: 1px solid var(--ql-hairline) !important;
+  box-shadow: none !important;
+}
+
+/* Quiet Primary CTA buttons everywhere (solid white in dark, solid ink in light) */
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b) .save-btn,
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b) .ia-mini-primary,
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b) .ia-btn-approve {
+  background: #f2f2f4 !important;
+  color: #0e0f11 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  font-weight: 600 !important;
+}
+
+html[data-ia-theme="light"] body:not(#_a):not(#_b) .save-btn,
+html[data-ia-theme="light"] body:not(#_a):not(#_b) .ia-mini-primary,
+html[data-ia-theme="light"] body:not(#_a):not(#_b) .ia-btn-approve {
+  background: #141517 !important;
+  color: #ffffff !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  font-weight: 600 !important;
+}
+
+/* ============================================================
+ * LAYER 4: ELEVATED LIQUID GLASS OVERLAYS (SHEETS & DRAWERS)
+ * Translucent smoked glass over dimmed content; solid quiet rows inside
+ * ============================================================ */
+html body:not(#_a):not(#_b) #pplxSheet,
+html body:not(#_a):not(#_b) .sheet-backdrop {
+  background: rgba(0, 0, 0, 0.52) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+}
+
+html body:not(#_a):not(#_b) #pplxSheet .pp-sheet,
+html body:not(#_a):not(#_b) .sheet-card,
+html body:not(#_a):not(#_b) .plus-sheet {
+  background: var(--ql-glass-sheet) !important;
+  border: 1px solid var(--ql-glass-rim) !important;
+  border-bottom: 0 !important;
+  border-radius: 26px 26px 0 0 !important;
+  box-shadow: var(--ql-glass-spec), 0 -16px 44px rgba(0, 0, 0, 0.48) !important;
+  -webkit-backdrop-filter: var(--ql-blur-sheet) !important;
+  backdrop-filter: var(--ql-blur-sheet) !important;
+  color: var(--ql-ink) !important;
+}
+
+/* Nested groups inside sheets stay SOLID & QUIET (never glass-on-glass) */
+html body:not(#_a):not(#_b) #pplxSheet .pp-list,
+html body:not(#_a):not(#_b) #pplxSheet .pp-3 div,
+html body:not(#_a):not(#_b) #pplxSheet .pp-card,
+html body:not(#_a):not(#_b) .sheet-card .backup-box,
+html body:not(#_a):not(#_b) .sheet-card .mode-card {
+  background: var(--ql-surface) !important;
+  border: 1px solid var(--ql-hairline) !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html body:not(#_a):not(#_b) .nav-drawer,
+html body:not(#_a):not(#_b) .right-drawer {
+  background: var(--ql-glass-sheet) !important;
+  border-color: var(--ql-glass-rim) !important;
+  -webkit-backdrop-filter: var(--ql-blur-sheet) !important;
+  backdrop-filter: var(--ql-blur-sheet) !important;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45) !important;
+}
+
+html body:not(#_a):not(#_b) .pp-toast {
+  background: var(--ql-glass-sheet) !important;
+  border: 1px solid var(--ql-glass-rim) !important;
+  box-shadow: var(--ql-glass-spec), 0 10px 28px rgba(0, 0, 0, 0.36) !important;
+  -webkit-backdrop-filter: var(--ql-blur) !important;
+  backdrop-filter: var(--ql-blur) !important;
+  color: var(--ql-ink) !important;
+}
+
+/* ============================================================
+ * LAYER 5: V125 QUIET LUXURY 1-TAP BOTTOM SHEET (#v125Overlay)
+ * ============================================================ */
+#v125Overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99998;
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.52);
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+}
+
+#v125Overlay.open {
+  display: flex;
+  animation: v125Fade 0.16s ease;
+}
+
+@keyframes v125Fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+#v125SheetCard {
+  width: 100%;
+  max-width: 520px;
+  max-height: 84vh;
+  overflow-y: auto;
+  padding: 12px 18px calc(22px + env(safe-area-inset-bottom, 0px));
+  border-radius: 26px 26px 0 0;
+  background: var(--ql-glass-sheet);
+  border: 1px solid var(--ql-glass-rim);
+  border-bottom: 0;
+  box-shadow: var(--ql-glass-spec), 0 -18px 48px rgba(0, 0, 0, 0.52);
+  -webkit-backdrop-filter: var(--ql-blur-sheet) !important;
+  backdrop-filter: var(--ql-blur-sheet) !important;
+  color: var(--ql-ink);
+  animation: v125Rise 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes v125Rise {
+  from { transform: translateY(22px); opacity: 0.6; }
+  to   { transform: translateY(0); opacity: 1; }
+}
+
+.v125-handle {
+  width: 36px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--ql-muted);
+  opacity: 0.36;
+  margin: 0 auto 14px;
+}
+
+.v125-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.v125-ico {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  flex: none;
+  background: var(--ql-surface);
+  border: 1px solid var(--ql-hairline);
+}
+
+.v125-close {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--ql-hairline);
+  background: var(--ql-surface);
+  color: var(--ql-ink);
+  font-size: 15px;
+  cursor: pointer;
+  flex: none;
+}
+
+.v125-summary {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--ql-muted);
+  margin: 0 2px 16px;
+}
+
+.v125-group {
+  background: var(--ql-surface);
+  border: 1px solid var(--ql-hairline);
+  border-radius: 18px;
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+.v125-row-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+  padding: 14px 15px;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--ql-hairline);
+  color: var(--ql-ink);
+  cursor: pointer;
+  transition: background-color 0.14s ease;
+}
+
+.v125-row-btn:last-child {
+  border-bottom: 0;
+}
+
+.v125-row-btn:active {
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.v125-form-box {
+  background: var(--ql-surface);
+  border: 1px solid var(--ql-hairline);
+  border-radius: 18px;
+  padding: 14px;
+  margin-bottom: 14px;
+}
+
+.v125-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 11px 13px;
+  border-radius: 12px;
+  border: 1px solid var(--ql-hairline);
+  background: var(--ql-canvas);
+  color: var(--ql-ink);
+  font-size: 14px;
+  outline: none;
+  margin-bottom: 10px;
+}
+
+.v125-input:focus {
+  border-color: var(--ql-hairline-hi);
+}
+
+.v125-cta {
+  width: 100%;
+  padding: 13px 16px;
+  border-radius: 14px;
+  border: 0;
+  background: #f2f2f4;
+  color: #0e0f11;
+  font-size: 14.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+html[data-ia-theme="light"] .v125-cta {
+  background: #141517;
+  color: #ffffff;
+}
+
+.v125-cta-sec {
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--ql-hairline);
+  background: var(--ql-surface);
+  color: var(--ql-ink);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.v125-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 2px 2px;
+  font-size: 13px;
+  color: var(--ql-muted);
+}
+
+
+/* ============================================================
+ * ITACHI AI V126 — VERIFIED Z-INDEX STACK + PERPLEXITY & CLAUDE CRAFT
+ * 1. Fixes ALL 15+ options that opened hidden behind .g-page-view.active
+ * 2. Calibrates 3-level neutral stack (#0f0f10 / #19191a / #232325 dark,
+ *    #faf9f5 / #ffffff / #f0eee6 Claude warm ivory light)
+ * 3. Adds tabular-nums for quotas/counters & sleek iOS/Claude pill switches
+ * ============================================================ */
+
+:root {
+  --ql-canvas: #0f0f10;
+  --ql-surface: #19191a;
+  --ql-elevated: #232325;
+  --ql-hairline: rgba(255, 255, 255, 0.085);
+  --ql-hairline-hi: rgba(255, 255, 255, 0.16);
+  --ql-ink: #f3f3f4;
+  --ql-muted: #93959c;
+  --ql-glass-bar: rgba(18, 18, 20, 0.74);
+  --ql-glass-sheet: rgba(22, 22, 24, 0.86);
+  --ql-glass-pill: rgba(255, 255, 255, 0.095);
+  --ql-glass-rim: rgba(255, 255, 255, 0.13);
+}
+
+html[data-ia-theme="light"] {
+  --ql-canvas: #faf9f5;
+  --ql-surface: #ffffff;
+  --ql-elevated: #f0eee6;
+  --ql-hairline: rgba(20, 20, 19, 0.09);
+  --ql-hairline-hi: rgba(20, 20, 19, 0.18);
+  --ql-ink: #141413;
+  --ql-muted: #6b6a65;
+  --ql-glass-bar: rgba(250, 249, 245, 0.78);
+  --ql-glass-sheet: rgba(255, 255, 253, 0.90);
+  --ql-glass-pill: rgba(255, 255, 255, 0.84);
+  --ql-glass-rim: rgba(20, 20, 19, 0.11);
+}
+
+/* ============================================================
+ * MASTER Z-INDEX HIERARCHY (ZERO HIDDEN SHEETS / DRAWERS / MODALS)
+ * ============================================================ */
+html body:not(#_a):not(#_b) #pplxRoot {
+  z-index: 99990 !important;
+}
+
+html body:not(#_a):not(#_b) .g-page-view,
+html body:not(#_a):not(#_b) .g-page-view.sub-page,
+html body:not(#_a):not(#_b) .g-page-view.active {
+  z-index: 99992 !important;
+}
+
+html body:not(#_a):not(#_b) #drawerBackdrop,
+html body:not(#_a):not(#_b) .drawer-backdrop {
+  z-index: 99994 !important;
+}
+
+html body:not(#_a):not(#_b) .nav-drawer,
+html body:not(#_a):not(#_b) .right-drawer {
+  z-index: 99995 !important;
+}
+
+html body:not(#_a):not(#_b) .plus-menu-backdrop,
+html body:not(#_a):not(#_b) .plus-sheet {
+  z-index: 99996 !important;
+}
+
+html body:not(#_a):not(#_b) #pplxSheet {
+  z-index: 99997 !important;
+}
+
+/* Beats inline z-index:93/94 on #videoEditorSheet & #seriesWriterSheet */
+html body:not(#_a):not(#_b) .sheet-backdrop,
+html body:not(#_a):not(#_b) .sheet-backdrop.open {
+  z-index: 99998 !important;
+}
+
+html body:not(#_a):not(#_b) #v125Overlay {
+  z-index: 99999 !important;
+}
+
+html body:not(#_a):not(#_b) .preview-modal {
+  z-index: 100005 !important;
+}
+
+html body:not(#_a):not(#_b) .ia-modal-backdrop {
+  z-index: 100010 !important;
+}
+
+html body:not(#_a):not(#_b) .ia-theme-picker-backdrop {
+  z-index: 100020 !important;
+}
+
+html body:not(#_a):not(#_b) #iaLiveCallOverlay,
+html body:not(#_a):not(#_b) .ia-live-call-overlay {
+  z-index: 100050 !important;
+}
+
+html body:not(#_a):not(#_b) .toast,
+html body:not(#_a):not(#_b) #toast,
+html body:not(#_a):not(#_b) .pp-toast {
+  z-index: 100100 !important;
+}
+
+/* ============================================================
+ * PERPLEXITY + CLAUDE EDITORIAL PRECISION
+ * ============================================================ */
+html body:not(#_a):not(#_b) .msg,
+html body:not(#_a):not(#_b) .message {
+  font-size: 15px;
+  line-height: 1.65;
+  letter-spacing: -0.005em;
+}
+
+html body:not(#_a):not(#_b) .g-list-right,
+html body:not(#_a):not(#_b) #gSetApisVal,
+html body:not(#_a):not(#_b) #memoryCountBadge,
+html body:not(#_a):not(#_b) #klStats,
+html body:not(#_a):not(#_b) .drawer-badge,
+html body:not(#_a):not(#_b) .mode-card-title {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Clean grouped Settings rows inside #gViewSettings */
+html body:not(#_a):not(#_b) #gViewSettings .g-card-group {
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+
+html body:not(#_a):not(#_b) #gViewSettings .g-list-row {
+  border-bottom: 1px solid var(--ql-hairline) !important;
+  padding: 14px 16px !important;
+  transition: background-color 0.14s ease !important;
+}
+
+html body:not(#_a):not(#_b) #gViewSettings .g-list-row:last-child {
+  border-bottom: 0 !important;
+}
+
+html body:not(#_a):not(#_b) #gViewSettings .g-list-row:active {
+  background: rgba(255, 255, 255, 0.04) !important;
+}
+
+html[data-ia-theme="light"] body:not(#_a):not(#_b) #gViewSettings .g-list-row:active {
+  background: rgba(20, 20, 19, 0.035) !important;
+}
+
+/* Sleek iOS / Claude Pill Switch (.v126-switch) */
+.v126-switch {
+  -webkit-appearance: none;
+  appearance: none;
+  position: relative;
+  width: 44px;
+  height: 26px;
+  border-radius: 999px;
+  background: var(--ql-elevated);
+  border: 1px solid var(--ql-hairline-hi);
+  cursor: pointer;
+  flex: none;
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+  outline: none;
+}
+
+.v126-switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #f3f3f4;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.32);
+  transition: transform 0.2s cubic-bezier(0.25, 1.25, 0.5, 1);
+}
+
+html[data-ia-theme="light"] .v126-switch::after {
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(20, 20, 19, 0.22);
+}
+
+.v126-switch:checked {
+  background: #20b8cd;
+  border-color: #20b8cd;
+}
+
+.v126-switch:checked::after {
+  transform: translateX(18px);
+}
+
+/* Ensure open bottom sheets have clean breathing room on mobile */
+html body:not(#_a):not(#_b) .sheet-backdrop.open {
+  padding: 0 !important;
+  align-items: flex-end !important;
+}
+
+html body:not(#_a):not(#_b) .sheet-backdrop.open .sheet-card {
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px)) !important;
+}
+
+
+/* ============================================================
+ * ITACHI AI V127 — UCHIHA HOME CREST + SEPARATE PLUGIN/SKILL UI
+ * ============================================================ */
+html body #gHomeItachiEye#gHomeItachiEye {
+  width: 148px !important;
+  height: 148px !important;
+  margin: 0 auto 14px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  filter: none !important;
+  opacity: 1 !important;
+}
+
+html body #gHomeItachiEye#gHomeItachiEye img {
+  display: block !important;
+  width: 136px !important;
+  height: 136px !important;
+  object-fit: contain !important;
+  opacity: 0.96 !important;
+  filter: drop-shadow(0 10px 26px rgba(220, 20, 45, 0.24)) !important;
+  pointer-events: none;
+  user-select: none;
+}
+
+html[data-ia-theme="light"] body #gHomeItachiEye#gHomeItachiEye img {
+  filter: drop-shadow(0 8px 20px rgba(20, 20, 19, 0.16)) !important;
+}
+
+html body #gHomeItachiEye .ia-orb3d,
+html body #gHomeItachiEye:not(.has-orb3d)::after {
+  display: none !important;
+  content: none !important;
+}
+
+.v127-row-inline {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.v127-row-inline .v125-input {
+  margin-bottom: 0;
+  flex: 1;
+}
+
+.v127-btn-sm {
+  flex: none;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--ql-hairline-hi);
+  background: var(--ql-elevated);
+  color: var(--ql-ink);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.v127-btn-sm.primary {
+  background: #f2f2f4;
+  color: #0f0f10;
+  border-color: transparent;
+}
+
+html[data-ia-theme="light"] .v127-btn-sm.primary {
+  background: #141413;
+  color: #ffffff;
+}
+
+.v127-status-box {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--ql-canvas);
+  border: 1px solid var(--ql-hairline);
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--ql-ink);
+  margin-top: 8px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.v127-mini-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 10px;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.v127-mini-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--ql-canvas);
+  border: 1px solid var(--ql-hairline);
+}
+
+.v127-pill-badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--ql-elevated);
+  border: 1px solid var(--ql-hairline);
+  color: var(--ql-muted);
+  white-space: nowrap;
+}
+
+.v127-pill-badge.ok {
+  color: #34d399;
+  border-color: rgba(52, 211, 153, 0.35);
+}
+
+.v127-textarea {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 76px;
+  padding: 11px 13px;
+  border-radius: 12px;
+  border: 1px solid var(--ql-hairline);
+  background: var(--ql-canvas);
+  color: var(--ql-ink);
+  font-size: 13.5px;
+  font-family: inherit;
+  resize: vertical;
+  outline: none;
+  margin-bottom: 10px;
+}
+
+.v127-textarea:focus {
+  border-color: var(--ql-hairline-hi);
+}
+
+
+/* ============================================================
+ * ITACHI AI V128 — 100% UNIFIED DARK MODE (ZERO WHITE PATCHES)
+ * + VIDEO DUBBING UPLOAD DROPZONE UI
+ * ============================================================ */
+
+/* Video Editor inner panels (automatically adapt cleanly to Dark & Light) */
+.v128-ve-panel {
+  background: var(--ql-surface) !important;
+  border: 1px solid var(--ql-hairline) !important;
+  color: var(--ql-ink) !important;
+}
+
+.v128-ve-subbox {
+  background: var(--ql-canvas) !important;
+  border: 1px solid var(--ql-hairline) !important;
+  color: var(--ql-ink) !important;
+}
+
+.v128-ve-heading {
+  color: var(--ql-ink) !important;
+}
+
+.v128-ve-muted {
+  color: var(--ql-muted) !important;
+}
+
+.v128-ve-badge {
+  background: var(--ql-elevated) !important;
+  border: 1px solid var(--ql-hairline) !important;
+  color: var(--ql-ink) !important;
+}
+
+/* Global Dark-Mode Guard: eliminate ANY stray hardcoded white inline boxes in sheets/modals/panels */
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b) #veAiStudioBox,
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b) #veApiVaultBox,
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b) #veAiReviewBox,
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b) #v78StepPanel,
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b) #v78StepHeader,
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b) .sheet-card [style*="background:#fafafa"],
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b) .sheet-card [style*="background:#f7f7f8"],
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b) .sheet-card [style*="background:#ffffff"],
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b) .sheet-card [style*="background:#f4f4f5"],
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b) .ia-modal-card [style*="background:#fafafa"],
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b) .ia-modal-card [style*="background:#ffffff"],
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b) .ia-modal-card [style*="background:#f4f4f5"] {
+  background: var(--ql-surface) !important;
+  border-color: var(--ql-hairline) !important;
+  color: var(--ql-ink) !important;
+}
+
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b) #v78StepCountBadge,
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b) #veVaultStatusBadge {
+  background: var(--ql-elevated) !important;
+  color: var(--ql-ink) !important;
+}
+
+/* Ensure all field labels & helper text inside dark sheets stay crisp & readable */
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b) .sheet-card .field-label,
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b) .sheet-card label {
+  color: var(--ql-muted) !important;
+}
+
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b) .sheet-card .voice-toggle-row {
+  background: var(--ql-elevated) !important;
+  border: 1px solid var(--ql-hairline) !important;
+  color: var(--ql-ink) !important;
+}
+
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b) .sheet-card .backup-action-btn,
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b) .sheet-card .secondary-btn {
+  background: var(--ql-elevated) !important;
+  border: 1px solid var(--ql-hairline-hi) !important;
+  color: var(--ql-ink) !important;
+}
+
+/* Clean dark-mode fix for dynamically created RE modal (#v73ReModal in knowledge-lab.js) */
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b) #v73ReModal > div {
+  background: var(--ql-glass-sheet) !important;
+  border-color: var(--ql-glass-rim) !important;
+  color: var(--ql-ink) !important;
+}
+
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b) #v73ReModal input,
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b) #v73ReModal select,
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b) #v73ReModal textarea,
+html:not([data-ia-theme="light"]) body:not(#_a):not(#_b) #v73ReModal button {
+  background: var(--ql-surface) !important;
+  border-color: var(--ql-hairline-hi) !important;
+  color: var(--ql-ink) !important;
+}
+
+/* Video Dubbing Prominent Upload Dropzone */
+.v128-dub-dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px 14px;
+  border-radius: 16px;
+  border: 1.5px dashed var(--ql-hairline-hi);
+  background: var(--ql-canvas);
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.v128-dub-dropzone:active {
+  border-color: var(--ql-ink);
+}
+
+.v128-dub-pick-btn {
+  width: 100%;
+  padding: 13px 16px;
+  border-radius: 14px;
+  border: 0;
+  background: #f2f2f4 !important;
+  color: #0f0f10 !important;
+  font-size: 14.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+html[data-ia-theme="light"] .v128-dub-pick-btn {
+  background: #141413 !important;
+  color: #ffffff !important;
+}
+
+.v128-dub-file-badge {
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--ql-muted);
+  word-break: break-word;
+}
+
+
+/* ============================================================
+ * ITACHI AI V129 — PERPLEXITY TEAL UCHIHA CREST (SLIGHTLY SMALLER)
+ * ============================================================ */
+html body #gHomeItachiEye#gHomeItachiEye {
+  width: 104px !important;
+  height: 104px !important;
+  margin: 0 auto 12px !important;
+}
+
+html body #gHomeItachiEye#gHomeItachiEye img {
+  width: 92px !important;
+  height: 92px !important;
+  opacity: 0.96 !important;
+  filter: drop-shadow(0 8px 22px rgba(32, 184, 205, 0.26)) !important;
+}
+
+html[data-ia-theme="light"] body #gHomeItachiEye#gHomeItachiEye img {
+  filter: drop-shadow(0 6px 16px rgba(19, 52, 59, 0.18)) !important;
+}
+
+
+/* ============================================================
+ * ITACHI AI V130 — ZERO-GLOW UCHIHA HOME CREST +
+ * FLAGSHIP LIVE VOICE CALL LIQUID-GLASS UI
+ * ============================================================ */
+
+/* 1. Strictly ZERO outer blue glow / light bleed around Home Uchiha Crest */
+html body #gHomeItachiEye#gHomeItachiEye,
+html body #gHomeItachiEye#gHomeItachiEye img,
+html[data-ia-theme="light"] body #gHomeItachiEye#gHomeItachiEye img {
+  filter: none !important;
+  -webkit-filter: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  outline: none !important;
+}
+
+html body .app-shell::before,
+html body .app-shell::after,
+html body .welcome-screen::before,
+html body .welcome-screen::after {
+  background: none !important;
+  box-shadow: none !important;
+  opacity: 0 !important;
+}
+
+/* 2. Flagship Live Voice Call Screen (#iaLiveCallOverlay)
+ *    Clean deep obsidian stage (zero neon rainbow blobs), crisp floating
+ *    Apple Liquid-Glass / Perplexity Voice pill controls & readable captions */
+html body #iaLiveCallOverlay#iaLiveCallOverlay {
+  background: radial-gradient(60% 38% at 50% 42%, rgba(32, 184, 205, 0.065), transparent 72%), #090a0d !important;
+  -webkit-backdrop-filter: blur(26px) saturate(140%) !important;
+  backdrop-filter: blur(26px) saturate(140%) !important;
+}
+
+/* Kill the old giant rainbow drifting blobs behind voice call */
+html body #iaLiveCallOverlay#iaLiveCallOverlay::before,
+html body #iaLiveCallOverlay#iaLiveCallOverlay::after {
+  display: none !important;
+  content: none !important;
+  animation: none !important;
+}
+
+/* Clean restrained floating Liquid-Glass header pills */
+html body #iaLiveCallOverlay#iaLiveCallOverlay .ia-px-pill,
+html body #iaLiveCallOverlay#iaLiveCallOverlay .ia-px-mini-btn,
+html body #iaLiveCallOverlay#iaLiveCallOverlay .ia-px-hint {
+  background: rgba(255, 255, 255, 0.07) !important;
+  border: 1px solid rgba(255, 255, 255, 0.13) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 8px 24px rgba(0, 0, 0, 0.32) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(165%) !important;
+  backdrop-filter: blur(22px) saturate(165%) !important;
+  color: #f2f3f5 !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.01em !important;
+}
+
+/* Crisp fluid sphere sizing */
+html body #iaLiveCallOverlay#iaLiveCallOverlay .ia-px-orb {
+  width: min(74vw, 290px) !important;
+  min-height: 210px !important;
+}
+
+html body #iaLiveCallOverlay#iaLiveCallOverlay .ia-orb3d {
+  height: min(100%, 290px) !important;
+}
+
+/* Clean CSS fallback orb (if WebGL disabled) — crisp optical glass sphere, zero messy halo */
+html body #iaLiveCallOverlay#iaLiveCallOverlay .ia-px-orb:not(.has-orb3d) .ia-px-orb-glow {
+  width: 190px !important;
+  height: 190px !important;
+  margin: -95px 0 0 -95px !important;
+  background: radial-gradient(circle at 34% 28%, #e4f8fb 0%, #3bc4d6 30%, #114352 68%, #09171e 100%) !important;
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.55), inset -16px -22px 36px rgba(0, 0, 0, 0.52), 0 16px 40px rgba(0, 0, 0, 0.45) !important;
+}
+
+/* Minimal editorial captions (no chunky bright glass box) */
+html body #iaLiveCallOverlay#iaLiveCallOverlay .ia-px-sheet .ia-px-captions {
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid rgba(255, 255, 255, 0.09) !important;
+  box-shadow: none !important;
+  border-radius: 22px !important;
+  padding: 14px 18px !important;
+}
+
+html body #iaLiveCallOverlay#iaLiveCallOverlay .ia-px-ai-txt {
+  font-size: 16px !important;
+  line-height: 1.55 !important;
+  color: #f3f4f6 !important;
+}
+
+html body #iaLiveCallOverlay#iaLiveCallOverlay .ia-px-user-txt {
+  font-size: 13.5px !important;
+  color: #9ba1a8 !important;
+}
+
+/* Floating Smoked Liquid-Glass Bottom Control Dock (Apple HIG + Perplexity Voice) */
+html body #iaLiveCallOverlay#iaLiveCallOverlay .ia-px-center-pill {
+  background: rgba(24, 26, 30, 0.76) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 14px 36px rgba(0, 0, 0, 0.48) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(175%) !important;
+  backdrop-filter: blur(26px) saturate(175%) !important;
+  height: 66px !important;
+  padding: 0 14px !important;
+  gap: 12px !important;
+}
+
+html body #iaLiveCallOverlay#iaLiveCallOverlay .ia-px-ic-btn {
+  width: 48px !important;
+  height: 48px !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.10) !important;
+  color: #f3f4f6 !important;
+  transition: transform 0.14s ease, background-color 0.16s ease !important;
+}
+
+html body #iaLiveCallOverlay#iaLiveCallOverlay .ia-px-ic-btn:active {
+  transform: scale(0.93) !important;
+}
+
+/* Crisp minimalist End-Call button */
+html body #iaLiveCallOverlay#iaLiveCallOverlay .ia-px-close-btn {
+  width: 58px !important;
+  height: 58px !important;
+  background: rgba(220, 38, 38, 0.88) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 10px 26px rgba(220, 38, 38, 0.32) !important;
+  color: #ffffff !important;
+}
+
+html body #iaLiveCallOverlay#iaLiveCallOverlay .ia-lc-fallback input {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  box-shadow: none !important;
+  color: #f3f4f6 !important;
+}
+
+
+/* ============================================================
+ * ITACHI AI V131 — GLOBAL HEADER / TABS / SAFE-AREA LAYOUT FIX
+ * + UNIVERSAL CODE STUDIO, PC SHORTCUTS & KALI TERMINAL UI
+ * ============================================================ */
+
+:root {
+  --v131-safe-top: max(env(safe-area-inset-top, 0px), var(--safe-top, 0px), 12px);
+}
+
+@media (max-width: 768px) {
+  :root {
+    --v131-safe-top: max(env(safe-area-inset-top, 0px), var(--safe-top, 0px), 36px);
+  }
+}
+
+/* 1. FIX STATUS-BAR OVERLAP ON AGENT STUDIO & ALL 18 .g-page-view SCREENS */
+html body:not(#_a):not(#_b) .g-page-view,
+html body:not(#_a):not(#_b) .g-page-view.sub-page,
+html body:not(#_a):not(#_b) .g-page-view.active,
+html body:not(#_a):not(#_b) .g-page-view.sub-page.active {
+  padding-top: calc(var(--v131-safe-top) + 6px) !important;
+  padding-left: 16px !important;
+  padding-right: 16px !important;
+  padding-bottom: calc(36px + env(safe-area-inset-bottom, 0px)) !important;
+  box-sizing: border-box !important;
+}
+
+html body:not(#_a):not(#_b) .g-page-view .g-sub-header,
+html body:not(#_a):not(#_b) #gViewAgentOs .g-sub-header,
+html body:not(#_a):not(#_b) #gViewSettings .g-sub-header {
+  position: relative !important;
+  top: auto !important;
+  margin-top: 0 !important;
+  padding: 6px 0 12px !important;
+  min-height: 48px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html body:not(#_a):not(#_b) #pplxRoot {
+  padding-top: var(--v131-safe-top) !important;
+  box-sizing: border-box !important;
+}
+
+html body:not(#_a):not(#_b) .top-header {
+  padding-top: calc(var(--v131-safe-top) - 2px) !important;
+}
+
+html body:not(#_a):not(#_b) .nav-drawer,
+html body:not(#_a):not(#_b) .right-drawer {
+  padding-top: var(--v131-safe-top) !important;
+  box-sizing: border-box !important;
+}
+
+/* 2. FIX CLIPPED / CUT-OFF TABS (.ia-tabs) UNDER .ia-modal-head IN ALL PRO HUBS
+ *    (Swarm, Evals & Brain Sync, A2A, MCP, Coding CLI, Missions, Dubbing, etc.) */
+html body:not(#_a):not(#_b) .ia-modal-backdrop:not(:has(.ia-safety-card)) > .ia-modal-card:not(.ia-safety-card) {
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+  padding: 0 !important;
+  height: 100dvh !important;
+  max-height: 100dvh !important;
+  box-sizing: border-box !important;
+}
+
+html body:not(#_a):not(#_b) .ia-modal-card:not(.ia-safety-card) .ia-modal-head {
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
+  right: auto !important;
+  flex: 0 0 auto !important;
+  margin: 0 !important;
+  padding: calc(var(--v131-safe-top) + 6px) 16px 12px !important;
+  border-bottom: 1px solid var(--ql-hairline) !important;
+  background: var(--ql-glass-bar) !important;
+  z-index: 5 !important;
+  animation: none !important;
+}
+
+html body:not(#_a):not(#_b) .ia-modal-card:not(.ia-safety-card) > .ia-tabs {
+  position: relative !important;
+  top: auto !important;
+  flex: 0 0 auto !important;
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: nowrap !important;
+  overflow-x: auto !important;
+  margin: 10px 14px 4px !important;
+  padding: 4px !important;
+  min-height: 44px !important;
+  gap: 4px !important;
+  z-index: 4 !important;
+  animation: none !important;
+  background: var(--ql-surface) !important;
+  border: 1px solid var(--ql-hairline) !important;
+  border-radius: 999px !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html body:not(#_a):not(#_b) .ia-modal-card:not(.ia-safety-card) .ia-modal-body .ia-tabs {
+  position: relative !important;
+  top: auto !important;
+  flex: 0 0 auto !important;
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: nowrap !important;
+  overflow-x: auto !important;
+  margin: 4px 0 8px !important;
+  padding: 4px !important;
+  min-height: 44px !important;
+  gap: 4px !important;
+  background: var(--ql-surface) !important;
+  border: 1px solid var(--ql-hairline) !important;
+  border-radius: 999px !important;
+  box-shadow: none !important;
+}
+
+html body:not(#_a):not(#_b) .ia-modal-card:not(.ia-safety-card) .ia-tab {
+  flex: 0 0 auto !important;
+  white-space: nowrap !important;
+  padding: 8px 14px !important;
+  font-size: 13px !important;
+  line-height: 1.2 !important;
+  border-radius: 999px !important;
+}
+
+html body:not(#_a):not(#_b) .ia-modal-card:not(.ia-safety-card) .ia-modal-body {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  overflow-y: auto !important;
+  padding: 12px 16px calc(34px + env(safe-area-inset-bottom, 0px)) !important;
+  -webkit-overflow-scrolling: touch !important;
+  animation: none !important;
+}
+
+/* ============================================================
+ * UNIVERSAL CODE STUDIO, PC SHORTCUTS & KALI LINUX TERMINAL
+ * ============================================================ */
+.v131-studio-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.v131-mode-pills {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--ql-surface);
+  border: 1px solid var(--ql-hairline);
+  gap: 4px;
+}
+
+.v131-mode-pill {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ql-muted);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.v131-mode-pill.active {
+  background: var(--ql-glass-pill);
+  border-color: var(--ql-glass-rim);
+  color: var(--ql-ink);
+  box-shadow: var(--ql-glass-spec);
+}
+
+.v131-ai-bar {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.v131-ai-bar input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--ql-hairline);
+  background: var(--ql-canvas);
+  color: var(--ql-ink);
+  font-size: 13px;
+  outline: none;
+}
+
+.v131-ai-bar input:focus {
+  border-color: var(--ql-hairline-hi);
+}
+
+.v131-file-tabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  margin-bottom: 8px;
+  scrollbar-width: none;
+}
+.v131-file-tabs::-webkit-scrollbar { display: none; }
+
+.v131-ftab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+  padding: 6px 11px;
+  border-radius: 10px;
+  border: 1px solid var(--ql-hairline);
+  background: var(--ql-canvas);
+  color: var(--ql-muted);
+  font-size: 12px;
+  font-family: var(--pp-font-mono, monospace);
+  cursor: pointer;
+}
+
+.v131-ftab.active {
+  background: var(--ql-elevated);
+  border-color: var(--ql-hairline-hi);
+  color: var(--ql-ink);
+  font-weight: 600;
+}
+
+.v131-ftab .v131-ftab-x {
+  opacity: 0.6;
+  font-size: 11px;
+  padding: 0 2px;
+}
+
+/* PC-Style Extra Keys Bar (Termux / VS Code Mobile shortcuts) */
+.v131-pc-keys {
+  display: flex;
+  gap: 5px;
+  overflow-x: auto;
+  padding: 6px 2px;
+  margin-bottom: 8px;
+  scrollbar-width: none;
+}
+.v131-pc-keys::-webkit-scrollbar { display: none; }
+
+.v131-pkey {
+  flex: 0 0 auto;
+  min-width: 36px;
+  padding: 6px 9px;
+  border-radius: 8px;
+  border: 1px solid var(--ql-hairline-hi);
+  background: var(--ql-elevated);
+  color: var(--ql-ink);
+  font-size: 11.5px;
+  font-weight: 600;
+  font-family: var(--pp-font-mono, monospace);
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.1s ease;
+}
+
+.v131-pkey:active {
+  transform: scale(0.94);
+  background: var(--ql-glass-pill);
+}
+
+.v131-pkey.accent {
+  color: #20b8cd;
+  border-color: rgba(32, 184, 205, 0.35);
+}
+
+/* Inline Find & Replace bar (Ctrl+F) */
+.v131-find-bar {
+  display: none;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 8px;
+  margin-bottom: 8px;
+  border-radius: 12px;
+  background: var(--ql-canvas);
+  border: 1px solid var(--ql-hairline-hi);
+}
+.v131-find-bar.open { display: flex; }
+.v131-find-bar input {
+  flex: 1 1 110px;
+  min-width: 90px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--ql-hairline);
+  background: var(--ql-surface);
+  color: var(--ql-ink);
+  font-size: 12px;
+  outline: none;
+}
+
+/* Live App Preview Stage (HTML/CSS/JS/Markdown) */
+.v131-preview-wrap {
+  display: none;
+  margin-top: 10px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--ql-hairline-hi);
+  background: #ffffff;
+}
+.v131-preview-wrap.open { display: block; }
+.v131-preview-wrap.fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 100040;
+  margin: 0;
+  border-radius: 0;
+  display: flex;
+  flex-direction: column;
+}
+.v131-preview-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  background: var(--ql-surface);
+  color: var(--ql-ink);
+  border-bottom: 1px solid var(--ql-hairline);
+  font-size: 12px;
+  font-weight: 600;
+}
+.v131-preview-wrap.fullscreen .v131-preview-head {
+  padding-top: calc(var(--v131-safe-top) + 4px);
+}
+.v131-preview-frame {
+  width: 100%;
+  height: 300px;
+  border: 0;
+  background: #ffffff;
+  display: block;
+}
+.v131-preview-wrap.fullscreen .v131-preview-frame {
+  flex: 1 1 auto;
+  height: auto;
+}
+
+/* Kali Linux Terminal UI */
+.v131-kali-shell {
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+}
+.v131-kali-shell.open { display: flex; }
+
+.v131-kali-screen {
+  background: #0a0c0f;
+  color: #e2e8f0;
+  border: 1px solid rgba(32, 184, 205, 0.25);
+  border-radius: 16px;
+  padding: 12px;
+  font-family: var(--pp-font-mono, 'JetBrains Mono', monospace);
+  font-size: 12.5px;
+  line-height: 1.52;
+  min-height: 290px;
+  max-height: 48vh;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.v131-kali-prompt-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 14px;
+  background: #0a0c0f;
+  border: 1px solid rgba(32, 184, 205, 0.35);
+}
+
+.v131-kali-ps1 {
+  color: #20b8cd;
+  font-family: var(--pp-font-mono, monospace);
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.v131-kali-inp {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  color: #f8fafc;
+  font-family: var(--pp-font-mono, monospace);
+  font-size: 13px;
+  outline: none;
+}
+
+/* VS Code Style PC Command Palette (Ctrl+Shift+P) */
+#v131CmdPalette {
+  position: fixed;
+  inset: 0;
+  z-index: 100045;
+  display: none;
+  align-items: flex-start;
+  justify-content: center;
+  padding: calc(var(--v131-safe-top) + 28px) 14px 14px;
+  background: rgba(0, 0, 0, 0.56);
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+}
+#v131CmdPalette.open { display: flex; }
+
+.v131-cmd-box {
+  width: 100%;
+  max-width: 480px;
+  border-radius: 20px;
+  background: var(--ql-glass-sheet);
+  border: 1px solid var(--ql-glass-rim);
+  box-shadow: var(--ql-glass-spec), 0 24px 60px rgba(0, 0, 0, 0.55);
+  backdrop-filter: var(--ql-blur-sheet) !important;
+  -webkit-backdrop-filter: var(--ql-blur-sheet) !important;
+  overflow: hidden;
+  color: var(--ql-ink);
+}
+
+.v131-cmd-inp {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px 16px;
+  border: 0;
+  border-bottom: 1px solid var(--ql-hairline);
+  background: transparent;
+  color: var(--ql-ink);
+  font-size: 14.5px;
+  outline: none;
+}
+
+.v131-cmd-list {
+  max-height: 55vh;
+  overflow-y: auto;
+}
+
+.v131-cmd-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  padding: 12px 16px;
+  border: 0;
+  border-bottom: 1px solid var(--ql-hairline);
+  background: transparent;
+  color: var(--ql-ink);
+  font-size: 13.5px;
+  cursor: pointer;
+}
+.v131-cmd-item:last-child { border-bottom: 0; }
+.v131-cmd-item:active { background: rgba(255, 255, 255, 0.05); }
+.v131-kbd {
+  font-size: 11px;
+  font-family: var(--pp-font-mono, monospace);
+  padding: 3px 7px;
+  border-radius: 6px;
+  background: var(--ql-elevated);
+  border: 1px solid var(--ql-hairline);
+  color: var(--ql-muted);
+}
+
+
+/* ============================================================
+ * ITACHI AI V132 — ZERO-OVERLAP GLOBAL LAYOUT GUARANTEE
+ * + GAME/FILE STUDIO BAR + NEXT-GEN VOICE CALL STAGE
+ * ============================================================ */
+
+/* Safe-top guaranteed on ALL mobile browsers, Android WebViews & PWAs */
+@media (max-width: 820px) {
+  :root {
+    --v131-safe-top: max(env(safe-area-inset-top, 0px), var(--safe-top, 0px), 40px);
+  }
+}
+
+/* Guarantee ZERO overlap on ALL full-screen hubs, headers, tabs & preview bars */
+html body:not(#_a):not(#_b):not(#_c) .ia-modal-backdrop:not(:has(.ia-safety-card)) > .ia-modal-card:not(.ia-safety-card) {
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  height: 100dvh !important;
+  max-height: 100dvh !important;
+}
+
+html body:not(#_a):not(#_b):not(#_c) .ia-modal-card:not(.ia-safety-card) .ia-modal-head {
+  position: relative !important;
+  top: auto !important;
+  flex: 0 0 auto !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  margin: 0 !important;
+  padding: calc(var(--v131-safe-top) + 8px) 16px 12px !important;
+  background: var(--ql-glass-bar) !important;
+  border-bottom: 1px solid var(--ql-hairline) !important;
+  z-index: 6 !important;
+  animation: none !important;
+}
+
+html body:not(#_a):not(#_b):not(#_c) .ia-modal-card:not(.ia-safety-card) .ia-modal-head > div:first-child {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+}
+
+html body:not(#_a):not(#_b):not(#_c) .ia-modal-card:not(.ia-safety-card) .ia-modal-head button {
+  flex: 0 0 auto !important;
+}
+
+html body:not(#_a):not(#_b):not(#_c) .ia-modal-card:not(.ia-safety-card) .ia-tabs {
+  position: relative !important;
+  top: auto !important;
+  flex: 0 0 auto !important;
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: nowrap !important;
+  overflow-x: auto !important;
+  overflow-y: visible !important;
+  min-height: 46px !important;
+  margin: 10px 14px 4px !important;
+  padding: 4px !important;
+  gap: 4px !important;
+  background: var(--ql-surface) !important;
+  border: 1px solid var(--ql-hairline) !important;
+  border-radius: 999px !important;
+  box-shadow: none !important;
+  scrollbar-width: none !important;
+  animation: none !important;
+}
+html body:not(#_a):not(#_b):not(#_c) .ia-modal-card:not(.ia-safety-card) .ia-tabs::-webkit-scrollbar {
+  display: none !important;
+}
+
+html body:not(#_a):not(#_b):not(#_c) .ia-modal-card:not(.ia-safety-card) .ia-modal-body .ia-tabs {
+  margin: 2px 0 8px !important;
+}
+
+html body:not(#_a):not(#_b):not(#_c) .ia-modal-card:not(.ia-safety-card) .ia-modal-body {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  overflow-y: auto !important;
+  padding: 12px 16px calc(38px + env(safe-area-inset-bottom, 0px)) !important;
+  animation: none !important;
+}
+
+/* Fix #previewModal top bar safe-area so fullscreen HTML games/previews never touch status bar */
+html body:not(#_a):not(#_b):not(#_c) .preview-modal .preview-bar {
+  padding: calc(var(--v131-safe-top) + 6px) 14px 10px !important;
+  background: var(--ql-glass-bar) !important;
+  border-bottom: 1px solid var(--ql-hairline) !important;
+  backdrop-filter: var(--ql-blur) !important;
+  -webkit-backdrop-filter: var(--ql-blur) !important;
+}
+
+/* Fix #gViewAgentOs and ALL 18 .g-page-view top clearance cleanly */
+html body:not(#_a):not(#_b):not(#_c) .g-page-view,
+html body:not(#_a):not(#_b):not(#_c) .g-page-view.sub-page,
+html body:not(#_a):not(#_b):not(#_c) .g-page-view.active,
+html body:not(#_a):not(#_b):not(#_c) .g-page-view.sub-page.active {
+  padding-top: calc(var(--v131-safe-top) + 8px) !important;
+}
+
+html body:not(#_a):not(#_b):not(#_c) #gViewAgentOs .g-sub-header {
+  padding-top: 4px !important;
+  margin-bottom: 12px !important;
+}
+
+/* V132 Code Studio Import / Assets / Game Preview enhancements */
+.v132-asset-strip {
+  display: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+  margin-bottom: 8px;
+  border-radius: 12px;
+  background: var(--ql-canvas);
+  border: 1px solid var(--ql-hairline);
+  font-size: 11.5px;
+  color: var(--ql-muted);
+}
+.v132-asset-strip.has-assets { display: flex; }
+
+.v132-asset-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: var(--ql-elevated);
+  border: 1px solid var(--ql-hairline-hi);
+  color: var(--ql-ink);
+  font-size: 11px;
+  font-family: var(--pp-font-mono, monospace);
+}
+
+.v132-asset-chip button {
+  border: 0;
+  background: none;
+  color: var(--ql-muted);
+  cursor: pointer;
+  padding: 0 2px;
+  font-size: 11px;
+}
+
+.v131-preview-frame {
+  height: 360px !important;
+}
+
+/* Voice call sphere interactive touch affordance */
+#iaLiveCallOrb {
+  touch-action: none;
+  cursor: grab;
+}
+#iaLiveCallOrb:active {
+  cursor: grabbing;
+}
+
+
+/* ============================================================
+ * ITACHI AI V133 — REAL TERMUX / KALI BRIDGE BAR
+ * ============================================================ */
+.v133-bridge-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--ql-surface);
+  border: 1px solid var(--ql-hairline);
+}
+
+.v133-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex: none;
+  background: var(--ql-muted);
+}
+
+.v133-dot.live {
+  background: #34d399;
+  box-shadow: 0 0 8px rgba(52, 211, 153, 0.65);
+}
+
+.v133-bridge-panel {
+  display: none;
+  padding: 12px;
+  border-radius: 14px;
+  background: var(--ql-surface);
+  border: 1px solid var(--ql-hairline-hi);
+}
+.v133-bridge-panel.open { display: block; }
+
+/* V136: Dark preview stage so no white flash appears while app/game boots */
+.v131-preview-wrap, .v131-preview-frame { background: #0f0f10 !important; }
+
+
+/* ============================================================
+ * ITACHI AI V137 — BULLETPROOF KALI TERMINAL (ZERO WHITE SCREEN)
+ * ============================================================ */
+html body:not(#_a):not(#_b) #v131KaliWrap.v131-kali-shell {
+  display: none !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+  width: 100% !important;
+  background: transparent !important;
+}
+
+html body:not(#_a):not(#_b) #v131KaliWrap.v131-kali-shell.open {
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+html body:not(#_a):not(#_b) #v131KaliScreen.v131-kali-screen {
+  display: block !important;
+  background: #0a0c0f !important;
+  background-color: #0a0c0f !important;
+  color: #e2e8f0 !important;
+  border: 1px solid rgba(32, 184, 205, 0.30) !important;
+  border-radius: 16px !important;
+  padding: 12px !important;
+  min-height: 290px !important;
+  max-height: 50vh !important;
+  overflow-y: auto !important;
+  white-space: pre-wrap !important;
+  word-break: break-word !important;
+}
+
+html body:not(#_a):not(#_b) #v131KaliWrap .v131-kali-prompt-row {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 8px 12px !important;
+  border-radius: 14px !important;
+  background: #0a0c0f !important;
+  background-color: #0a0c0f !important;
+  border: 1px solid rgba(32, 184, 205, 0.38) !important;
+}
+
+html body:not(#_a):not(#_b) #v131KaliInput.v131-kali-inp {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: 0 !important;
+  color: #f8fafc !important;
+  box-shadow: none !important;
+}
+
+html body:not(#_a):not(#_b) #v131KaliPs1.v131-kali-ps1 {
+  color: #20b8cd !important;
+}
+
+/* ============================================================
+ * ITACHI AI V165 — LIQUID GLASS RIM & DEPTH POLISH (STATIC CHROME ONLY)
+ * Kept strictly on floating headers, sheets & modals — zero scroll jank.
+ * ============================================================ */
+html:not([data-ia-theme="light"]) #pplxSheet .pp-sheet,
+html:not([data-ia-theme="light"]) .ia-modal-card,
+html:not([data-ia-theme="light"]) .v125-modal-card {
+  background: linear-gradient(165deg, rgba(32, 35, 42, 0.88) 0%, rgba(18, 20, 25, 0.94) 100%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(165%) !important;
+  backdrop-filter: blur(24px) saturate(165%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 22px 54px rgba(0, 0, 0, 0.58) !important;
+}
+
+html[data-ia-theme="light"] #pplxSheet .pp-sheet,
+body.light-theme #pplxSheet .pp-sheet,
+html[data-ia-theme="light"] .ia-modal-card,
+body.light-theme .ia-modal-card,
+html[data-ia-theme="light"] .v125-modal-card,
+body.light-theme .v125-modal-card {
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.92) 0%, rgba(245, 247, 251, 0.96) 100%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(175%) !important;
+  backdrop-filter: blur(24px) saturate(175%) !important;
+  border: 1px solid rgba(15, 23, 42, 0.10) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 20px 48px rgba(15, 23, 42, 0.14) !important;
+}
+
+/* Crisp glass rim on top circular controls & modal close pills */
+html:not([data-ia-theme="light"]) .pp-circ,
+html:not([data-ia-theme="light"]) .ia-icon-x {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+html[data-ia-theme="light"] .pp-circ,
+body.light-theme .pp-circ,
+html[data-ia-theme="light"] .ia-icon-x,
+body.light-theme .ia-icon-x {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 3px 10px rgba(15, 23, 42, 0.08);
+}
